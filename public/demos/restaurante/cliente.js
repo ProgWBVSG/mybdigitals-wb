@@ -133,7 +133,7 @@ async function abrirVisor(id) { const p = porId(id), el = $('#visor');
 async function iniciarVisor(p) {
   const { THREE, PLATOS } = await cargar3D(); const caja = $('#lienzo'); if (!caja || !pila.includes($('#visor')) || V) return; const { escena, cam, obj } = PLATOS.estudio(p.modelo);
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.shadowMap.enabled = true; R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
-  caja.prepend(R.domElement); R.domElement.className = 'gl';
+  PLATOS.entorno && PLATOS.entorno(R); caja.prepend(R.domElement); R.domElement.className = 'gl';
   V = { R, real: false, rot: .6, vel: 0, elev: .55, arr: null, vivo: true, auto: true };
   const tam = () => { const w = caja.clientWidth, h = caja.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; tam(); V.ro = new ResizeObserver(tam); V.ro.observe(caja);
   caja.onpointerdown = e => { V.arr = { x: e.clientX, y: e.clientY }; V.auto = false; caja.setPointerCapture(e.pointerId); };
