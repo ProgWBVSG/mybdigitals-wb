@@ -9,8 +9,8 @@ export const esAndroid = () => /Android/i.test(navigator.userAgent);
 let soporte = null;
 export async function soportaWebXR() { if (soporte != null) return soporte; try { soporte = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-ar')); } catch { soporte = false; } return soporte; }
 export function modoAR() { return esIOS() ? 'ios' : esAndroid() ? 'android' : 'compu'; }
-export const urlUSDZ = m => new URL(`modelos/${m}.usdz#allowsContentScaling=0`, document.baseURI).href;
-export function urlSceneViewer(m, titulo) { const glb = new URL(`modelos/${m}.glb`, document.baseURI).href, vuelta = location.href;
+export const urlUSDZ = m => new URL(`modelos/${m}.usdz?v=20261128#allowsContentScaling=0`, document.baseURI).href;
+export function urlSceneViewer(m, titulo) { const glb = new URL(`modelos/${m}.glb?v=20261128`, document.baseURI).href, vuelta = location.href;
   return `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(glb)}&mode=ar_preferred&resizable=false&title=${encodeURIComponent(titulo)}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(vuelta)};end;`; }
 
 /* clasifica lo que apunta la cámara */
