@@ -19,9 +19,6 @@ import InvitacionHilo from "./hilo/InvitacionHilo";
 import InvitacionDijoSi from "./dijosi/InvitacionDijoSi";
 import InvitacionVinilo from "./vinilo/InvitacionVinilo";
 import InvitacionXoxo from "./xoxo/InvitacionXoxo";
-import InvitacionArco from "./quince/InvitacionArco";
-import InvitacionMono from "./quince/InvitacionMono";
-import InvitacionSobre from "./quince/InvitacionSobre";
 import InvitacionRasgado from "./rasgado/InvitacionRasgado";
 import InvitacionRosedal from "./rosedal/InvitacionRosedal";
 import InvitacionLavanda from "./lavanda/InvitacionLavanda";
@@ -98,12 +95,6 @@ export default function Invitacion({ invitacion, personal }: { invitacion: Datos
         return <InvitacionXoxo invitacion={invitacion} personal={personal} />;
       case "lavanda":
         return <InvitacionLavanda invitacion={invitacion} personal={personal} />;
-      case "arco":
-        return <InvitacionArco invitacion={invitacion} personal={personal} />;
-      case "mono":
-        return <InvitacionMono invitacion={invitacion} personal={personal} />;
-      case "sobre":
-        return <InvitacionSobre invitacion={invitacion} personal={personal} />;
     }
   }
   if (invitacion.estilo === "rasgado") {

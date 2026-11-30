@@ -19,7 +19,6 @@ import { lavanda } from "./demo/lavanda";
 import { rasgado } from "./demo/rasgado";
 import { fogata } from "./demo/fogata";
 import { referencias } from "./demo/referencias";
-import { quince } from "./demo/quince";
 
 /**
  * Registro único de invitaciones. Las demos y las de clientes conviven acá
@@ -28,7 +27,7 @@ import { quince } from "./demo/quince";
  *
  * Al sumar una invitación: importarla arriba y agregarla a la lista.
  */
-const INVITACIONES: Invitacion[] = [rosa, luisYJulieta, garabato, cinta, mesa, ariel, valentina, benjamin, tomer, sobremesa, orbita, jardin, cincuenta, privado, platos, guirnalda, rosedal, lavanda, rasgado, fogata, ...referencias, ...quince];
+const INVITACIONES: Invitacion[] = [rosa, luisYJulieta, garabato, cinta, mesa, ariel, valentina, benjamin, tomer, sobremesa, orbita, jardin, cincuenta, privado, platos, guirnalda, rosedal, lavanda, rasgado, fogata, ...referencias];
 
 export const buscarInvitacion = (slug: string) =>
   INVITACIONES.find((i) => i.slug === slug);

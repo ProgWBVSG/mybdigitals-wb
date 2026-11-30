@@ -49,8 +49,6 @@ export type Pregunta = {
   q: string;
   opciones: string[];
   correcta: number;
-  /** Lo que se cuenta al responder, sea cual sea la respuesta. */
-  dato?: string;
 };
 
 export type Logistica = {
@@ -474,13 +472,10 @@ export type InvitacionRasgado = InvitacionBase & {
  *  - vinilo: granate, polaroids y un disco; se baja la púa.
  *  - xoxo: rojo, pincel y parches; se despega el corazón.
  *  - lavanda: sobre lila con lacre plateado; se toca el lacre y sale la tarjeta.
- *  - arco (XV): arco de rosas en acuarela y oro; se le pone la tiara.
- *  - mono (XV): blanco y magenta con moños de satén; vuelan las mariposas. Trae trivia.
- *  - sobre (XV): salvia y lila, sobre con lacre y borla; se tira de la borla.
  */
 export type FotoEscena = { src: string; alt: string; foco?: string };
 export type InvitacionEscena = InvitacionBase & {
-  estilo: "cupido" | "hilo" | "dijosi" | "vinilo" | "xoxo" | "lavanda" | "arco" | "mono" | "sobre";
+  estilo: "cupido" | "hilo" | "dijosi" | "vinilo" | "xoxo" | "lavanda";
   escena: {
     compartir: string;
     /** Título del evento en el calendario. */
@@ -501,8 +496,6 @@ export type InvitacionEscena = InvitacionBase & {
     lacre?: string;
     /** Lavanda: pedidos con título. */
     deseos?: { titulo: string; texto: string }[];
-    /** XV: padres y padrinos. */
-    padres?: { titulo: string; nombres: string[] }[];
     gracias: string;
   };
 };
