@@ -24,6 +24,7 @@ import "./dijosi.css";
 import "./vinilo.css";
 import "./xoxo.css";
 import "./lavanda.css";
+import "./quince.css";
 
 /* Dos familias y ninguna más.
    Pinyon es una spenceriana de verdad: Dancing Script y Great Vibes son las
