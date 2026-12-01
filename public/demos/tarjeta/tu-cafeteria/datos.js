@@ -1,7 +1,9 @@
 /* Tarjeta de fidelización: capa de datos compartida por todas las marcas.
    La marca (nombre, descuentos, colores) viene de window.MARCA, definida en marca.js.
-   En la demo los datos viven en el navegador (localStorage). Para la versión real se
-   reemplazan leer() y guardar() por llamadas a un servidor; el resto no cambia. */
+   Cafetería: además del navegador, los datos se guardan en la base compartida
+   (/api/tarjeta/tucafeteria). El navegador guarda una copia para mostrar al instante,
+   y cada cambio se sube con la versión que leyó: si otro celular la cambió en el medio,
+   se vuelve a aplicar el cambio sobre la copia nueva. Sin base, todo sigue en el navegador. */
 (function () {
   "use strict";
 
@@ -67,6 +69,81 @@
     }
   });
 
+  /* ── Base compartida ─────────────────────────────────────── */
+  const API = "/api/tarjeta/" + CONFIG.id;
+  let enLinea = false, pendientes = 0;
+
+  async function pedir(cuerpo) {
+    const r = await fetch(API, cuerpo
+      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) }
+      : { cache: "no-store" });
+    if (r.status === 503 || r.status === 404) throw new Error("sin base");
+    return { status: r.status, datos: await r.json() };
+  }
+  function copiar() { try { localStorage.setItem(CLAVE, JSON.stringify(memoria)); } catch (e) { /* idem */ } }
+  function ponerServidor(lista) {
+    const antes = JSON.stringify(leer().clientes);
+    memoria = { clientes: lista, sig: memoria.sig };
+    copiar();
+    if (JSON.stringify(lista) !== antes) window.dispatchEvent(new Event("tarjeta:cambio"));
+  }
+  function reemplazar(c) {
+    const lista = leer().clientes, i = lista.findIndex((x) => x.codigo === c.codigo);
+    if (i >= 0) lista[i] = c; else lista.push(c);
+    copiar();
+    window.dispatchEvent(new Event("tarjeta:cambio"));
+  }
+  async function sincronizar() {
+    if (pendientes) return;
+    try {
+      let { datos } = await pedir();
+      if (!datos.clientes.length) ({ datos } = await pedir({ accion: "sembrar", clientes: semilla().clientes }));
+      enLinea = true;
+      if (!pendientes) ponerServidor(datos.clientes);
+    } catch (e) { enLinea = false; }
+  }
+  // Sube un cliente. Si chocó con un cambio de otro celular, repite el cambio (fn) sobre la copia nueva.
+  async function subir(codigo, fn) {
+    if (!enLinea) return;
+    pendientes++;
+    try {
+      for (let intento = 0; intento < 3; intento++) {
+        const c = porCodigo(codigo);
+        if (!c) return;
+        const { status, datos } = await pedir({ accion: "guardar", cliente: c, version: c._v || 0 });
+        if (status === 200) { c._v = datos.version; copiar(); return; }
+        if (status !== 409 || !datos.cliente) return;
+        const fresca = datos.cliente;
+        if (!fn) { // alta con un número que ya existe: le damos otro
+          c.codigo = codigoNuevo(); codigo = c.codigo;
+          guardado.poner("miTarjeta", codigo);
+          reemplazar(fresca);
+          continue;
+        }
+        const r = fn(fresca) || {};
+        reemplazar(fresca);
+        if (r.ok === false) return;
+      }
+    } catch (e) { /* sin conexión: queda en este navegador */ } finally { pendientes--; }
+  }
+  function codigoNuevo() {
+    let cod;
+    do { cod = String(1000 + Math.floor(Math.random() * 9000)); } while (leer().clientes.some((x) => x.codigo === cod));
+    return cod;
+  }
+
+  const listo = sincronizar();
+  setInterval(() => { if (document.visibilityState === "visible") sincronizar(); }, 5000);
+  // Al volver a la pestaña se refresca: sin esto, una tarjeta abierta de antes no mostraba el sello nuevo.
+  function alVolver() {
+    if (document.visibilityState !== "visible") return;
+    memoria = null;
+    window.dispatchEvent(new Event("tarjeta:cambio"));
+    sincronizar();
+  }
+  document.addEventListener("visibilitychange", alVolver);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) alVolver(); });
+
   const guardado = {
     leer: (k) => { try { return localStorage.getItem(CONFIG.id + "." + k) || ""; } catch (e) { return ""; } },
     poner: (k, v) => { try { localStorage.setItem(CONFIG.id + "." + k, v); } catch (e) { /* idem */ } },
@@ -101,14 +178,14 @@
     const c = estado.clientes.find((x) => x.codigo === codigo);
     if (!c) return { ok: false, motivo: "no-existe" };
     const r = fn(c) || {};
-    if (r.ok !== false) guardar(estado);
+    if (r.ok !== false) { guardar(estado); subir(codigo, fn); }
     return Object.assign({ ok: true, cliente: c }, r);
   }
 
   function crear({ nombre, tel, conSello }) {
     const estado = leer();
     const c = {
-      codigo: String(estado.sig).padStart(4, "0"),
+      codigo: codigoNuevo(),
       nombre: String(nombre).trim().slice(0, 60),
       tel: String(tel || "").replace(/\D/g, "").slice(0, 15),
       alta: new Date().toISOString(), ciclo: 1, desde: 0, visitas: [],
@@ -117,6 +194,7 @@
     estado.sig += 1;
     estado.clientes.push(c);
     guardar(estado);
+    subir(c.codigo, null);
     return c;
   }
 
@@ -183,6 +261,12 @@
     memoria = null;
     try { localStorage.removeItem(CLAVE); } catch (e) { /* idem */ }
     leer();
+    if (!enLinea) return;
+    pendientes++;
+    pedir({ accion: "reiniciar" })
+      .then(() => pedir({ accion: "sembrar", clientes: memoria.clientes }))
+      .then(({ datos }) => { pendientes--; ponerServidor(datos.clientes); })
+      .catch(() => { pendientes--; });
   }
 
   // Distancia en metros entre un punto y el local.
@@ -248,7 +332,7 @@
   }
 
   window.TARJETA = {
-    CONFIG, guardado, clientes, porCodigo, buscar, sellosDe, sellosVigentes, descuentoAhora, proximo, hitoEn, ultima, diasSin,
+    CONFIG, guardado, listo, enLinea: () => enLinea, clientes, porCodigo, buscar, sellosDe, sellosVigentes, descuentoAhora, proximo, hitoEn, ultima, diasSin,
     crear, sumar, deshacer, alDia, altaSocio, bajaSocio, cobrarCuota, pesos, resumen, movimientos, reiniciar, distanciaAlLocal, textoCerca, haceCuanto, cuando, esc, vestir, sello,
   };
 })();

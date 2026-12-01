@@ -36,9 +36,18 @@
   const c = codigo ? T.porCodigo(codigo) : null;
 
   if (!c) {
+    // Queda anotado: apenas saque la tarjeta, este toque cuenta como su primer sello.
+    T.guardado.poner("selloPendiente", String(Date.now()));
     $("#titulo").textContent = "Primero sacá tu tarjeta";
-    $("#detalle").textContent = "Te lleva un minuto.";
+    $("#detalle").textContent = "Te lleva un minuto y este sello ya queda sumado.";
     $("#accion").textContent = "Sacar mi tarjeta";
+    return;
+  }
+  // Recargar la página o volver atrás no es un toque nuevo: no suma otra vez.
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (nav && nav.type !== "navigate") {
+    $("#titulo").textContent = "Tenés " + T.sellosDe(c).length + " de " + K.sellos + " sellos";
+    $("#detalle").textContent = "Para sumar otro, acercá el celular al mostrador.";
     return;
   }
   const r = T.sumar(c.codigo, "nfc");

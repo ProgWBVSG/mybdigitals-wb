@@ -302,6 +302,12 @@
     history.replaceState(null, "", "?c=" + codigo);
     previos = -1;
     pintar();
+    // Si vino de tocar el NFC sin tarjeta (hace menos de 30 min), ese sello se suma ahora.
+    const pendiente = Number(T.guardado.leer("selloPendiente")) || 0;
+    T.guardado.poner("selloPendiente", "");
+    if (pendiente && Date.now() - pendiente < 30 * 60 * 1000 && T.sumar(codigo, "nfc").ok) {
+      notificar("Primer sello sumado", "Ya tenés 1 de " + K.sellos + ".");
+    }
   });
 
   const hoja = $("#hoja-codigo");
