@@ -32,6 +32,15 @@
       </div>
       <button class="btn" type="submit">Crear mi tarjeta</button>
     </form>
+    <p style="text-align:center;margin-top:14px"><button class="enlace" type="button" id="ya-tengo">Ya tengo tarjeta</button></p>
+    <form id="form-buscar" hidden style="margin-top:6px">
+      <div class="campo">
+        <label for="b-dato">Tu celular o el número de tu tarjeta</label>
+        <input id="b-dato" type="tel" inputmode="numeric" maxlength="20" required>
+      </div>
+      <button class="btn linea" type="submit">Abrir mi tarjeta</button>
+      <p class="nota" id="b-nota" style="margin-top:8px"></p>
+    </form>
   </section>
 
   <!-- Tarjeta -->
@@ -330,9 +339,35 @@
   $("#cerrar-codigo").addEventListener("click", () => hoja.close());
   hoja.addEventListener("click", (e) => { if (e.target === hoja) hoja.close(); });
 
+  /* Ya tiene tarjeta (sacada en otro navegador): la busca en la base por celular o número. */
+  $("#ya-tengo").addEventListener("click", () => { $("#form-buscar").hidden = false; $("#b-dato").focus(); });
+  $("#form-buscar").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = $("#b-dato").value.replace(/\D/g, "");
+    const c = d && T.clientes().find((x) => x.codigo === d.padStart(4, "0") || (x.tel && x.tel.length >= 6 && (x.tel.endsWith(d.slice(-8)) || d.endsWith(x.tel.slice(-8)))));
+    if (!c) { $("#b-nota").textContent = "No la encontramos. Revisá el número."; return; }
+    codigo = c.codigo;
+    T.guardado.poner("miTarjeta", codigo);
+    history.replaceState(null, "", "?c=" + codigo);
+    pintar();
+  });
+
   window.addEventListener("tarjeta:cambio", pintar);
   if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo);
+  // Viene de tocar el NFC: el último sello se estampa al abrir la tarjeta.
+  const recienSellado = new URLSearchParams(location.search).get("nuevo") === "1";
+  if (recienSellado && codigo && T.porCodigo(codigo)) {
+    previos = Math.max(0, T.sellosDe(T.porCodigo(codigo)).length - 1);
+    history.replaceState(null, "", "?c=" + codigo);
+  }
   pintar();
+  // Cuando llega la base, se guarda la tarjeta si recién ahora aparece (abierta con ?c= en otro navegador).
+  T.listo.then(() => { if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo); pintar(); });
+  /* Link NFC universal (/qr/sello): recuerda que esta es la última tarjeta que abrió. */
+  const marcarActiva = () => { if (document.visibilityState === "visible" && codigo) try { localStorage.setItem("myb.tarjetaActiva", JSON.stringify({ rubro: "restaurante", t: Date.now() })); } catch (e) { /* idem */ } };
+  marcarActiva();
+  document.addEventListener("visibilitychange", marcarActiva);
+  window.addEventListener("tarjeta:cambio", marcarActiva);
   pintarCerca();
 })();
 </script>

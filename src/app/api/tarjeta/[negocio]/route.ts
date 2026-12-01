@@ -3,8 +3,8 @@ import { Choque, guardar, listar, motor, sembrar, vaciar } from "@/lib/tarjeta-a
 /** Datos en vivo: nunca se cachea. */
 export const dynamic = "force-dynamic";
 
-/* Por ahora sólo la demo de cafetería usa la base. */
-const NEGOCIOS = new Set(["tucafeteria"]);
+/* Demos de cafetería y restaurante (la barbería tiene su propio sistema). */
+const NEGOCIOS = new Set(["tucafeteria", "turestaurante"]);
 const CODIGO = /^\d{4}$/;
 
 type Ctx = { params: Promise<{ negocio: string }> };

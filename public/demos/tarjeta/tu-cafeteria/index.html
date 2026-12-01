@@ -363,6 +363,11 @@
   pintar();
   // Cuando llega la base, se guarda la tarjeta si recién ahora aparece (abierta con ?c= en otro navegador).
   T.listo.then(() => { if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo); pintar(); });
+  /* Link NFC universal (/qr/sello): recuerda que esta es la última tarjeta que abrió. */
+  const marcarActiva = () => { if (document.visibilityState === "visible" && codigo) try { localStorage.setItem("myb.tarjetaActiva", JSON.stringify({ rubro: "cafeteria", t: Date.now() })); } catch (e) { /* idem */ } };
+  marcarActiva();
+  document.addEventListener("visibilitychange", marcarActiva);
+  window.addEventListener("tarjeta:cambio", marcarActiva);
   pintarCerca();
 })();
 </script>

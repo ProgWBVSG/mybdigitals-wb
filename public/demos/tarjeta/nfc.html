@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sumar sello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* Mientras decide a qué tarjeta va, no se ve nada: si hay una sola, salta directo. */
+  body.decidiendo main{visibility:hidden}
+  .elegir{display:grid;gap:12px;margin-top:26px}
+  .negocio{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--crema-2);border-radius:7px;background:none;color:var(--crema);font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:1.35rem;text-align:left;cursor:pointer;transition:transform 140ms var(--sal)}
+  .negocio:active{transform:scale(.98)}
+  .negocio small{font-family:Archivo,sans-serif;font-weight:500;font-size:.82rem;color:var(--acento);text-transform:none}
+  .negocio.tiene{border-color:var(--acento)}
+  h1{font-size:clamp(2.2rem,10vw,2.8rem);margin-top:30px}
+  #detalle{margin-top:10px}
+</style>
+</head>
+<body class="decidiendo">
+<!-- Link NFC universal: el mismo NFC suma el sello en la barbería, el restaurante o la cafetería.
+     Mira qué tarjeta tiene guardada este celular y lo manda a la página de sello de ese negocio. -->
+<main class="col">
+  <h1 id="titulo">¿Dónde estás?</h1>
+  <p class="nota" id="detalle">Elegí el negocio y sumamos tu sello.</p>
+  <div class="elegir" id="elegir"></div>
+</main>
+<p class="firma">Hecho por <a href="https://www.mybdigitals.com" target="_blank" rel="noopener">MYB Digitals</a></p>
+
+<script>
+(function () {
+  "use strict";
+  // marca: la tarjeta de ese negocio avisa cuál fue la última que abrió el cliente (myb.tarjetaActiva).
+  const NEGOCIOS = [
+    { rubro: "barberia", nombre: "Tu Barbería", clave: "tubarberia.miTarjeta", sello: "/demos/tu-barberia/sello.html", tarjeta: "/demos/tu-barberia/cliente.html", marca: true },
+    { rubro: "restaurante", nombre: "Tu Restaurante", clave: "turestaurante.miTarjeta", sello: "/demos/tarjeta/tu-restaurante/sello.html", tarjeta: "/demos/tarjeta/tu-restaurante/index.html", marca: true },
+    { rubro: "cafeteria", nombre: "Tu Cafetería", clave: "tucafeteria.miTarjeta", sello: "/demos/tarjeta/tu-cafeteria/sello.html", tarjeta: "/demos/tarjeta/tu-cafeteria/index.html", marca: true },
+  ];
+  const HORAS_MARCA = 6;
+  const leer = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const params = location.search; // pasa ?prueba=1 tal cual a la página del sello
+
+  // Recargar o volver atrás no es un toque nuevo: muestra la tarjeta, no suma otro sello.
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const repetido = nav && nav.type !== "navigate";
+
+  const tiene = NEGOCIOS.filter((n) => leer(n.clave));
+  let activa = null;
+  try { activa = JSON.parse(leer("myb.tarjetaActiva") || "null"); } catch (e) { /* marca rota: se ignora */ }
+  const fresca = activa && Date.now() - activa.t < HORAS_MARCA * 36e5 ? NEGOCIOS.find((n) => n.rubro === activa.rubro && tiene.includes(n)) : null;
+
+  let destino = null;
+  if (tiene.length === 1) destino = tiene[0];
+  // Con varias tarjetas manda la última abierta, siempre que todas las que tiene sepan avisarlo.
+  else if (tiene.length > 1 && fresca && tiene.every((n) => n.marca)) destino = fresca;
+
+  function ir(n) {
+    if (repetido) return location.replace(n.tarjeta);
+    location.replace(n.sello + params);
+  }
+  if (destino) return ir(destino);
+
+  // Elegir: primero los negocios donde ya tiene tarjeta, el último abierto arriba.
+  const orden = NEGOCIOS.slice().sort((a, b) =>
+    (tiene.includes(b) - tiene.includes(a)) || ((fresca === b) - (fresca === a)));
+  const caja = document.getElementById("elegir");
+  orden.forEach((n) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "negocio" + (tiene.includes(n) ? " tiene" : "");
+    b.innerHTML = n.nombre + (tiene.includes(n) ? "<small>Tenés tarjeta</small>" : "");
+    b.addEventListener("click", () => ir(n));
+    caja.appendChild(b);
+  });
+  if (repetido) document.getElementById("detalle").textContent = "Elegí el negocio para ver tu tarjeta.";
+  document.body.classList.remove("decidiendo");
+})();
+</script>
+</body>
+</html>

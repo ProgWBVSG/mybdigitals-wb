@@ -9,61 +9,174 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bebas+Neue&family=Big+Shoulders+Display:wght@600;700;800;900&family=Yellowtail&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css">
+<style>
+  /* Leyendo: ondas como las del NFC mientras se busca la tarjeta en la base. */
+  .leyendo{position:relative;width:96px;height:96px;margin:46px auto 8px}
+  .leyendo i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acento);opacity:0;animation:onda 1.6s var(--sal) infinite}
+  .leyendo i:nth-child(2){animation-delay:.4s}.leyendo i:nth-child(3){animation-delay:.8s}
+  .leyendo b{position:absolute;inset:34%;border-radius:50%;background:var(--acento)}
+  @keyframes onda{from{transform:scale(.35);opacity:.9}to{transform:scale(1.25);opacity:0}}
+
+  /* El sello de goma que baja y estampa. */
+  .golpe .papel{animation:golpe 260ms ease-out}
+  @keyframes golpe{40%{transform:rotate(-2.5deg) translateY(4px) scale(.985)}}
+  .goma{position:fixed;z-index:20;width:92px;height:150px;margin:-138px 0 0 -46px;pointer-events:none;
+    transform-origin:50% 100%;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45));animation:goma 1150ms var(--sal) both}
+  @keyframes goma{
+    0%{transform:translateY(-70vh) rotate(-14deg);opacity:1}
+    42%{transform:translateY(-34px) rotate(-4deg)}
+    52%{transform:translateY(0) rotate(0) scaleY(.94)}
+    62%{transform:translateY(0) rotate(0);opacity:1}
+    100%{transform:translateY(-60vh) rotate(10deg);opacity:0}}
+  .hueco.toca{box-shadow:0 0 0 6px rgba(0,0,0,.06)}
+  .cuenta{opacity:0;transform:translateY(10px);transition:opacity 380ms var(--sal),transform 380ms var(--sal)}
+  .cuenta.ver{opacity:1;transform:none}
+  .buscar{margin-top:26px;text-align:left}
+  .buscar input{width:100%}
+  @media (prefers-reduced-motion:reduce){.goma{display:none}.golpe .papel,.leyendo i{animation:none}}
+</style>
 </head>
 <body>
 <!-- Esta es la página que abre la tarjeta NFC del mostrador. -->
 <main class="col">
   <div class="logo" data-logo></div>
-  <div class="nfc-sello" id="dibujo" hidden></div>
-  <div class="estado" aria-live="polite">
+
+  <div id="leyendo"><div class="leyendo" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <p class="nota">Buscando tu tarjeta…</p></div>
+
+  <div class="escena" id="escena" hidden><div class="papel"><div class="huecos" id="huecos" role="img"></div></div></div>
+
+  <div class="estado cuenta" id="cuenta" aria-live="polite">
     <h1 id="titulo"></h1>
     <p id="detalle"></p>
   </div>
-  <a class="btn" id="accion" href="index.html">Ver mi tarjeta</a>
+
+  <!-- Abrió el NFC en un navegador donde no tiene la tarjeta guardada -->
+  <form class="buscar" id="buscar" hidden>
+    <div class="campo">
+      <label for="dato">Tu celular o el número de tu tarjeta</label>
+      <input id="dato" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" required>
+    </div>
+    <button class="btn" type="submit">Sumar mi sello</button>
+    <p style="text-align:center;margin-top:10px"><a class="enlace" href="index.html">No tengo tarjeta, quiero sacarla</a></p>
+  </form>
+
+  <a class="btn" id="accion" href="index.html" hidden>Ver mi tarjeta</a>
 </main>
 <p class="firma">Hecho por <a href="https://www.mybdigitals.com" target="_blank" rel="noopener">MYB Digitals</a></p>
 
 <script src="marca.js"></script>
 <script src="datos.js"></script>
 <script>
-(function () {
+(async function () {
   "use strict";
   const T = window.TARJETA, K = T.CONFIG, $ = (s) => document.querySelector(s);
   T.vestir();
   // Modo prueba (para mostrar la demo): cada toque al NFC suma un sello, sin esperar a la próxima visita.
   if (new URLSearchParams(location.search).has("prueba")) K.horasEntreSellosNfc = 0;
-  const codigo = T.guardado.leer("miTarjeta");
-  const c = codigo ? T.porCodigo(codigo) : null;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const espera = (ms) => new Promise((r) => setTimeout(r, quieto ? 0 : ms));
 
-  if (!c) {
-    // Queda anotado: apenas saque la tarjeta, este toque cuenta como su primer sello.
-    T.guardado.poner("selloPendiente", String(Date.now()));
-    $("#titulo").textContent = "Primero sacá tu tarjeta";
-    $("#detalle").textContent = "Te lleva un minuto y este sello ya queda sumado.";
-    $("#accion").textContent = "Sacar mi tarjeta";
-    return;
-  }
   // Recargar la página o volver atrás no es un toque nuevo: no suma otra vez.
   const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-  if (nav && nav.type !== "navigate") {
-    $("#titulo").textContent = "Tenés " + T.sellosDe(c).length + " de " + K.sellos + " sellos";
-    $("#detalle").textContent = "Para sumar otro, acercá el celular al mostrador.";
+  const repetido = nav && nav.type !== "navigate";
+
+  // Primero la base: así el sello se suma sobre la tarjeta de verdad y no sobre una copia vieja.
+  await Promise.race([T.listo, espera(4000)]);
+  await espera(500);
+  $("#leyendo").hidden = true;
+
+  function mostrar(titulo, detalle, conBoton) {
+    $("#titulo").textContent = titulo;
+    $("#detalle").innerHTML = detalle;
+    $("#cuenta").classList.add("ver");
+    $("#accion").hidden = !conBoton;
+  }
+
+  let c = (() => { const cod = T.guardado.leer("miTarjeta"); return cod ? T.porCodigo(cod) : null; })();
+
+  if (!c) {
+    // Queda anotado: si saca la tarjeta ahora, este toque cuenta como su primer sello.
+    T.guardado.poner("selloPendiente", String(Date.now()));
+    mostrar("¿De quién es este sello?", "Poné tu celular o tu número de tarjeta.", false);
+    const form = $("#buscar");
+    form.hidden = false;
+    c = await new Promise((listo) => form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = $("#dato").value.replace(/\D/g, "");
+      const hallado = d && T.clientes().find((x) => x.codigo === d.padStart(4, "0") || (x.tel && x.tel.length >= 6 && (x.tel.endsWith(d.slice(-8)) || d.endsWith(x.tel.slice(-8)))));
+      if (!hallado) {
+        form.classList.remove("mal"); void form.offsetWidth; form.classList.add("mal");
+        $("#detalle").textContent = "No la encontramos. Revisá el número o sacá tu tarjeta.";
+        return;
+      }
+      T.guardado.poner("miTarjeta", hallado.codigo);
+      T.guardado.poner("selloPendiente", "");
+      form.hidden = true;
+      $("#cuenta").classList.remove("ver");
+      listo(hallado);
+    }));
+  }
+
+  // Dibuja la tarjeta con los sellos que ya tenía.
+  function pintarTarjeta(llenos) {
+    let html = "";
+    for (let i = 0; i < K.sellos; i++) {
+      const hito = T.hitoEn(i + 1);
+      html += '<div class="hueco' + (hito ? " premio" : "") + (i < llenos ? " lleno" : "") + '">' +
+        (i < llenos ? T.sello(i, c.codigo, !!hito, false) : hito ? "−" + hito.pct + "%" : i + 1) + "</div>";
+    }
+    $("#huecos").innerHTML = html;
+    $("#escena").hidden = false;
+  }
+
+  if (repetido) {
+    pintarTarjeta(T.sellosDe(c).length);
+    mostrar("Tenés " + T.sellosDe(c).length + " de " + K.sellos, "Para sumar otro, acercá el celular al mostrador.", true);
+    $("#accion").href = "index.html?c=" + c.codigo;
     return;
   }
+
   const r = T.sumar(c.codigo, "nfc");
   if (!r.ok) {
-    $("#titulo").textContent = "Ya sumaste tu sello de hoy";
-    $("#detalle").textContent = "Nos vemos en tu próxima visita.";
+    pintarTarjeta(T.sellosDe(c).length);
+    mostrar("Ya sumaste tu sello de hoy", "Nos vemos en tu próxima visita.", true);
+    $("#accion").href = "index.html?c=" + c.codigo;
     return;
   }
-  const dibujo = $("#dibujo");
-  dibujo.hidden = false;
-  dibujo.innerHTML = T.sello(r.numero - 1, c.codigo, r.descuento > 0, true);
-  if (navigator.vibrate) navigator.vibrate(35);
-  $("#titulo").textContent = "Sello " + r.numero + " de " + K.sellos;
-  $("#detalle").innerHTML = r.descuento
+
+  // Animación: la tarjeta aparece, baja el sello de goma y estampa el hueco que toca.
+  pintarTarjeta(r.numero - 1);
+  const hueco = $("#huecos").children[r.numero - 1];
+  hueco.classList.add("toca");
+  await espera(650);
+  const caja = hueco.getBoundingClientRect();
+  const goma = document.createElement("div");
+  goma.className = "goma";
+  goma.style.left = caja.left + caja.width / 2 + "px";
+  goma.style.top = caja.top + caja.height / 2 + "px";
+  goma.innerHTML = '<svg viewBox="0 0 92 150" width="92" height="150" aria-hidden="true">' +
+    '<circle cx="46" cy="20" r="17" fill="#6B4A2F"/><circle cx="40" cy="14" r="5" fill="#8C6644"/>' +
+    '<path d="M36 34h20l4 58H32z" fill="#5A3D26"/>' +
+    '<rect x="8" y="92" width="76" height="30" rx="5" fill="#7A5434"/>' +
+    '<rect x="12" y="122" width="68" height="16" rx="3" fill="' + getComputedStyle(document.documentElement).getPropertyValue("--acento") + '"/></svg>';
+  document.body.appendChild(goma);
+  await espera(600); // el sello toca el papel
+  const hito = T.hitoEn(r.numero);
+  hueco.classList.remove("toca");
+  hueco.classList.add("lleno");
+  hueco.innerHTML = T.sello(r.numero - 1, c.codigo, !!hito, true);
+  $("#escena").classList.add("golpe");
+  if (navigator.vibrate) navigator.vibrate([18, 40, 30]);
+  await espera(560);
+  goma.remove();
+  mostrar("Sello " + r.numero + " de " + K.sellos, r.descuento
     ? "Esta visita tiene <em>" + r.descuento + "% de descuento</em>"
-    : "¡Listo, " + T.esc(c.nombre.split(" ")[0]) + "!";
+    : "¡Listo, " + T.esc(c.nombre.split(" ")[0]) + "!", true);
+  $("#accion").href = "index.html?c=" + c.codigo + "&nuevo=1";
+  // Y después, la tarjeta completa con el sello nuevo.
+  await espera(2600);
+  location.replace($("#accion").href);
 })();
 </script>
 </body>

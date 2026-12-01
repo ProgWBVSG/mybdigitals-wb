@@ -46,6 +46,10 @@ Base: `https://www.mybdigitals.com/demos/tarjeta/<marca>/demo.html` (también `c
 - API `src/app/api/tarjeta/[negocio]/route.ts` + `src/lib/tarjeta-almacen.ts`: tabla `tarjeta_clientes` (una fila por cliente, con versión para que NFC y panel no se pisen). Variable `TARJETA_DATABASE_URL` (Neon); en desarrollo usa `datos/tarjeta/*.json`; en Vercel sin base, la página sigue andando sólo en el navegador.
 - `datos.js` de tu-cafeteria sincroniza cada 5 s y al volver a la pestaña. `sello.html`: animación de sello de goma, después abre la tarjeta (`?nuevo=1`); si el navegador no tiene la tarjeta, la busca por celular o número. `index.html`: botón "Ya tengo tarjeta".
 
+## NFC universal (2026-12-01)
+- `/qr/sello` → `/demos/tarjeta/nfc.html?prueba=1`: un solo NFC para barbería, restaurante y cafetería. Lee `tubarberia|turestaurante|tucafeteria.miTarjeta`; una tarjeta = va directo al `sello.html` de ese negocio; varias = la última abierta (`myb.tarjetaActiva`, menos de 6 h); si no se sabe, selector. Recargar no suma.
+- Restaurante también usa la base (`turestaurante`). La barbería (`/demos/tu-barberia`) es de su sesión: guarda sólo en el navegador; marca `myb.tarjetaActiva` desde 2026-12-01 (`marca: true` en nfc.html).
+
 ## Estado / modo prueba
 - Los links NFC impresos usan `?prueba=1` (sin espera entre sellos): es modo demo.
 - Los datos viven en el navegador (localStorage): no conecta dos celulares; el sello se suma a la tarjeta abierta en ese mismo navegador.
