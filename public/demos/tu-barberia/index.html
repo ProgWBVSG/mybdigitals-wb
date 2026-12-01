@@ -425,6 +425,7 @@
     const c = T.crear({ nombre, tel: $("#a-tel").value });
     codigo = c.codigo;
     T.guardado.poner("miTarjeta", codigo);
+    marcarActiva();
     history.replaceState(null, "", "?c=" + codigo);
     previos = -1;
     pintar();
@@ -452,6 +453,9 @@
 
   window.addEventListener("tarjeta:cambio", pintar);
   if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo);
+  // NFC universal /qr/sello: avisa que la última tarjeta abierta en este celular es la de la barbería
+  const marcarActiva = () => { if (document.visibilityState === "visible" && codigo) try { localStorage.setItem("myb.tarjetaActiva", JSON.stringify({ rubro: "barberia", t: Date.now() })); } catch (e) {} };
+  marcarActiva(); document.addEventListener("visibilitychange", marcarActiva); window.addEventListener("tarjeta:cambio", marcarActiva);
   pintar();
   pintarCerca();
 })();
