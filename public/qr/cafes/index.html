@@ -19,8 +19,8 @@
 </head>
 <body>
 <main>
-  <h1>¿Dónde estás?</h1>
-  <p style="margin-bottom:22px">Tocá tu café y se suma el sello.</p>
+  <h1>¿En qué café estás?</h1>
+  <p style="margin-bottom:22px">Sólo te lo preguntamos la primera vez.</p>
   <div id="mios"></div>
   <button class="otro" id="otro" type="button" hidden>Estoy en otro café</button>
   <div id="resto"></div>
@@ -33,6 +33,15 @@
   var ultimo = leer("myb.ultimoCafe");
   var tiene = CAFES.filter(function (c) { return leer(c.id + ".miTarjeta"); });
   tiene.sort(function (a, b) { return (ultimo === b.id) - (ultimo === a.id); });
+  // Con tarjeta en el celular va de una: la única que tiene, o la última que abrió.
+  var destino = tiene.length === 1 || (tiene.length && tiene[0].id === ultimo) ? tiene[0] : null;
+  if (destino) {
+    // Recargar o volver atrás no es un toque nuevo: muestra la tarjeta, no suma otro sello.
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    document.body.style.visibility = "hidden";
+    location.replace("/demos/tarjeta/" + destino.slug + (nav && nav.type !== "navigate" ? "/index.html" : "/sello.html"));
+    return;
+  }
   function boton(cafe, fuerte) {
     var b = document.createElement("button");
     b.type = "button";

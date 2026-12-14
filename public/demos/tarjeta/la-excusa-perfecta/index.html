@@ -139,6 +139,8 @@
     $("#vista").hidden = !c;
     $("#saludo").textContent = c ? "Hola, " + c.nombre.split(" ")[0] : "";
     if (!c) return;
+    // Link NFC universal (/qr/cafes): la última tarjeta abierta en este celular.
+    if (document.visibilityState === "visible") try { localStorage.setItem("myb.ultimoCafe", K.id); } catch (e) {}
 
     const n = T.sellosDe(c).length, total = K.sellos;
     let html = "";
@@ -421,6 +423,7 @@
   const ref = new URLSearchParams(location.search).get("ref");
   if (ref && /^\d{4}$/.test(ref) && !codigo) T.guardado.poner("invitadoPor", ref);
   window.addEventListener("tarjeta:cambio", pintar);
+  document.addEventListener("visibilitychange", pintar);
   if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo);
   // Viene de tocar el NFC: el último sello se estampa al abrir la tarjeta.
   const recienSellado = new URLSearchParams(location.search).get("nuevo") === "1";
