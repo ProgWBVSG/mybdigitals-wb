@@ -15,6 +15,7 @@ export const CARTA = [
  },
  {
   "id": "omelette",
+  "foto": "propias/foto-omelette",
   "cat": "desayunos",
   "nombre": "Omelette",
   "desc": "Infusión, omelette de jamón y mozzarella y jugo de naranja.",
@@ -23,6 +24,7 @@ export const CARTA = [
  },
  {
   "id": "saludable",
+  "foto": "propias/foto-saludable",
   "cat": "desayunos",
   "nombre": "Saludable",
   "desc": "Infusión, tostadas de pan multicereal, dip de queso crema, jamón y queso y frutas de estación.",
@@ -31,13 +33,13 @@ export const CARTA = [
  },
  {
   "id": "simple",
+  "foto": "propias/foto-simple",
   "cat": "desayunos",
   "nombre": "Simple",
   "desc": "Infusión con dos medialunas, dos criollos o tres tostadas.",
   "corta": "Infusión con dos medialunas, dos criollos o tres tostadas",
   "precio": 7500,
   "efectivo": 6750,
-  "foto": "desayuno",
   "elegir": {
    "titulo": "¿Con qué?",
    "opciones": [
@@ -51,6 +53,7 @@ export const CARTA = [
  },
  {
   "id": "tostado",
+  "foto": "propias/foto-tostado",
   "cat": "desayunos",
   "nombre": "Tostado",
   "desc": "Infusión y tostado de pan de molde de jamón cocido y queso.",
@@ -85,6 +88,7 @@ export const CARTA = [
  },
  {
   "id": "dulce",
+  "foto": "propias/foto-dulce",
   "cat": "desayunos",
   "nombre": "Dulce",
   "desc": "Infusión y torta individual.",
@@ -155,6 +159,7 @@ export const CARTA = [
  },
  {
   "id": "cortado",
+  "foto": "propias/foto-cortado",
   "cat": "cafe",
   "nombre": "Cortado",
   "desc": "Espresso con un toque de leche.",
@@ -164,12 +169,12 @@ export const CARTA = [
  },
  {
   "id": "flat-white",
+  "foto": "propias/foto-flat-white",
   "cat": "cafe",
   "nombre": "Flat white",
   "desc": "Doble espresso y leche texturizada.",
   "precio": 5200,
   "efectivo": 4700,
-  "foto": "cafeConLeche",
   "elegir": {
    "titulo": "¿Qué leche?",
    "opciones": [
@@ -186,6 +191,7 @@ export const CARTA = [
  },
  {
   "id": "capuchino",
+  "foto": "propias/foto-capuchino",
   "cat": "cafe",
   "nombre": "Capuchino",
   "desc": "Espresso, leche espumada y cacao.",
@@ -200,7 +206,6 @@ export const CARTA = [
   "desc": "Blends en tetera.",
   "precio": 5500,
   "efectivo": 4950,
-  "foto": "te",
   "elegir": {
    "titulo": "¿Qué blend?",
    "opciones": [
@@ -233,6 +238,7 @@ export const CARTA = [
  },
  {
   "id": "ice-latte",
+  "foto": "propias/foto-ice-latte",
   "cat": "frios",
   "nombre": "Ice latte",
   "desc": "Shot de espresso, leche y hielo. Syrup opcional.",
@@ -312,12 +318,12 @@ export const CARTA = [
  },
  {
   "id": "medialuna",
+  "foto": "propias/foto-medialuna",
   "cat": "pasteleria",
   "nombre": "Medialuna",
   "desc": "De manteca, con almíbar.",
   "precio": 1600,
-  "efectivo": 1450,
-  "foto": "medialunas"
+  "efectivo": 1450
  },
  {
   "id": "alfajor",
@@ -356,6 +362,7 @@ export const CARTA = [
  },
  {
   "id": "croissant-pistacho",
+  "foto": "propias/foto-croissant-pistacho",
   "cat": "pasteleria",
   "nombre": "Croissant de pistacho",
   "desc": "Relleno de crema de pistacho.",

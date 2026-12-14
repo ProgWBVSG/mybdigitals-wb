@@ -26,3 +26,15 @@ body{background:#E9D6CF}
 .tarjeta-casa header b{font:700 18px var(--serif);font-style:normal}
 .tarjeta-casa header span,.tarjeta-casa p{color:#291717}
 .sello.on{color:#7A3E44;border-color:#7A3E44;font:700 13px var(--serif)}
+
+/* ── Fotos reales de clientes: el local arriba de cada sección y los platos tal cual se sirven ── */
+#s-desayunos::before,#s-cafe::before,#s-pasteleria::before{content:"";display:block;margin:0 -22px 18px;aspect-ratio:2/1;background:center/cover no-repeat}
+#s-desayunos::before{background-image:url(propias/banner-desayunos.webp)}
+#s-cafe::before{background-image:url(propias/banner-cafe.webp)}
+#s-pasteleria::before{background-image:url(propias/banner-pasteleria.webp)}
+.sec>h2{text-align:center}
+.sec>h2::after{content:"";display:block;width:40px;height:2px;margin:10px auto 0;background:#7FBE9B}
+.fila img{border-radius:10px}
+.hero{border-radius:14px}
+.btn-mesa{background:#7A3E44!important;color:#FFFAF7!important;border:0!important}
+.btn-mesa small{color:rgba(255,250,247,.78)!important}

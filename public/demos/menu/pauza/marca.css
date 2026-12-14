@@ -26,3 +26,16 @@ body{background:#EFE5DB}
 .tarjeta-casa header span,.tarjeta-casa p{color:#2B2E22}
 .sello.on{color:#2B2E22;border-color:#2B2E22;font:600 15px var(--serif)}
 .estado .pt{background:var(--oro)}
+
+.marca .pz-h small{white-space:normal;overflow:visible;text-overflow:clip;max-width:168px;text-align:center;letter-spacing:.14em}
+/* ── Fotos reales de clientes: el local arriba de cada sección y los platos tal cual se sirven ── */
+#s-cafe::before,#s-pasteleria::before,#s-vermut::before{content:"";display:block;margin:0 -22px 18px;aspect-ratio:2/1;background:center/cover no-repeat}
+#s-cafe::before{background-image:url(propias/banner-cafe.webp)}
+#s-pasteleria::before{background-image:url(propias/banner-pasteleria.webp)}
+#s-vermut::before{background-image:url(propias/banner-vermut.webp)}
+.sec>h2{display:flex;align-items:center;gap:14px}
+.sec>h2::after{content:"";flex:1;height:1px;background:#2B2E22;opacity:.22}
+.fila img{border-radius:6px}
+.hero{border-radius:8px}
+.btn-mesa{background:#2B2E22!important;color:#F9F0E9!important}
+.btn-mesa small{color:rgba(249,240,233,.75)!important}

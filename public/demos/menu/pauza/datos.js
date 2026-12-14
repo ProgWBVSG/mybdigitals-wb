@@ -23,6 +23,7 @@ export const CARTA = [
  },
  {
   "id": "cortado",
+  "foto": "propias/foto-cortado",
   "cat": "cafe",
   "nombre": "Cortado",
   "desc": "Espresso con un toque de leche texturizada.",
@@ -40,11 +41,11 @@ export const CARTA = [
  },
  {
   "id": "flat-white",
+  "foto": "propias/foto-flat-white",
   "cat": "cafe",
   "nombre": "Flat white",
   "desc": "Doble ristretto y leche sedosa. El de la casa.",
   "precio": 5000,
-  "foto": "cafeConLeche",
   "elegir": {
    "titulo": "¿Qué leche?",
    "opciones": [
@@ -62,6 +63,7 @@ export const CARTA = [
  },
  {
   "id": "latte",
+  "foto": "propias/foto-latte",
   "cat": "cafe",
   "nombre": "Latte",
   "desc": "Espresso con mucha leche y poca espuma.",
@@ -88,6 +90,7 @@ export const CARTA = [
  },
  {
   "id": "filtrado",
+  "foto": "propias/foto-filtrado",
   "cat": "cafe",
   "nombre": "Filtrado V60",
   "desc": "Método manual, para tomarlo sin apuro. Origen de la semana: Bolivia o El Salvador.",
@@ -108,7 +111,6 @@ export const CARTA = [
   "nombre": "Té en hebras",
   "desc": "En tetera, con leche o limón.",
   "precio": 3900,
-  "foto": "te",
   "elegir": {
    "titulo": "¿Qué té?",
    "opciones": [
@@ -161,12 +163,12 @@ export const CARTA = [
  },
  {
   "id": "desayuno",
+  "foto": "propias/foto-desayuno",
   "cat": "desayunos",
   "nombre": "Desayuno Pauza",
   "desc": "Café con leche, dos medialunas de manteca y jugo de naranja.",
   "corta": "Café, dos medialunas y jugo",
   "precio": 9800,
-  "foto": "desayuno",
   "elegir": {
    "titulo": "¿Qué medialunas?",
    "opciones": [
@@ -205,11 +207,11 @@ export const CARTA = [
  },
  {
   "id": "medialuna",
+  "foto": "propias/foto-medialuna",
   "cat": "desayunos",
   "nombre": "Medialuna de manteca",
   "desc": "Con almíbar, horneada a la mañana.",
-  "precio": 1200,
-  "foto": "medialunas"
+  "precio": 1200
  },
  {
   "id": "avocado",
@@ -240,6 +242,7 @@ export const CARTA = [
  },
  {
   "id": "croissant",
+  "foto": "propias/foto-croissant",
   "cat": "pasteleria",
   "nombre": "Croissant",
   "desc": "Hojaldre de manteca.",
@@ -264,6 +267,7 @@ export const CARTA = [
  },
  {
   "id": "budin",
+  "foto": "propias/foto-budin",
   "cat": "pasteleria",
   "nombre": "Budín del día",
   "desc": "Porción. Hay opción sin TACC.",
@@ -299,6 +303,7 @@ export const CARTA = [
  },
  {
   "id": "sandwich",
+  "foto": "propias/foto-sandwich",
   "cat": "mediodia",
   "nombre": "Sándwich de jamón",
   "desc": "Masa madre, jamón cocido, queso y manteca.",
