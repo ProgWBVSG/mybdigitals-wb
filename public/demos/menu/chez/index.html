@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<script>
+/* =====================================================================
+   DATOS DE LA CARTA DE CHEZ: todo lo que se cambia está acá abajo.
+   Fuentes (14/12/2026):
+     - Productos y precios: su carta en Rappi (local General Paz, Lima 823). Son precios de delivery:
+       en el salón pueden ser distintos. Las categorías son las de esa carta.
+     - "Clásico 1" = 2 medialunas y café con leche (descripción de Rappi vista en el buscador).
+     - Logo, colores (chapa blanca, oliva) y locales: su tarjeta de fidelización (demos/tarjeta/chez).
+   ---------------------------------------------------------------------
+   Cambiar un precio ...... editá el número, sin puntos (7800).
+   Agotar un producto ..... disponible: false  (y true cuando vuelve).
+   Sumar un producto ...... copiá una línea de la misma categoría y cambiá id, nombre y precio.
+   Horarios ............... no hay horarios confirmados de los tres locales: se completan en  horarios.
+   ===================================================================== */
+const PEDIDO_ACTIVO = true;
+
+const DATOS = {
+  local: {
+    nombre: 'CHEZ', slug: 'chez',
+    calle: 'San Lorenzo 135', barrio: 'Nueva Córdoba',
+    instagram: 'chez.cafe',
+    whatsapp: null,
+    url: 'https://www.mybdigitals.com/demos/menu/chez/'
+  },
+  locales: [
+    { nombre: 'San Lorenzo 135', zona: 'Nueva Córdoba', mapa: 'San Lorenzo 135, Córdoba' },
+    { nombre: 'CHEZ Petit', zona: 'Bv. Chacabuco 690', mapa: 'Bv. Chacabuco 690, Córdoba' },
+    { nombre: 'General Paz', zona: 'Lima 823', mapa: 'Lima 823, Córdoba' }
+  ],
+  actualizado: '14/12/2026',
+  fuentePrecios: 'Precios de su carta en Rappi (local General Paz) al 14/12/2026. En el salón pueden ser distintos.',
+  textos: { pedidoVacio: 'Tocá algo de la carta y sumalo. Después se lo mostrás en la barra.' },
+  horarios: {},
+  etiquetas: { 'sin-tacc': { nombre: 'Sin TACC' }, frio: { nombre: 'Frío' } },
+  filtros: ['frio', 'sin-tacc'],
+  extras: {},
+  categorias: [
+    { id: 'autor', nombre: 'Cafés de autor', desc: 'En taza de 8 oz, salvo el doppio.',
+      productos: [
+        { id: 'doppio', nombre: 'Doppio', desc: '2 oz.', alias: 'espresso doble', precio: 4400 },
+        { id: 'americano', nombre: 'Americano', precio: 4560 },
+        { id: 'flat-white', nombre: 'Flat white', precio: 4800 },
+        { id: 'latte', nombre: 'Latte', precio: 4680 },
+        { id: 'caramel-latte', nombre: 'Caramel latte', precio: 7080 },
+        { id: 'matcha-latte', nombre: 'Matcha latte', alias: 'te verde', precio: 6840 },
+        { id: 'capuchino', nombre: 'Capuchino', alias: 'capuccino cappuccino', precio: 7320 },
+        { id: 'mocca', nombre: 'Mocca', alias: 'moca mocaccino', precio: 8280 },
+        { id: 'nutelatte', nombre: 'Nutelatte', alias: 'nutella', precio: 7080 },
+        { id: 'vainilatte', nombre: 'Vainilatte', alias: 'vainilla', precio: 7080 }
+      ] },
+    { id: 'frias', nombre: 'Infusiones frías', etiquetas: ['frio'],
+      productos: [
+        { id: 'ice-latte', nombre: 'Ice latte', desc: '500 ml.', alias: 'iced', precio: 6240 },
+        { id: 'iced-matcha', nombre: 'Iced matcha', precio: 6600 },
+        { id: 'iced-flat', nombre: 'Iced flat', alias: 'flat white frio', precio: 7080 },
+        { id: 'espresso-tonic', nombre: 'Espresso tonic', desc: '500 ml.', precio: 7900 },
+        { id: 'frapu-ddl', nombre: 'Frapuchino de dulce de leche', desc: '500 ml.', alias: 'frappuccino frappe', precio: 9000 },
+        { id: 'frapu-caramelo', nombre: 'Frapuchino de caramelo', desc: '500 ml.', alias: 'frappuccino frappe', precio: 9000 },
+        { id: 'frapu-chocolate', nombre: 'Frapuchino de chocolate', desc: '500 ml.', alias: 'frappuccino frappe', precio: 9000 },
+        { id: 'frapu-nutella', nombre: 'Frapuchino de Nutella', desc: '500 ml.', alias: 'frappuccino frappe', precio: 9000 },
+        { id: 'milkshake-oreo', nombre: 'Milkshake Oreo', desc: '500 ml.', alias: 'batido', precio: 9000 }
+      ] },
+    { id: 'mananas', nombre: 'Mañanas y tardes', desc: 'Para desayunar o merendar.',
+      productos: [
+        { id: 'clasico-1', nombre: 'Clásico 1', desc: 'Dos medialunas y café con leche.', alias: 'desayuno merienda medialunas', precio: 7800 },
+        { id: 'clasico-2', nombre: 'Clásico 2', alias: 'desayuno merienda', precio: 7800 },
+        { id: 'campestre', nombre: 'Campestre', alias: 'desayuno merienda', precio: 10080 },
+        { id: 'bowl', nombre: 'Bowl fruit y pistachos', alias: 'frutas yogur', precio: 9400 },
+        { id: 'kids-1', nombre: 'Menú kids 1', alias: 'chicos niños', precio: 10200 },
+        { id: 'kids-2', nombre: 'Menú kids', alias: 'chicos niños', precio: 10200 }
+      ] },
+    { id: 'tes', nombre: 'Tés de selección', desc: 'En taza de 8 oz.',
+      productos: [
+        { id: 'te-calma', nombre: 'Calma Té', desc: 'Serenidad.', alias: 'te infusion', precio: 5160 },
+        { id: 'te-encuentro', nombre: 'Encuentro de Almas', desc: 'Inspiración.', alias: 'te infusion', precio: 5160 },
+        { id: 'te-earl-grey', nombre: 'Earl Grey Touché', desc: 'Perseverancia.', alias: 'te infusion', precio: 5160 }
+      ] },
+    { id: 'deli', nombre: 'Deli',
+      productos: [
+        { id: 'croissant', nombre: 'Croissant', alias: 'medialuna', precio: 5880 },
+        { id: 'muffin', nombre: 'Muffin', desc: 'Una unidad.', alias: 'magdalena', precio: 8400 },
+        { id: 'alfajor-maicena', nombre: 'Alfajor de maicena', precio: 5500 },
+        { id: 'alfajor-almendras', nombre: 'Alfajor de almendras', precio: 6960 }
+      ] },
+    { id: 'panes', nombre: 'Entre panes',
+      productos: [
+        { id: 'sandwich-campo', nombre: 'Sándwich de campo', alias: 'sandwich', precio: 12600 },
+        { id: 'serrano', nombre: 'Serrano', alias: 'sandwich jamon crudo', precio: 15360 },
+        { id: 'club', nombre: 'Club sándwich', alias: 'sandwich', precio: 17400 }
+      ] },
+    { id: 'sin-tacc', nombre: 'Sin TACC', etiquetas: ['sin-tacc'],
+      productos: [
+        { id: 'jyq-sin-tacc', nombre: 'Sándwich de jamón y queso', alias: 'celiaco sin gluten', precio: 14400 },
+        { id: 'maicena-sin-tacc', nombre: 'Alfajor de maicena', alias: 'celiaco sin gluten', precio: 7800 }
+      ] },
+    { id: 'batidos', nombre: 'Jugos y batidos', etiquetas: ['frio'],
+      productos: [
+        { id: 'limonada', nombre: 'Limonada', precio: 5640 },
+        { id: 'exprimido', nombre: 'Exprimido de naranja', alias: 'jugo', precio: 5640 },
+        { id: 'batido', nombre: 'Batido', desc: 'Mango, frutilla, banana o naranja.', alias: 'licuado smoothie', precio: 6840,
+          opciones: { nombre: 'Fruta', lista: ['Mango', 'Frutilla', 'Banana', 'Naranja'] } }
+      ] },
+    { id: 'gaseosas', nombre: 'Gaseosas',
+      productos: [
+        { id: 'pepsi', nombre: 'Pepsi', desc: '350 ml.', alias: 'gaseosa', precio: 3840 },
+        { id: 'pepsi-black', nombre: 'Pepsi Black', desc: '355 ml.', alias: 'gaseosa', precio: 3840 },
+        { id: 'mirinda', nombre: 'Mirinda naranja', desc: '354 ml.', alias: 'gaseosa', precio: 3840 },
+        { id: 'tonica', nombre: 'Paso de los Toros tónica', desc: '269 ml.', alias: 'gaseosa', precio: 3840 },
+        { id: 'pomelo', nombre: 'Paso de los Toros pomelo', desc: '269 ml.', alias: 'gaseosa', precio: 3840 },
+      ] },
+    { id: 'cervezas', nombre: 'Cervezas',
+      productos: [
+        { id: 'andes', nombre: 'Andes Origen rubia', desc: '473 ml.', alias: 'cerveza birra', precio: 5400 },
+        { id: 'corona', nombre: 'Corona', desc: '330 ml.', alias: 'cerveza birra', precio: 6120 }
+      ] }
+  ],
+  promos: [],
+  pendientes: [
+    'Confirmar si los precios del salón son los mismos que en Rappi.',
+    'Qué traen Clásico 2, Campestre y los menús kids.',
+    'Horarios de cada local.',
+    'Fotos propias de productos.'
+  ]
+};
+</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHEZ | Carta</title>
+<meta name="description" content="Carta de CHEZ café y deli, Córdoba: cafés de autor, infusiones frías, mañanas y tardes, deli, entre panes y sin TACC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CHEZ | Carta">
+<meta property="og:description" content="Carta de CHEZ café y deli, Córdoba: cafés de autor, infusiones frías, mañanas y tardes, deli, entre panes y sin TACC.">
+<meta property="og:image" content="https://www.mybdigitals.com/demos/menu/chez/og.png">
+<meta property="og:url" content="https://www.mybdigitals.com/demos/menu/chez/">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F0E9">
+<script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-chez')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Sacramento&display=swap">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"CHEZ"}</script>
+<style>
+/* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--fondo);color:var(--tinta)}
+html.con-modal{overflow:hidden}
+body{margin:0;min-height:100dvh;font-family:var(--f-texto);font-size:1rem;line-height:1.5;background:var(--fondo);color:var(--tinta);overflow-x:hidden}
+img{max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.precio{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-cat],[data-seccion]{scroll-margin-top:calc(var(--alto-nav,56px) + 12px)}
+#buscar{scroll-margin-top:calc(var(--alto-nav,56px) + 24px)}
+
+/* hoja inferior (celular) / ventana centrada (tablet y compu) */
+.dialogo{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:92dvh;background:transparent;color:var(--tinta);overflow:visible}
+.dialogo::backdrop{background:rgb(0 0 0 / .45)}
+.hoja{position:relative;display:flex;flex-direction:column;gap:14px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--superficie);padding:22px 18px calc(18px + env(safe-area-inset-bottom));border-radius:var(--radio-hoja) var(--radio-hoja) 0 0}
+.dialogo[open] .hoja{animation:sube .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+@media (min-width:768px){.dialogo{margin:auto;max-width:520px}.hoja{border-radius:var(--radio-hoja)}}
+.hoja-cerrar{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radio);color:var(--tinta)}
+.ficha-titulo{padding-right:48px}
+.ficha-grupo{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ficha-grupo legend{padding:0;margin-bottom:8px;font-weight:700}
+.ficha-opciones{display:grid;gap:8px}
+.opcion{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border:2px solid var(--linea);border-radius:var(--radio);cursor:pointer}
+.opcion:has(input:checked){border-color:var(--acento)}
+.opcion:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.opcion input{width:20px;height:20px;margin:0;accent-color:var(--acento);flex:none}
+.opcion span{flex:1}
+.ficha-etqs{display:flex;flex-wrap:wrap;gap:8px}
+.ficha-aviso{font-size:.9rem;color:var(--tenue)}
+.ficha-agotado{color:var(--tinta);font-weight:700}
+.hoja-pie{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:4px -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--superficie)}
+.boton,.boton-sec,.boton-texto{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:var(--radio);font-weight:700;text-decoration:none;text-align:center}
+.boton{width:100%;background:var(--acento);color:var(--acento-tinta)}
+.boton .precio{margin-left:auto}
+.boton-sec{border:2px solid currentColor}
+.boton-texto{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* barra de pedido */
+.barra-pedido{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.barra-pedido .boton{pointer-events:auto;max-width:520px;margin:0 auto;display:flex;box-shadow:0 6px 24px rgb(0 0 0 / .22)}
+.barra-pedido .cuenta{min-width:28px;height:28px;padding:0 6px;display:inline-grid;place-items:center;border-radius:99px;background:var(--acento-tinta);color:var(--acento);font-size:.9rem}
+.barra-pedido.latido .boton{animation:latido .35s ease}
+@keyframes latido{50%{transform:scale(1.04)}}
+body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
+
+/* pedido */
+.pedido-lista{list-style:none;margin:0;padding:0;display:grid}
+.pedido-linea{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.pedido-nombre{grid-column:1/-1;display:grid}
+.pedido-nombre span{font-size:.9rem;color:var(--tenue)}
+.pedido-cant{display:flex;align-items:center;gap:4px}
+.pedido-cant output{min-width:28px;text-align:center;font-weight:700}
+.paso{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--linea);border-radius:var(--radio)}
+.pedido-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15rem}
+.pedido-nota{font-size:.9rem;color:var(--tenue)}
+.pedido-acciones{display:grid;gap:10px}
+.pedido-pantalla{display:none}
+.mostrando .hoja-pedido>*:not(.pedido-pantalla){display:none}
+.mostrando .pedido-pantalla{display:grid;gap:16px}
+.pedido-pantalla ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.5rem;line-height:1.25}
+.pedido-pantalla small{display:block;font-size:1rem;color:var(--tenue)}
+.pantalla-total{font-size:1.25rem;font-weight:700}
+
+.aviso{position:fixed;left:50%;bottom:96px;z-index:30;transform:translate(-50%,20px);opacity:0;max-width:calc(100% - 32px);padding:10px 16px;border-radius:var(--radio);background:var(--tinta);color:var(--fondo);font-size:.95rem;pointer-events:none;transition:opacity .2s,transform .2s}
+.aviso.visible{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* ---- CHEZ café y deli: chapa blanca acanalada, oliva #7E7738, baldosa calcárea; Montserrat + Sacramento ---- */
+:root{
+  --f-titulo:"Montserrat",system-ui,sans-serif; --f-texto:"Montserrat",system-ui,sans-serif; --f-cursiva:"Sacramento",cursive;
+  --oliva:#7E7738; --oliva-hondo:#5E5926; --madera:#D9BC8F;
+  --fondo:#F2F0E9; --superficie:#FFFFFF; --tinta:#33312A; --tenue:#6A6656; --linea:#DCD7C8;
+  --acento:#7E7738; --acento-tinta:#FFFFFF; --foco:#5E5926;
+  --radio:4px; --radio-hoja:10px; --alto-nav:132px;
+  --chapa:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 7px,rgba(0,0,0,.028) 9px 13px,rgba(255,255,255,.75) 15px 22px);
+  --calcarea:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23A9A493' stroke-width='1.2'%3E%3Cpath d='M24 4 44 24 24 44 4 24z'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3Cpath d='M0 0h12a12 12 0 0 1-12 12zM48 0H36a12 12 0 0 0 12 12zM0 48h12a12 12 0 0 0-12-12zM48 48H36a12 12 0 0 1 12-12z'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme:light;
+}
+[data-tema="oscuro"]{
+  --fondo:#1C1B17; --superficie:#24231E; --tinta:#EEEBE0; --tenue:#B5B09E; --linea:#3A382F;
+  --acento:#B3AA66; --acento-tinta:#1C1B17; --foco:#B3AA66; --oliva:#B3AA66;
+  --chapa:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 7px,rgba(0,0,0,.12) 9px 13px,rgba(255,255,255,.02) 15px 22px);
+  color-scheme:dark;
+}
+body{background:var(--chapa),var(--fondo)}
+.saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta)}
+.saltar:focus{top:12px}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--tinta)}
+
+.cabeza{position:sticky;top:0;z-index:20;background:var(--chapa),var(--fondo);border-bottom:1px solid var(--linea)}
+.banda{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:82px;padding:0 10px}
+.logo{justify-self:center}
+/* el logo de la fachada: vapor sobre la C, CHEZ y "café y deli" en cursiva */
+.chez{position:relative;display:block;width:150px;height:64px;color:var(--tinta)}
+.chez b{position:absolute;left:14px;top:14px;font:600 37px/1 var(--f-titulo);letter-spacing:.07em}
+.chez i{position:absolute;left:58px;top:46px;font:400 20px/1 var(--f-cursiva);font-style:normal;white-space:nowrap;color:var(--oliva)}
+.chez-vapor{position:absolute;left:6px;top:-4px;width:14px;height:30px;overflow:visible}
+.chez-vapor path{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:110;animation:vapor 3.6s ease-in-out infinite}
+@keyframes vapor{0%{stroke-dashoffset:110}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-110}}
+.tabs-in{max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;height:48px;padding:0 12px;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--tinta);border-bottom-color:var(--oliva)}
+
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
+
+/* intro: la banda oliva del cartel y los tres locales */
+.intro{margin:0 -16px;padding:22px 16px 24px;display:grid;gap:14px;justify-items:center;text-align:center;background:var(--calcarea) center/48px,var(--superficie);border-bottom:1px solid var(--linea)}
+.lema{display:inline-block;padding:8px 16px;background:var(--oliva);color:#fff;font-weight:600;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
+.locales{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.locales li{display:grid;padding:8px 12px;background:var(--superficie);border:1px solid var(--linea);font-size:.82rem;color:var(--tenue)}
+.locales b{color:var(--tinta);font-size:.9rem}
+
+.buscador{display:grid;gap:10px;margin-top:22px}
+.campo{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px solid var(--linea);background:var(--superficie);color:var(--tenue)}
+.campo:focus-within{border-color:var(--oliva);outline:3px solid var(--foco);outline-offset:2px}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1rem;min-height:48px;color:var(--tinta)}
+.campo input::placeholder{color:var(--tenue)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtro{min-height:40px;padding:0 16px;border:1px solid var(--linea);background:var(--superficie);font-weight:600;font-size:.85rem;letter-spacing:.06em}
+.filtro[aria-pressed="true"]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.resultado{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--tenue)}
+.resultado:not(:has(:not(:empty):not([hidden]))){display:none}
+.resultado .boton-texto{min-height:44px;color:var(--tinta);text-decoration:underline}
+
+.titulo-2{font:600 1.05rem/1.2 var(--f-titulo);letter-spacing:.16em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid var(--oliva);display:inline-block}
+.titulo-3{font:600 .95rem/1.2 var(--f-titulo);letter-spacing:.16em;text-transform:uppercase}
+.cat{margin-top:34px;scroll-margin-top:var(--alto-nav)}
+.cat-desc{color:var(--tenue);margin-top:8px;font-size:.92rem}
+.lista{list-style:none;margin:6px 0 0;padding:0}
+.fila{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 0;text-align:left;border-bottom:1px dashed var(--linea)}
+.fila-texto{flex:1;min-width:0;display:grid;gap:2px}
+.fila-nombre{font-weight:600;font-size:1rem}
+.fila-desc{color:var(--tenue);font-size:.86rem}
+.precio{font-weight:700;font-variant-numeric:lining-nums}
+.mas{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1.5px solid var(--oliva);color:var(--oliva);border-radius:50%}
+.mas svg{width:16px;height:16px}
+@media (hover:hover){.fila:hover .fila-nombre{text-decoration:underline;text-underline-offset:3px}}
+[data-agotado] .fila{opacity:.55}
+
+.vacio{display:grid;gap:8px;justify-items:start;padding:36px 0}
+.boton-linea{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1px solid var(--tinta);color:var(--tinta)}
+
+.pie{display:grid;gap:12px;margin-top:48px;padding-top:26px;border-top:1px solid var(--linea)}
+.pie-locales{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.enlace{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:1px solid var(--linea);background:var(--superficie);text-decoration:none;font-size:.92rem}
+.actualizado{color:var(--tenue);font-size:.86rem}
+
+.ficha-titulo{font:600 1.4rem/1.2 var(--f-titulo)}
+.dialogo .boton,.barra-pedido .boton{border-radius:6px;background:var(--oliva);color:#fff}
+
+@media (min-width:700px){
+  main{padding:0 24px 56px}
+  .intro{margin:0 -24px;padding:30px 24px 32px}
+  .banda{height:96px}
+  .chez{zoom:1.25}
+  .carta{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}
+  .pie-locales{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1000px){.carta{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.chez-vapor path{animation:none;stroke-dasharray:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
+<script>
+/* Vista de CHEZ café y deli: la fachada (chapa blanca acanalada, oliva, baldosa calcárea) y su logo con vapor. */
+const VISTA = {
+  pagina(c) {
+    const { D, esc, plata, ICON } = c;
+    const fila = p => `<li data-p="${p.id}"${p.disponible === false ? ' data-agotado' : ''}>
+      <button type="button" class="fila" data-abrir="${p.id}">
+        <span class="fila-texto"><span class="fila-nombre">${esc(p.nombre)}</span>${p.desc ? `<span class="fila-desc">${esc(p.desc)}</span>` : ''}</span>
+        <b class="precio">${plata(p.precio)}</b>
+        <span class="mas" aria-hidden="true">${ICON.mas}</span>
+      </button></li>`;
+    const mapa = l => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('CHEZ café, ' + l.mapa + ', Argentina')}`;
+    return `<a class="saltar" href="#carta">Ir a la carta</a>
+    <div class="cabeza">
+      <div class="banda">
+        <button type="button" class="icono" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
+        <h1 class="logo"><span class="chez" aria-hidden="true">
+          <svg class="chez-vapor" viewBox="0 0 30 64"><path d="M17 62c-9-6-11-13-5-20s6-12-1-18c-5-4-5-10 1-15 2-2 5-3 7-6"/></svg>
+          <b>CHEZ</b><i>café y deli</i></span><span class="sr">CHEZ café y deli</span></h1>
+        <button type="button" class="icono" data-tema-boton></button>
+      </div>
+      <nav class="tabs" data-scroller aria-label="Categorías"><div class="tabs-in">${D.categorias.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</div></nav>
+    </div>
+
+    <main id="carta" tabindex="-1">
+      <section class="intro" aria-label="CHEZ">
+        <p class="lema">Despertá tus sentidos</p>
+        <ul class="locales">${D.locales.map(l => `<li><b>${esc(l.nombre)}</b><span>${esc(l.zona)}</span></li>`).join('')}</ul>
+      </section>
+
+      <form class="buscador" data-buscador role="search">
+        <label for="buscar" class="sr">Buscar en la carta</label>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá flat white, croissant…" autocomplete="off" enterkeyhint="search"></div>
+        <div class="filtros" role="group" aria-label="Filtrar la carta">${D.filtros.map(f => `<button type="button" class="filtro" data-filtro="${f}" aria-pressed="false">${esc(D.etiquetas[f].nombre)}</button>`).join('')}</div>
+        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
+      </form>
+
+      <div class="carta">
+      ${D.categorias.map(k => `<section class="cat" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <h2 id="t-${k.id}" class="titulo-2">${esc(k.nombre)}</h2>
+        ${k.desc ? `<p class="cat-desc">${esc(k.desc)}</p>` : ''}
+        <ul class="lista">${k.productos.map(fila).join('')}</ul>
+      </section>`).join('')}
+      </div>
+
+      <div class="vacio" data-vacio hidden>
+        <p class="titulo-2">No lo encontramos.</p>
+        <p>Probá con otra palabra o mirá la carta completa.</p>
+        <button type="button" class="boton-linea" data-limpiar>Ver toda la carta</button>
+      </div>
+
+      <footer class="pie">
+        <h2 class="titulo-3">Locales</h2>
+        <ul class="pie-locales">${D.locales.map(l => `<li><a class="enlace" href="${mapa(l)}" target="_blank" rel="noopener">${ICON.mapa}<span><b>${esc(l.nombre)}</b> ${esc(l.zona)}</span></a></li>`).join('')}</ul>
+        ${D.local.instagram ? `<a class="enlace" href="https://www.instagram.com/${esc(D.local.instagram)}/" target="_blank" rel="noopener">${ICON.ig}<span>@${esc(D.local.instagram)}</span></a>` : ''}
+        <p class="actualizado">${esc(D.fuentePrecios)}</p>
+      </footer>
+    </main>`;
+  }
+};
+</script>
+<script>
+/* ======================================================================
+   MOTOR DEL MENÚ (común a los tres locales)
+   Para cambiar precios, productos, promos u horarios NO toques esto:
+   todo está en DATOS, arriba de todo en el archivo.
+   ====================================================================== */
+(() => {
+'use strict';
+const D = DATOS, V = VISTA, PEDIDO = typeof PEDIDO_ACTIVO === 'undefined' ? true : !!PEDIDO_ACTIVO;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const plata = n => n == null ? null : '$' + miles(n);
+// "Capuchino", "capuccino" y "CAPPUCCINO" quedan iguales: sin tildes, sin mayúsculas, sin letras dobles, ch=c, z=s, v=b, k=c
+const plegar = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/ch/g, 'c').replace(/k/g, 'c').replace(/z/g, 's').replace(/v/g, 'b')
+  .replace(/([a-z])\1+/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ico = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICON = {
+  lupa: ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>'),
+  luna: ico('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'),
+  sol: ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  cerrar: ico('<path d="M6 6l12 12M18 6 6 18"/>'),
+  mas: ico('<path d="M12 5v14M5 12h14"/>'),
+  menos: ico('<path d="M5 12h14"/>'),
+  ig: ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
+  mapa: ico('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  wa: ico('<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z"/>'),
+  tienda: ico('<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')
+};
+
+/* ---------- productos ---------- */
+const PROD = new Map();
+for (const c of D.categorias) for (const p of c.productos) {
+  p.cat = c;
+  // etiquetas automáticas: la variante "Frío" suma la etiqueta frío, la leche vegetal suma "vegetal", etc.
+  const et = new Set(p.etiquetas || []);
+  for (const v of c.variantes || []) if (v.etiqueta && p.precios?.[v.id] != null) et.add(v.etiqueta);
+  for (const x of p.extras || []) if (D.extras[x]?.etiqueta) et.add(D.extras[x].etiqueta);
+  for (const e of c.etiquetas || []) et.add(e);
+  p.etiquetas = [...et];
+  p._t = plegar([p.nombre, p.desc, p.alias, c.nombre, p.grupo, ...(p.etiquetas || []).map(e => D.etiquetas[e]?.nombre), ...(p.animos || []).map(a => D.animos?.find(x => x.id === a)?.nombre)].join(' '));
+  PROD.set(p.id, p);
+}
+const variantes = p => p.precios
+  ? (p.cat.variantes || []).filter(v => p.precios[v.id] != null).map(v => ({ id: v.id, nombre: v.nombre, precio: p.precios[v.id] }))
+  : [{ id: 'u', nombre: '', precio: p.precio ?? null }];
+const desde = p => { const ps = variantes(p).map(v => v.precio).filter(x => x != null); return ps.length ? Math.min(...ps) : null; };
+
+/* ---------- horarios (hora de Córdoba) ---------- */
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const fmtCba = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Cordoba', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function relojCba(fecha) {
+  const o = {}; for (const x of fmtCba.formatToParts(fecha)) o[x.type] = x.value;
+  return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), min: (+o.hour % 24) * 60 + +o.minute };
+}
+const aMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const hhmm = s => s.replace(/^0/, '');
+// Para probar: agregá ?ahora=2026-12-19T14:00 a la dirección (hora de Córdoba)
+function ahora() {
+  const q = new URLSearchParams(location.search).get('ahora');
+  return q ? new Date(q + (q.length <= 16 ? ':00' : '') + '-03:00') : new Date();
+}
+function estado(fecha = ahora()) {
+  const { dia, min } = relojCba(fecha), H = D.horarios, hoy = H[dia] || [];
+  for (const [a, c] of hoy) if (min >= aMin(a) && min < aMin(c)) {
+    const resta = aMin(c) - min;
+    return { abierto: true, texto: resta <= 30 ? `Abierto, cierra en ${resta} min` : `Abierto ahora, cierra a las ${hhmm(c)}` };
+  }
+  for (const [a] of hoy) if (aMin(a) > min) return { abierto: false, texto: `Cerrado, abre hoy a las ${hhmm(a)}` };
+  for (let k = 1; k <= 7; k++) {
+    const d = (dia + k) % 7, t = H[d];
+    if (t && t.length) return { abierto: false, texto: `Cerrado, abre ${k === 1 ? 'mañana' : 'el ' + DIAS[d]} a las ${hhmm(t[0][0])}` };
+  }
+  return { abierto: false, texto: 'Cerrado' };
+}
+function horariosTexto() {
+  const g = [], cap = s => s[0].toUpperCase() + s.slice(1);
+  for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+    const t = D.horarios[d] || [], k = JSON.stringify(t), u = g[g.length - 1];
+    if (u && u.k === k) u.hasta = d; else g.push({ k, desde: d, hasta: d, t });
+  }
+  return g.map(x => ({
+    dias: x.desde === x.hasta ? cap(DIAS[x.desde]) : `${cap(DIAS[x.desde])} a ${DIAS[x.hasta]}`,
+    horas: x.t.length ? x.t.map(([a, c]) => `${hhmm(a)} a ${hhmm(c)}`).join(' y ') : 'Cerrado'
+  }));
+}
+function pintarEstado() {
+  const e = estado();
+  $$('[data-estado]').forEach(n => { n.textContent = e.texto; n.dataset.abierto = e.abierto; });
+}
+
+/* ---------- enlaces: sólo los que existen en DATOS ---------- */
+function links() {
+  const L = D.local, a = [];
+  if (L.instagram) a.push({ id: 'ig', nombre: 'Instagram', url: `https://www.instagram.com/${L.instagram}/`, icono: ICON.ig });
+  a.push({ id: 'mapa', nombre: 'Cómo llegar', url: L.mapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(L.nombre + ', ' + L.calle + ', Córdoba, Argentina')}`, icono: ICON.mapa });
+  if (L.whatsapp) a.push({ id: 'wa', nombre: 'WhatsApp', url: `https://wa.me/${L.whatsapp}`, icono: ICON.wa });
+  if (L.tienda) a.push({ id: 'tienda', nombre: 'Tienda online', url: L.tienda, icono: ICON.tienda });
+  return a;
+}
+function jsonld() {
+  const L = D.local, en = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let s = $('#ld'); if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld'; document.head.appendChild(s); }
+  s.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: L.nombre, url: L.url || location.href, menu: L.url || location.href,
+    address: { '@type': 'PostalAddress', streetAddress: L.calle, addressLocality: 'Córdoba', addressRegion: 'Córdoba', addressCountry: 'AR' },
+    sameAs: [L.instagram && `https://www.instagram.com/${L.instagram}/`, L.web, L.tienda].filter(Boolean),
+    openingHoursSpecification: Object.entries(D.horarios).flatMap(([d, t]) => t.map(([a, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: en[d], opens: a, closes: c })))
+  });
+}
+
+/* ---------- filtros y búsqueda ---------- */
+const st = { q: '', qs: [], f: new Set(), animo: null };
+function coincide(p) {
+  if (st.qs.length && !st.qs.every(w => p._t.includes(w))) return false;
+  for (const f of st.f) if (!(p.etiquetas || []).includes(f)) return false;
+  if (st.animo && !(p.animos || []).includes(st.animo)) return false;
+  return true;
+}
+function aplicar() {
+  st.qs = plegar(st.q).split(' ').filter(Boolean);
+  let total = 0;
+  for (const c of D.categorias) {
+    let n = 0;
+    for (const p of c.productos) { const ok = coincide(p); n += ok; $$(`[data-p="${p.id}"]`).forEach(e => { e.hidden = !ok; }); }
+    $$(`[data-cat="${c.id}"] [data-grupo]`).forEach(g => { g.hidden = !$$('[data-p]', g).some(e => !e.hidden); });
+    $$(`[data-cat="${c.id}"]`).forEach(e => { e.hidden = !n; });
+    $$(`[data-nav="${c.id}"]`).forEach(e => { e.hidden = !n; });
+    total += n;
+  }
+  const filtrando = !!(st.qs.length || st.f.size || st.animo);
+  document.documentElement.toggleAttribute('data-filtrando', filtrando);
+  $$('[data-vacio]').forEach(e => { e.hidden = total > 0; });
+  $$('[data-resultado]').forEach(e => { e.textContent = filtrando && total ? `${total} ${total === 1 ? 'opción' : 'opciones'}` : (filtrando ? 'Nada por acá' : ''); });
+  $$('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', st.f.has(b.dataset.filtro)));
+  $$('[data-animo]').forEach(b => b.setAttribute('aria-pressed', st.animo === b.dataset.animo));
+  $$('[data-limpiar]').forEach(b => { b.hidden = !filtrando; });
+  return total;
+}
+function limpiar() { st.q = ''; st.f.clear(); st.animo = null; const b = $('#buscar'); if (b) b.value = ''; aplicar(); }
+
+/* ---------- sección activa al scrollear ---------- */
+function espia() {
+  const secciones = $$('[data-cat],[data-seccion]');
+  const marcar = id => {
+    $$('[data-nav]').forEach(a => { if (a.dataset.nav === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    for (const sc of $$('[data-scroller]')) {
+      const a = $(`[data-nav="${id}"]`, sc);
+      if (a && sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: Math.max(0, a.offsetLeft - 56), behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) marcar(e.target.dataset.cat || e.target.dataset.seccion); }, { rootMargin: '-35% 0px -60% 0px' });
+  secciones.forEach(s => io.observe(s));
+}
+
+/* ---------- ficha de producto (hoja inferior) ---------- */
+const KEY = 'pedido-' + D.local.slug;
+let pedido = [];
+try { pedido = (JSON.parse(localStorage.getItem(KEY)) || []).filter(l => PROD.has(l.id)); } catch { pedido = []; }
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(pedido)); } catch {} };
+const precioLinea = l => {
+  const v = variantes(PROD.get(l.id)).find(v => v.id === l.v);
+  if (!v || v.precio == null) return null;
+  return v.precio + (l.x || []).reduce((s, x) => s + (D.extras[x]?.precio || 0), 0);
+};
+const detalleLinea = l => {
+  const p = PROD.get(l.id), v = variantes(p).find(v => v.id === l.v);
+  return [v?.nombre, l.o, ...(l.x || []).map(x => D.extras[x]?.nombre)].filter(Boolean).join(', ');
+};
+const etqHTML = id => V.etiqueta ? V.etiqueta(id, ctx) : `<span class="etq">${esc(D.etiquetas[id]?.nombre || id)}</span>`;
+
+let fichaP = null, volverA = null;
+function abrirDialogo(dlg) { volverA = document.activeElement; document.documentElement.classList.add('con-modal'); dlg.showModal(); }
+function cerrarDialogo(dlg) { if (dlg.open) dlg.close(); }
+function ficha(id) {
+  const p = PROD.get(id); if (!p) return;
+  fichaP = p;
+  const vs = variantes(p), dlg = $('#ficha'), c = p.cat;
+  const agotado = p.disponible === false, sePide = PEDIDO && !c.tienda && !agotado;
+  const opc = p.opciones ? `<fieldset class="ficha-grupo"><legend>${esc(p.opciones.nombre)}</legend><div class="ficha-opciones">${p.opciones.lista.map((o, i) => `<label class="opcion"><input type="radio" name="o" value="${esc(o)}" ${i ? '' : 'checked'}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>` : '';
+  const vsHTML = vs.length > 1 || vs[0].nombre ? `<fieldset class="ficha-grupo"><legend>${esc(c.variantesNombre || 'Elegí')}</legend><div class="ficha-opciones">${vs.map((v, i) => `<label class="opcion"><input type="radio" name="v" value="${v.id}" ${i ? '' : 'checked'}><span>${esc(v.nombre)}</span><b class="precio">${plata(v.precio) ?? 'a confirmar'}</b></label>`).join('')}</div></fieldset>` : '';
+  const exHTML = (p.extras || []).length ? `<fieldset class="ficha-grupo"><legend>Extras</legend><div class="ficha-opciones">${p.extras.map(x => `<label class="opcion"><input type="checkbox" name="x" value="${x}"><span>${esc(D.extras[x].nombre)}</span><b class="precio">+${plata(D.extras[x].precio)}</b></label>`).join('')}</div></fieldset>` : '';
+  dlg.innerHTML = `<form method="dialog" class="hoja" aria-labelledby="ficha-titulo">
+    <button type="button" class="hoja-cerrar" data-cerrar aria-label="Cerrar ficha">${ICON.cerrar}</button>
+    ${V.fichaCabeza ? V.fichaCabeza(p, ctx) : ''}
+    <h2 id="ficha-titulo" class="ficha-titulo">${esc(p.nombre)}</h2>
+    ${p.desc ? `<p class="ficha-desc">${esc(p.desc)}</p>` : ''}
+    ${(p.etiquetas || []).length ? `<p class="ficha-etqs">${p.etiquetas.map(etqHTML).join('')}</p>` : ''}
+    ${p.ejemplo ? '<p class="ficha-aviso">Producto de ejemplo: falta confirmarlo con el local.</p>' : ''}
+    ${agotado ? '<p class="ficha-aviso ficha-agotado" role="status">Hoy se terminó. Preguntá en la barra si vuelve más tarde.</p>' : ''}
+    ${vsHTML}${opc}${sePide ? exHTML : ''}
+    ${c.tienda ? `<p class="ficha-desc">Lo encontrás en el local${D.local.tienda ? ' y en la tienda online' : ''}.</p>${D.local.tienda ? `<a class="boton-sec" href="${esc(D.local.tienda)}" target="_blank" rel="noopener">${ICON.tienda}<span>Ver en la tienda online</span></a>` : ''}` : ''}
+    ${sePide ? `<div class="hoja-pie"><button type="button" class="boton" data-agregar><span>Agregar al pedido</span><b class="precio" data-ficha-precio></b></button></div>` : ''}
+  </form>`;
+  const precioFicha = () => {
+    const f = $('.hoja', dlg), v = f.v ? (f.v.value ?? f.v[0]?.value) : vs[0].id;
+    const l = { id: p.id, v: v || vs[0].id, x: $$('input[name=x]:checked', f).map(i => i.value) };
+    const n = precioLinea(l); const b = $('[data-ficha-precio]', dlg); if (b) b.textContent = n == null ? '' : plata(n);
+  };
+  dlg.oninput = precioFicha; precioFicha();
+  abrirDialogo(dlg);
+  $('.hoja-cerrar', dlg).focus();
+}
+function agregarDesdeFicha() {
+  const p = fichaP, f = $('#ficha .hoja'), vs = variantes(p);
+  const v = $('input[name=v]:checked', f)?.value || vs[0].id, o = $('input[name=o]:checked', f)?.value || '';
+  const x = $$('input[name=x]:checked', f).map(i => i.value).sort();
+  const k = [p.id, v, o, x.join('+')].join('|');
+  const l = pedido.find(l => l.k === k);
+  if (l) l.n++; else pedido.push({ k, id: p.id, v, o, x, n: 1 });
+  guardar(); pintarPedido();
+  cerrarDialogo($('#ficha'));
+  avisar(`Sumaste ${p.nombre}${detalleLinea({ id: p.id, v, o, x }) ? ' (' + detalleLinea({ id: p.id, v, o, x }) + ')' : ''} al pedido`);
+  const b = $('.barra-pedido'); if (b && !reduce) { b.classList.remove('latido'); void b.offsetWidth; b.classList.add('latido'); }
+}
+
+/* ---------- mi pedido ---------- */
+function totales() {
+  let n = 0, t = 0, faltan = false;
+  for (const l of pedido) { n += l.n; const pl = precioLinea(l); if (pl == null) faltan = true; else t += pl * l.n; }
+  return { n, t, faltan };
+}
+function pintarPedido() {
+  if (!PEDIDO) return;
+  const { n, t, faltan } = totales(), bar = $('.barra-pedido');
+  bar.hidden = n === 0;
+  $('[data-pedido-cuenta]', bar).textContent = n;
+  $('[data-pedido-total]', bar).textContent = t ? plata(t) + (faltan ? ' + a confirmar' : '') : '';
+  const dlg = $('#pedido'); if (dlg.open) pintarDialogoPedido();
+}
+function textoPedido() {
+  const { t, faltan } = totales();
+  return `Hola ${D.local.nombre}! Quiero pedir:\n` + pedido.map(l => `${l.n} x ${PROD.get(l.id).nombre}${detalleLinea(l) ? ' (' + detalleLinea(l) + ')' : ''}`).join('\n') + `\nTotal sin promos: ${plata(t)}${faltan ? ' + precios a confirmar' : ''}`;
+}
+function pintarDialogoPedido() {
+  const dlg = $('#pedido'), { n, t, faltan } = totales(), wa = D.local.whatsapp;
+  const foco = document.activeElement?.dataset?.mas || document.activeElement?.dataset?.menos;
+  dlg.innerHTML = `<div class="hoja hoja-pedido" aria-labelledby="pedido-titulo">
+    <button type="button" class="hoja-cerrar" data-cerrar aria-label="Cerrar pedido">${ICON.cerrar}</button>
+    <h2 id="pedido-titulo" class="ficha-titulo">${n ? 'Mi pedido' : 'Tu pedido está vacío'}</h2>
+    ${n ? `<ul class="pedido-lista">${pedido.map(l => {
+      const p = PROD.get(l.id), pl = precioLinea(l);
+      return `<li class="pedido-linea"><div class="pedido-nombre"><b>${esc(p.nombre)}</b>${detalleLinea(l) ? `<span>${esc(detalleLinea(l))}</span>` : ''}</div>
+        <div class="pedido-cant"><button type="button" class="paso" data-menos="${esc(l.k)}" aria-label="Sacar uno de ${esc(p.nombre)}">${ICON.menos}</button><output aria-label="Cantidad">${l.n}</output><button type="button" class="paso" data-mas="${esc(l.k)}" aria-label="Sumar uno de ${esc(p.nombre)}">${ICON.mas}</button></div>
+        <b class="precio">${pl == null ? 'a confirmar' : plata(pl * l.n)}</b></li>`;
+    }).join('')}</ul>
+    <p class="pedido-total"><span>Total sin promos</span><b class="precio">${plata(t)}${faltan ? ' + a confirmar' : ''}</b></p>
+    <p class="pedido-nota">Las promos las aplica la caja. Este pedido queda sólo en tu celular.</p>
+    <div class="pedido-acciones">
+      <button type="button" class="boton" data-mostrar>Mostrar en la caja</button>
+      ${wa ? `<a class="boton-sec" href="https://wa.me/${wa}?text=${encodeURIComponent(textoPedido())}" target="_blank" rel="noopener">${ICON.wa}<span>Enviar por WhatsApp</span></a>` : ''}
+      <button type="button" class="boton-texto" data-vaciar>Vaciar pedido</button>
+    </div>
+    <div class="pedido-pantalla" aria-label="Pedido para mostrar en la caja">
+      <p class="pantalla-local">${esc(D.local.nombre)}</p>
+      <ul>${pedido.map(l => `<li><b>${l.n} ×</b> ${esc(PROD.get(l.id).nombre)}${detalleLinea(l) ? `<small>${esc(detalleLinea(l))}</small>` : ''}</li>`).join('')}</ul>
+      <p class="pantalla-total">Total sin promos ${plata(t)}${faltan ? ' + a confirmar' : ''}</p>
+      <button type="button" class="boton-sec" data-volver>Volver al pedido</button>
+    </div>` : `<p class="ficha-desc">${esc(D.textos?.pedidoVacio || 'Tocá un producto y sumalo con “Agregar al pedido”.')}</p><button type="button" class="boton" data-cerrar>Ver la carta</button>`}
+  </div>`;
+  if (foco) $(`[data-mas="${CSS.escape(foco)}"],[data-menos="${CSS.escape(foco)}"]`, dlg)?.focus();
+  else $('.hoja-cerrar', dlg).focus();
+}
+function abrirPedido() { const dlg = $('#pedido'); dlg.classList.remove('mostrando'); pintarDialogoPedido(); abrirDialogo(dlg); $('.hoja-cerrar', dlg).focus(); }
+
+/* ---------- avisos para lectores de pantalla ---------- */
+let tAviso;
+function avisar(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('visible'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('visible'), 2400); }
+
+/* ---------- tema claro / oscuro ---------- */
+const KT = 'tema-' + D.local.slug;
+function tema(t) {
+  document.documentElement.dataset.tema = t;
+  $$('[data-tema-boton]').forEach(b => { b.innerHTML = t === 'oscuro' ? ICON.sol : ICON.luna; b.setAttribute('aria-label', t === 'oscuro' ? 'Pasar a tema claro' : 'Pasar a tema oscuro'); });
+  const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+}
+
+/* ---------- arranque ---------- */
+const ctx = { D, esc, plata, miles, variantes, desde, horariosTexto, links, ICON, PEDIDO, estado };
+document.getElementById('app').innerHTML = V.pagina(ctx) + (PEDIDO ? `
+  <div class="barra-pedido" hidden><button type="button" class="boton" data-pedido-abrir><span>Mi pedido</span><span class="cuenta" data-pedido-cuenta>0</span><b class="precio" data-pedido-total></b></button></div>
+  <dialog id="pedido" class="dialogo"></dialog>` : '') + `<dialog id="ficha" class="dialogo"></dialog><p id="aviso" class="aviso" role="status" aria-live="polite"></p>`;
+
+tema(document.documentElement.dataset.tema || 'claro');
+pintarEstado(); setInterval(pintarEstado, 60000);
+jsonld(); aplicar(); espia(); pintarPedido();
+V.despues?.(ctx);
+
+let tBusca;
+document.addEventListener('input', e => {
+  if (e.target.id === 'buscar') { clearTimeout(tBusca); tBusca = setTimeout(() => { st.q = e.target.value; aplicar(); }, 120); }
+});
+document.addEventListener('submit', e => { if (e.target.matches('[data-buscador]')) { e.preventDefault(); $('#buscar')?.blur(); } });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a, [data-abrir]'); if (!t) {
+    if (e.target.tagName === 'DIALOG') cerrarDialogo(e.target); // toque en el fondo oscuro
+    return;
+  }
+  const d = t.dataset;
+  if (d.abrir) { e.preventDefault(); ficha(d.abrir); }
+  else if (d.filtro) { st.f.has(d.filtro) ? st.f.delete(d.filtro) : st.f.add(d.filtro); aplicar(); }
+  else if (d.animo !== undefined) { st.animo = st.animo === d.animo ? null : d.animo; aplicar(); }
+  else if (d.limpiar !== undefined) limpiar();
+  else if (d.irBuscar !== undefined) { const b = $('#buscar'); b.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); b.focus({ preventScroll: true }); }
+  else if (d.temaBoton !== undefined) { const n = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'; tema(n); try { localStorage.setItem(KT, n); } catch {} }
+  else if (d.cerrar !== undefined) cerrarDialogo(t.closest('dialog'));
+  else if (d.agregar !== undefined) agregarDesdeFicha();
+  else if (d.pedidoAbrir !== undefined) abrirPedido();
+  else if (d.mas || d.menos) { const l = pedido.find(l => l.k === (d.mas || d.menos)); if (l) { l.n += d.mas ? 1 : -1; if (l.n <= 0) pedido.splice(pedido.indexOf(l), 1); } guardar(); pintarPedido(); }
+  else if (d.vaciar !== undefined) { pedido = []; guardar(); pintarPedido(); avisar('Vaciaste el pedido'); }
+  else if (d.mostrar !== undefined) { $('#pedido').classList.add('mostrando'); $('#pedido [data-volver]').focus(); }
+  else if (d.volver !== undefined) { $('#pedido').classList.remove('mostrando'); $('#pedido [data-mostrar]').focus(); }
+});
+for (const id of ['ficha', 'pedido']) {
+  const dlg = document.getElementById(id);
+  dlg?.addEventListener('close', () => { document.documentElement.classList.remove('con-modal'); volverA?.focus?.({ preventScroll: true }); });
+}
+
+// Para pruebas desde la consola
+window.MENU = { estado: iso => estado(new Date(iso + (iso.length <= 16 ? ':00' : '') + '-03:00')), plegar, aplicar, limpiar, st, PROD, ficha, pedido: () => pedido, totales };
+})();
+</script>
+</body>
+</html>
