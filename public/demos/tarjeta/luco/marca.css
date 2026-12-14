@@ -1,0 +1,54 @@
+/* Luco Gourmet: el oliva, la vainilla y el logo de Luco Gourmet, comedor y mercado en José Manuel Estrada 54. */
+:root{--sans:"Jost",system-ui,sans-serif;--deco:"Big Shoulders Display",sans-serif}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--carbon)}
+h1,h2,h3,.btn,.numero,.hito-caja b,.notif i,.hueco{font-family:var(--deco)}
+.estado h1{text-shadow:none}
+.estado em{color:var(--premio);font-style:normal}
+.btn{background:var(--acento);color:var(--sobre-acento);box-shadow:none}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta);background:none}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:var(--carbon)}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{font-family:var(--sans);background:var(--panel);color:var(--tinta);border-color:var(--linea)}
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.logo>span{border:0;padding:0;font-size:1rem;letter-spacing:0;text-indent:0}
+.saludo{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-top:14px}
+.papel::before{content:"cada visita suma un sello";display:block;margin:-6px 0 14px;font:600 .66rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;text-align:center}
+.hueco{border:1.5px dashed currentColor;font-weight:600;font-size:1rem}
+.hueco.premio{border:1.5px solid var(--premio);color:var(--premio);font-size:.86rem}
+.hueco.premio.gratis{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.sello.hito{color:var(--premio)}
+.hito-caja{background:var(--panel);border:1px solid var(--linea)}
+.hito-caja b{font-size:1.5rem;color:var(--tinta)}
+.hito-caja.sigue{border:1.5px solid var(--premio)}
+.notif{background:var(--panel)}
+.notif i{border-radius:50%;background:var(--acento);color:var(--sobre-acento)}
+.hoja{background:var(--panel)}
+.aviso{background:var(--tinta);color:var(--carbon)}
+.sucursales a{background:var(--panel)}
+.firma a{color:var(--premio)}
+
+/* Panel del dueño: la barra con el color de la marca y el logo sobre su fondo */
+body.pnl{--p-lateral:#4B5A3B;--p-accion:#4B5A3B;--p-atencion:#9A5B22;--p-atencion-fondo:#F8EEE2}
+.lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}
+.cel-top .logo{padding:4px 8px}
+.lateral .logo>*{zoom:0.5;margin:0}
+.cel-top .logo>*{zoom:0.32;margin:0}
+
+/* Logo real (vainilla sobre oliva) y títulos con el contorno corrido de sus letras */
+.logo .lu{display:block;width:min(250px,70vw);margin:16px auto 0}
+.lu img{display:block;width:100%;height:auto}
+h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.estado h1{font-size:clamp(2rem,9vw,2.6rem);line-height:.95;text-shadow:-3px 3px 0 #4B5A3B}
+.btn{border-radius:6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1.05rem}
+/* La tarjeta: papel crema sobre la mesa de madera del salón */
+.escena::after{background:repeating-linear-gradient(90deg,#8A5A35 0 46px,#7B4F2E 46px 48px),#8A5A35;border-top:3px solid #623B20}
+.papel{border-radius:8px;background:#F3EBE2;color:#4B5A3B;box-shadow:-5px 5px 0 #623B20,0 20px 34px -14px rgba(0,0,0,.5)}
+.papel::before{color:#623B20}
+.hueco{color:rgba(75,90,59,.5)}
+.hueco.premio{color:#9A5B22;border-color:#9A5B22;--premio:#9A5B22}
+.sello{color:#4B5A3B}
+.sello.hito{color:#9A5B22}
+.hito-caja,.hoja,.notif,.sucursales a{border-radius:8px}
+/* 100 % responsive: nada se sale en celulares chicos y en la compu la tarjeta no se estira */
+html,body{overflow-x:hidden}
+.papel{max-width:440px;margin-inline:auto}
+@media (max-width:360px){.hueco,.sello{font-size:.85rem}.estado h1{font-size:1.9rem}}

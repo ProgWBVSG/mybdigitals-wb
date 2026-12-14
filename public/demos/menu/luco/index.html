@@ -1341,7 +1341,7 @@ const DATOS = {
 <script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-luco')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Jost:wght@400;500;600&display=swap">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Luco Gourmet"}</script>
 <style>
 /* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
@@ -1424,85 +1424,144 @@ body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
 }
 .pedido-mesa{display:flex;align-items:center;gap:12px;font-weight:700;margin:4px 0 12px}
 .pedido-mesa input{width:96px;min-height:48px;text-align:center;font:inherit;font-size:1.2rem;background:transparent;color:inherit;border:2px solid currentColor;border-radius:var(--radio)}
-/* ---- Luco Gourmet: oliva #62714F, vainilla #E0CEBD, crema #F3EBE2, dorado #E3A95B, marrón #623B20; Antonio + Jost (los reemplazos que usa su web) ---- */
+/* ---- Luco Gourmet: oliva #62714F, vainilla #E0CEBD, crema #F3EBE2, dorado #E3A95B, marrón #623B20.
+   Títulos en Big Shoulders con el contorno corrido de su logo; texto en Jost (el reemplazo de su Futura). ---- */
 :root{
-  --f-titulo:"Antonio",sans-serif; --f-texto:"Jost",system-ui,sans-serif;
-  --oliva:#62714F; --vainilla:#E0CEBD; --dorado:#E3A95B;
-  --fondo:#F3EBE2; --superficie:#FBF7F2; --tinta:#262626; --tenue:#5A5651; --linea:#CDBBA8; --titulo:#623B20;
+  --f-titulo:"Big Shoulders Display",sans-serif; --f-texto:"Jost",system-ui,sans-serif;
+  --oliva:#62714F; --oliva-2:#4B5A3B; --vainilla:#E0CEBD; --dorado:#E3A95B; --marron:#623B20;
+  --fondo:#F3EBE2; --superficie:#FBF7F1; --tinta:#262626; --tenue:#5A5651; --linea:#CDBBA8; --titulo:#4B5A3B; --sombra-t:#E3A95B;
   --acento:#62714F; --acento-tinta:#FFFFFF; --foco:#C98A32;
-  --radio:6px; --radio-hoja:14px; --alto-nav:124px; color-scheme:light;
+  --radio:6px; --radio-hoja:14px; --alto-nav:122px; color-scheme:light;
 }
-[data-tema="oscuro"]{--fondo:#1E1E1C;--superficie:#282825;--tinta:#F3EBE2;--tenue:#BDB3A6;--linea:#45423B;--titulo:#E3A95B;--acento:#E3A95B;--acento-tinta:#262626;--foco:#E3A95B;color-scheme:dark}
+[data-tema="oscuro"]{--fondo:#1D1F1A;--superficie:#272A23;--tinta:#F3EBE2;--tenue:#BFB6A8;--linea:#44473D;--titulo:#E0CEBD;--sombra-t:#62714F;--acento:#E3A95B;--acento-tinta:#262626;--foco:#E3A95B;color-scheme:dark}
 body{background:var(--fondo);font-size:17px}
 .saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta)}
 .saltar:focus{top:12px}
+
+/* barra */
 .cabeza{position:sticky;top:0;z-index:20;background:var(--oliva);color:#F3EBE2}
-.banda{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:64px;padding:0 10px}
+.banda{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:62px;padding:0 10px}
 .icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:inherit}
-.marca{justify-self:center;display:flex;align-items:center;gap:10px;margin:0}
-.marca img{width:20px;height:auto}
-.marca b{font:600 1.45rem/1 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase}
-.tabs{border-top:1px solid rgb(255 255 255 / .2)}
-.tabs-in{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px;position:relative}
+.marca{justify-self:center;display:flex;align-items:center;gap:9px;margin:0}
+.marca img{width:18px;height:auto}
+.marca b{font:800 1.55rem/1 var(--f-titulo);letter-spacing:.04em;text-transform:uppercase}
+.tabs{border-top:1px solid rgb(255 255 255 / .18)}
+.tabs-in{max-width:1180px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px;position:relative;scroll-behavior:smooth}
 .tabs-in::-webkit-scrollbar{display:none}
-.tabs a{flex:none;display:flex;align-items:center;height:48px;padding:0 13px;font:500 1rem/1 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#E8DDCF;border-bottom:3px solid transparent}
+.tabs a{flex:none;display:flex;align-items:center;height:48px;padding:0 12px;font:700 1.05rem/1 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#DCD3C3;border-bottom:4px solid transparent}
 .tabs a[aria-current]{color:#fff;border-bottom-color:var(--dorado)}
 
-.portada{position:relative;max-width:1100px;margin:0 auto;height:min(64vh,460px);overflow:hidden}
-.salon{width:100%;height:100%;object-fit:cover}
-.sobre{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:10px;padding:80px 16px 18px;background:linear-gradient(transparent,rgb(20 22 16 / .9))}
-.sobre img{width:min(300px,72vw);height:auto}
-.estado{padding:6px 14px;background:#F3EBE2;color:#262626;font-weight:500;font-size:.88rem;border-radius:var(--radio)}
+/* portada */
+.portada{position:relative;background:var(--oliva);color:#F3EBE2;overflow:hidden;padding:26px 16px 0;display:grid;gap:22px}
+.portada-txt{display:grid;justify-items:center;text-align:center;gap:12px}
+.portada .logo{width:min(330px,78vw);height:auto}
+.estado{padding:7px 14px;background:#F3EBE2;color:#262626;font-weight:500;font-size:.9rem;border-radius:var(--radio)}
 .estado:empty{display:none}
+.lema{text-wrap:balance;font-size:1.02rem;color:#E9E0D2;max-width:30ch}
+.portada-foto{position:relative;margin:0 -16px}
+.portada-foto>img{width:100%;height:min(58vw,440px);object-fit:cover;display:block}
+.estampa{position:absolute;right:14px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--dorado);color:#262626;display:grid;place-content:center;text-align:center;font:600 .72rem/1.15 var(--f-texto);text-transform:uppercase;letter-spacing:.04em;padding:12px;transform:rotate(-9deg);box-shadow:-4px 4px 0 var(--marron)}
+.estampa b{font:800 2.2rem/.9 var(--f-titulo);letter-spacing:0}
+.horno{display:none}
 
-main{max-width:1100px;margin:0 auto;padding:0 16px 40px;outline:none}
-.efectivo{margin:16px 0 0;padding:11px 14px;border:1.5px solid var(--acento);border-radius:var(--radio);text-align:center;font-weight:500}
-.buscador{display:grid;gap:8px;margin-top:14px}
-.campo{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px solid var(--linea);border-radius:var(--radio);background:var(--superficie);color:var(--tenue)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
+.buscador{display:grid;gap:8px;margin-top:18px}
+.campo{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1.5px solid var(--linea);border-radius:var(--radio);background:var(--superficie);color:var(--tenue)}
 .campo:focus-within{outline:3px solid var(--foco);outline-offset:2px}
 .campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1rem;min-height:48px;color:var(--tinta)}
 .resultado{display:flex;align-items:center;gap:12px;color:var(--tenue);font-weight:500}
 .resultado:not(:has(:not(:empty):not([hidden]))){display:none}
 .resultado .boton-texto{min-height:44px;color:var(--tinta)}
 
-.cat{margin-top:36px;scroll-margin-top:var(--alto-nav)}
-.cat header{display:flex;align-items:flex-end;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--titulo)}
-.cat header img{width:78px;height:auto;flex:none}
-.cat h2,.vacio h2{font:600 clamp(2rem,8vw,2.8rem)/1 var(--f-titulo);text-transform:uppercase;color:var(--titulo);margin:0}
-.cat header p{margin-top:8px;color:var(--tenue);font-size:.92rem}
+/* secciones: dibujo + título con contorno corrido */
+.cat{margin-top:44px;scroll-margin-top:var(--alto-nav)}
+.cat header{display:grid;grid-template-columns:1fr minmax(96px,34%);align-items:end;gap:6px 12px;padding-bottom:12px;border-bottom:3px solid var(--titulo)}
+.cab-dibujo{grid-column:2;grid-row:1;width:100%;height:auto;align-self:end;margin-bottom:-4px}
+.cat header>div{grid-column:1;grid-row:1}
+.cat h2,.vacio h2{position:relative;z-index:0;font:900 clamp(2.5rem,11vw,3.6rem)/.86 var(--f-titulo);text-transform:uppercase;color:var(--titulo);margin:0;letter-spacing:.01em}
+.cat h2::before,.vacio h2::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;transform:translate(-3px,3px);color:transparent;-webkit-text-stroke:1.6px var(--sombra-t)}
+.cat header p{margin-top:10px;color:var(--tenue);font-size:.93rem;line-height:1.45}
+.salsas{display:flex;gap:14px;margin-top:10px}
+.salsas span{display:grid;justify-items:center;gap:2px;font-size:.8rem;font-weight:500;color:var(--tenue)}
+.salsas img{width:40px;height:40px}
+
 .lista{list-style:none;margin:0;padding:0}
-.subtitulo{padding:20px 0 4px;font:500 1.15rem/1.2 var(--f-titulo);letter-spacing:.1em;text-transform:uppercase;color:var(--titulo)}
-.fila{display:grid;gap:5px;width:100%;padding:13px 0;text-align:left;min-height:52px}
-.renglon{display:flex;align-items:center;gap:8px;min-width:0}
-.nombre{font-weight:600;font-size:1.05rem;min-width:0}
-.sello{justify-self:start;font-style:normal;font-size:.72rem;font-weight:500;padding:2px 7px;background:var(--dorado);color:#262626;border-radius:3px}
-.renglon u,.vars u{flex:1;min-width:8px;border-bottom:2px dotted var(--linea);text-decoration:none;align-self:center;height:0}
+.lista>li+li{border-top:1px dashed var(--linea)}
+.subtitulo{padding:22px 0 6px;font:800 1.3rem/1.1 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase;color:var(--marron)}
+[data-tema="oscuro"] .subtitulo{color:var(--dorado)}
+.fila{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 0;text-align:left;min-height:52px}
+.cuerpo{flex:1;min-width:0;display:grid;gap:5px}
+.mini{flex:none;width:84px;height:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hb .mini{width:66px}
+@media (hover:hover){.fila:hover .mini{transform:rotate(-8deg) scale(1.05)}.hb .fila:hover .mini{transform:translateY(-3px)}}
+.renglon{display:flex;align-items:baseline;gap:8px;min-width:0}
+.nombre{font-weight:600;font-size:1.06rem;min-width:0}
+.sello{justify-self:start;font-style:normal;font-size:.72rem;font-weight:600;padding:3px 8px;background:var(--dorado);color:#262626;border-radius:3px;letter-spacing:.02em}
+.renglon u,.vars u{flex:1;min-width:8px;border-bottom:2px dotted var(--linea);text-decoration:none;height:0;align-self:center}
 .precio{font-weight:600;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-.mas{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--acento);color:var(--acento-tinta)}
+.mas{flex:none;align-self:center;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--acento);color:var(--acento-tinta)}
 .mas svg{width:16px;height:16px}
-.desc{color:var(--tenue);font-size:.92rem;line-height:1.45;max-width:58ch;padding-right:36px}
+.desc{color:var(--tenue);font-size:.92rem;line-height:1.45;max-width:60ch;padding-right:36px}
 .vars{display:grid;gap:4px;padding-right:38px;font-size:.95rem}
-.vars>span{display:flex;gap:8px}
+.vars>span{display:flex;gap:8px;align-items:center}
 .vars i{font-style:normal;color:var(--tenue)}
+.vars.milas{grid-template-columns:1fr 1fr;gap:12px 14px;padding-right:0;margin-top:6px}
+.vars.milas>span{display:grid;grid-template-columns:1fr auto;gap:2px 6px}
+.vars.milas img{grid-column:1/-1;width:100%;max-width:132px;height:auto}
+.vars.milas u{display:none}
+.vars.milas i{color:var(--tinta);font-weight:500}
 [data-agotado] .fila{opacity:.5}
+
+/* ficha: el dibujo grande y la hamburguesa por capas */
+.ficha-dibujo{margin:0 auto;width:min(250px,70vw)}
+.ficha-dibujo img{width:100%;height:auto;animation:gira 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes gira{from{transform:rotate(-40deg) scale(.85);opacity:0}}
+.despiece{position:relative;margin:0;display:grid;grid-template-columns:minmax(170px,46%) 1fr;gap:14px}
+.despiece img{width:100%;height:auto}
+.despiece ul{position:relative;list-style:none;margin:0;padding:0}
+.despiece li{position:absolute;left:0;transform:translateY(-50%);font-size:.78rem;line-height:1.1;color:var(--tenue);padding-left:16px;white-space:nowrap;animation:entra .5s both}
+.despiece li::before{content:"";position:absolute;left:-14px;top:50%;width:24px;border-top:1.5px solid var(--linea)}
+.despiece li:nth-child(n){animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes entra{from{opacity:0;transform:translate(-6px,-50%)}}
+.ficha-titulo{font:900 2rem/1 var(--f-titulo);text-transform:uppercase}
+.dialogo .boton,.barra-pedido .boton{background:var(--acento);color:var(--acento-tinta)}
 
 .vacio{display:grid;gap:10px;justify-items:start;padding:36px 0}
 .boton-linea{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--tinta);border-radius:var(--radio);color:var(--tinta)}
-.pie{display:grid;gap:12px;justify-items:center;text-align:center;margin:52px -16px -40px;padding:34px 20px 110px;background:var(--oliva);color:#F3EBE2}
+.pie{display:grid;gap:14px;justify-items:center;text-align:center;margin-top:56px;padding:36px 20px 120px;background:var(--oliva);color:#F3EBE2}
 .pie>img{width:200px;height:auto}
 .pie dl{margin:0}.pie dl div{display:flex;gap:10px}.pie dt{font-weight:600}.pie dd{margin:0}
-.pie p{font-size:.85rem;opacity:.85}
+.pie-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pie p{font-size:.85rem;opacity:.85;max-width:44ch}
 .enlace{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid rgb(243 235 226 / .5);border-radius:var(--radio);text-decoration:none;color:inherit}
+@media (prefers-reduced-motion:reduce){.ficha-dibujo img,.despiece li{animation:none}.mini{transition:none}}
 
-.ficha-titulo{font:600 1.7rem/1.1 var(--f-titulo);text-transform:uppercase}
-.dialogo .boton,.barra-pedido .boton{background:var(--acento);color:var(--acento-tinta)}
-
-@media (min-width:760px){
-  main{padding:0 28px 56px}
-  .banda{height:74px}.marca b{font-size:1.8rem}.marca img{width:24px}
-  .portada{height:480px}
-  .carta{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;align-items:start}
-  .pie{margin:56px -28px -56px}
+/* tablet */
+@media (min-width:640px){
+  .cat header{grid-template-columns:1fr 210px}
+  .vars.milas{grid-template-columns:repeat(4,1fr)}
+  .lista.dos,.cat-tragos .lista,.cat-tintos .lista,.cat-blancos .lista,.cat-pizzas .lista,.cat-sorrentinos .lista{columns:2;column-gap:36px}
+  .lista>li{break-inside:avoid}
+  .cat-tragos .lista>li+li,.cat-tintos .lista>li+li,.cat-blancos .lista>li+li,.cat-pizzas .lista>li+li,.cat-sorrentinos .lista>li+li{border-top:0}
+  .cat-tintos .subtitulo,.cat-blancos .subtitulo{break-after:avoid}
+}
+/* compu: portada partida y dibujo de la sección fijo a la izquierda */
+@media (min-width:960px){
+  .banda{height:70px}.marca b{font-size:1.9rem}.marca img{width:22px}
+  .tabs a:first-child{margin-left:auto}.tabs a:last-child{margin-right:auto}
+  .portada{grid-template-columns:minmax(340px,1fr) 1.25fr;align-items:center;padding:40px max(32px,calc((100vw - 1180px)/2)) 40px;gap:48px}
+  .portada .logo{width:380px}
+  .portada-foto{margin:0}
+  .portada-foto>img{height:420px;border-radius:var(--radio)}
+  .estampa{right:auto;left:-38px;top:auto;bottom:-26px;width:124px;height:124px}
+  main{padding:0 32px 56px}
+  .buscador{max-width:560px;margin:28px auto 0}
+  .cat{display:grid;grid-template-columns:280px 1fr;gap:0 48px;margin-top:64px}
+  .cat header{position:sticky;top:calc(var(--alto-nav) + 16px);display:flex;flex-direction:column-reverse;align-items:flex-start;border-bottom:0;padding:0;gap:14px}
+  .cab-dibujo{width:250px;margin:0}
+  .cat h2{font-size:clamp(2.3rem,3.3vw,3rem);overflow-wrap:anywhere}
+  .cat .lista{border-top:3px solid var(--titulo)}
+  .mini{width:96px}.hb .mini{width:80px}
 }
 </style>
 </head>
@@ -1510,18 +1569,38 @@ main{max-width:1100px;margin:0 auto;padding:0 16px 40px;outline:none}
 <div id="app"></div>
 <noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
 <script>
-/* Vista de Luco Gourmet: su oliva y vainilla, títulos condensados en mayúscula, precios con línea de puntos y el vapor de su isotipo. */
+/* Vista de Luco Gourmet: oliva y vainilla de su marca, títulos con el contorno corrido de su logo
+   y dibujos de estampa que muestran qué lleva cada pizza, hamburguesa y milanesa. */
+const CAPAS = {"clasica":[["Pan de papa",8.9],["Aderezo",22.4],["Lechuguín",29.7],["Tomate",38.2],["Cebolla morada",45.5],["Huevo frito",53.9],["Jamón",62.4],["Queso tybo",69.2],["Medallón 150 g",79.7],["Pan de papa",94.2]],"oklahoma":[["Pan de papa",8.3],["Aderezo",20.7],["Lechuguín",27.6],["Tomate",35.4],["Aros de cebolla",43.9],["Pepinillos",52.2],["Bacon",59.3],["Cheddar",66.1],["Medallón 150 g",75.9],["Salsa barbacoa",85.1],["Pan de papa",94.6]],"americana":[["Pan de papa",11],["Aderezo",27.6],["Cebolla caramelizada",36],["Bacon",45.8],["Cheddar",54.9],["Medallón 150 g",67.9],["Salsa barbacoa",80.2],["Pan de papa",92.9]]};
+const ILUS = {
+  pz: ['estilo-italiano', 'muzzarella', 'margherita', 'especial', 'cuatro-quesos', 'napolitana', 'rucula', 'provo-vacio', 'otona'],
+  hb: ['clasica', 'oklahoma', 'americana'],
+  ml: ['simple', 'a-caballo', 'napolitana', 'cuatro-quesos'],
+  salsa: ['pastas', 'sorrentinos'],
+};
+const dibujo = p => p.cat.id === 'pizzas' && ILUS.pz.includes(p.id) ? 'pz-' + p.id : p.cat.id === 'hamburguesas' && ILUS.hb.includes(p.id) ? 'hb-' + p.id : null;
 const VISTA = {
+  fichaCabeza(p, c) {
+    const n = dibujo(p);
+    if (!n) return '';
+    if (n.startsWith('hb')) return `<figure class="despiece"><img src="/demos/menu/luco/img/${n}.webp" alt="Dibujo de la hamburguesa ${c.esc(p.nombre)} por capas" width="360" height="420"><ul>${CAPAS[p.id].map(([t, y]) => `<li style="top:${y}%">${c.esc(t)}</li>`).join('')}</ul></figure>`;
+    return `<figure class="ficha-dibujo"><img src="/demos/menu/luco/img/${n}.webp" alt="Dibujo de la pizza ${c.esc(p.nombre)} vista de arriba" width="360" height="360"></figure>`;
+  },
   pagina(c) {
     const { D, esc, plata, variantes, horariosTexto, ICON } = c;
     const precio = p => { const vs = variantes(p); return vs.length === 1 ? `<b class="precio">${plata(vs[0].precio)}</b>` : ''; };
-    const vars = p => { const vs = variantes(p); return vs.length > 1 ? `<span class="vars">${vs.map(v => `<span><i>${esc(v.nombre)}</i><u></u><b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>` : ''; };
-    const fila = p => `<li data-p="${p.id}"><button type="button" class="fila" data-abrir="${p.id}">
-        ${p.destacado ? `<em class="sello">${esc(p.destacado)}</em>` : ''}
+    const vars = p => { const vs = variantes(p); if (vs.length < 2) return '';
+      const mila = p.cat.id === 'minutas';
+      return `<span class="vars${mila ? ' milas' : ''}">${vs.map(v => `<span>${mila && ILUS.ml.includes(v.id) ? `<img src="/demos/menu/luco/img/ml-${v.id}.webp" alt="" width="110" height="74" loading="lazy">` : ''}<i>${esc(v.nombre)}</i><u></u><b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>`; };
+    const fila = p => { const n = dibujo(p);
+      return `<li data-p="${p.id}" class="${n ? 'con-dibujo ' + n.slice(0, 2) : ''}"><button type="button" class="fila" data-abrir="${p.id}">
+        ${n ? `<img class="mini" src="/demos/menu/luco/img/${n}.webp" alt="" width="360" height="${n.startsWith('hb') ? 420 : 360}" loading="lazy">` : ''}
+        <span class="cuerpo">${p.destacado ? `<em class="sello">${esc(p.destacado)}</em>` : ''}
         <span class="renglon"><span class="nombre">${esc(p.nombre)}</span><u></u>${precio(p)}<span class="mas" aria-hidden="true">${ICON.mas}</span></span>
-        ${p.desc ? `<span class="desc">${esc(p.desc)}</span>` : ''}${vars(p)}
-      </button></li>`;
+        ${p.desc ? `<span class="desc">${esc(p.desc)}</span>` : ''}${vars(p)}</span>
+      </button></li>`; };
     const lista = k => { let g = null; return k.productos.map(p => { const t = p.grupo && p.grupo !== g ? `<li class="subtitulo">${esc(g = p.grupo)}</li>` : ''; return t + fila(p); }).join(''); };
+    const salsas = `<div class="salsas">${['fileto', 'mixta', 'crema'].map(s => `<span><img src="/demos/menu/luco/img/sa-${s}.webp" alt="" width="110" height="110" loading="lazy">${s[0].toUpperCase() + s.slice(1)}</span>`).join('')}</div>`;
     const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Luco Gourmet Estrada 54 Córdoba')}`;
     return `<a class="saltar" href="#carta">Ir a la carta</a>
     <div class="cabeza">
@@ -1534,40 +1613,47 @@ const VISTA = {
     </div>
 
     <section class="portada" aria-label="Luco Gourmet, comedor y mercado">
-      <img class="salon" src="/demos/menu/luco/img/salon.webp" alt="El salón de Luco: pared de ladrillo verde y olivo en el centro" width="1100" height="825">
-      <div class="sobre"><img src="/demos/menu/luco/img/logo.webp" alt="Luco Gourmet, comedor y mercado" width="640" height="366">
-        <p class="estado" data-estado></p></div>
+      <div class="portada-txt">
+        <img class="logo" src="/demos/menu/luco/img/logo.webp" alt="Luco Gourmet, comedor y mercado" width="640" height="366">
+        <p class="estado" data-estado></p>
+        <p class="lema">Pastas, sorrentinos y pizzas al horno de barro.</p>
+      </div>
+      <div class="portada-foto"><img src="/demos/menu/luco/img/salon.webp" alt="El salón de Luco: pared de ladrillo verde y un olivo en el centro" width="1100" height="825">
+        <span class="estampa"><b>10%</b>pagando en efectivo</span></div>
+      <img class="horno" src="/demos/menu/luco/img/cab-pizzas.webp" alt="" width="360" height="240">
     </section>
 
     <main id="carta" tabindex="-1">
-      <p class="efectivo">${esc(D.textos.efectivo)}</p>
       <form class="buscador" data-buscador role="search">
         <label for="buscar" class="sr">Buscar en la carta</label>
-        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá sorrentinos, malbec…" autocomplete="off" enterkeyhint="search"></div>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá sorrentinos, malbec, fernet…" autocomplete="off" enterkeyhint="search"></div>
         <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
       </form>
 
-      <div class="carta">
-      ${D.categorias.map(k => `<section class="cat" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
-        <header>${k.foto ? `<img src="${k.foto}" alt="" loading="lazy" width="240" height="374">` : ''}<div><h2 id="t-${k.id}">${esc(k.nombre)}</h2>${k.desc ? `<p>${esc(k.desc)}</p>` : ''}</div></header>
+      ${D.categorias.map(k => `<section class="cat cat-${k.id}" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <header>
+          <img class="cab-dibujo" src="/demos/menu/luco/img/cab-${k.id}.webp" alt="" loading="lazy" width="360" height="240">
+          <div><h2 id="t-${k.id}" data-t="${esc(k.nombre)}">${esc(k.nombre)}</h2>${k.desc ? `<p>${esc(k.desc)}</p>` : ''}${ILUS.salsa.includes(k.id) ? salsas : ''}</div>
+        </header>
         <ul class="lista">${lista(k)}</ul>
       </section>`).join('')}
-      </div>
 
       <div class="vacio" data-vacio hidden>
-        <h2>No lo encontramos</h2>
+        <h2 data-t="No lo encontramos">No lo encontramos</h2>
         <p>Probá con otra palabra o mirá la carta completa.</p>
         <button type="button" class="boton-linea" data-limpiar>Ver toda la carta</button>
       </div>
+    </main>
 
-      <footer class="pie">
-        <img src="/demos/menu/luco/img/logo.webp" alt="" loading="lazy" width="640" height="366">
-        <dl>${horariosTexto().map(h => `<div><dt>${h.dias === 'Lunes a domingo' ? 'Todos los días' : h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
+    <footer class="pie">
+      <img src="/demos/menu/luco/img/logo.webp" alt="" loading="lazy" width="640" height="366">
+      <dl>${horariosTexto().map(h => `<div><dt>${h.dias === 'Lunes a domingo' ? 'Todos los días' : h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
+      <div class="pie-links">
         <a class="enlace" href="${mapa}" target="_blank" rel="noopener">${ICON.mapa}<span>${esc(D.local.calle)}, ${esc(D.local.barrio)}</span></a>
         <a class="enlace" href="https://www.instagram.com/${esc(D.local.instagram)}/" target="_blank" rel="noopener">${ICON.ig}<span>@${esc(D.local.instagram)}</span></a>
-        <p>Precios en pesos según lucogourmet.com.ar al ${esc(D.actualizado)}.</p>
-      </footer>
-    </main>`;
+      </div>
+      <p>Precios en pesos según lucogourmet.com.ar al ${esc(D.actualizado)}. 10% de descuento pagando en efectivo.</p>
+    </footer>`;
   }
 };
 </script>
