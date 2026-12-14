@@ -66,6 +66,7 @@ let vistos = null;
 $('#titulo').innerHTML = `${esc(MARCA.nombre)}<small>Panel del mozo · <a href="./" target="_blank" style="color:inherit">ver la carta</a></small>`;
 function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('ve'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ve'), 2800); }
 const detalle = p => p.items.map(i => `${i.cant} ${esc(i.nombre)}${i.mods && i.mods.length ? ` (${esc(i.mods.join(', '))})` : ''}`).join(' · ');
+const filas = p => p.variantes ? p.variantes.map((v, i) => ({ k: `${p.id}|${i}`, id: p.id, nombre: p.nombre, v: v.nombre, precio: v.precio })) : [{ k: p.id, id: p.id, nombre: p.nombre, v: '', precio: p.precio }];
 const cuantos = () => Object.values(pedido).reduce((a, n) => a + n, 0);
 
 function salon(s) {
@@ -78,7 +79,7 @@ function tomar(s) {
   const n = cuantos();
   return `<div class="mesa"><label for="mesa">Mesa</label><input id="mesa" inputmode="numeric" maxlength="3" value="${mesa}"></div>
   <div class="cats">${CATS.map(([id, nom]) => `<button data-cat="${id}" aria-pressed="${id === cat}">${esc(nom)}</button>`).join('')}</div>
-  ${CARTA.filter(p => p.cat === cat && !p.oculto).map(p => { const ag = s.agotados[p.id]; return `<div class="prod"><div class="tx">${esc(p.nombre)}<span>${ag ? 'Hoy no hay' : p.precio == null ? 'Precio en el local' : pesos(p.precio)}</span></div>${ag ? '' : `${pedido[p.id] ? `<button class="paso" data-menos="${p.id}" aria-label="Sacar uno">−</button><output>${pedido[p.id]}</output>` : ''}<button class="paso" data-mas="${p.id}" aria-label="Sumar ${esc(p.nombre)}">+</button>`}</div>`; }).join('')}
+  ${CARTA.filter(p => p.cat === cat && !p.oculto).flatMap(filas).map(f => { const ag = s.agotados[f.id], nom = f.v ? `${f.nombre} · ${f.v}` : f.nombre; return `<div class="prod"><div class="tx">${esc(nom)}<span>${ag ? 'Hoy no hay' : f.precio == null ? 'Precio en el local' : pesos(f.precio)}</span></div>${ag ? '' : `${pedido[f.k] ? `<button class="paso" data-menos="${f.k}" aria-label="Sacar uno">−</button><output>${pedido[f.k]}</output>` : ''}<button class="paso" data-mas="${f.k}" aria-label="Sumar ${esc(nom)}">+</button>`}</div>`; }).join('')}
   ${n ? `<button class="enviar" data-enviar>Enviar ${n} a la cocina · mesa ${esc(mesa || '?')}</button>` : ''}`;
 }
 function pintar() {
@@ -101,7 +102,7 @@ document.body.addEventListener('click', e => {
   else if (d.entregado) guardar(s => { const p = s.pedidos.find(x => x.id === d.entregado); if (p) p.estado = 'entregado'; });
   else if (d.enviar !== undefined) {
     if (!mesa) { aviso('Poné el número de mesa'); $('#mesa').focus(); return; }
-    const items = Object.entries(pedido).map(([id, cant]) => ({ id, cant, nombre: porId(id).nombre, mods: [], nota: '', precio: porId(id).precio || 0 }));
+    const items = Object.entries(pedido).map(([k, cant]) => { const f = filas(porId(k.split('|')[0])).find(f => f.k === k); return { id: f.id, cant, nombre: f.nombre, mods: f.v ? [f.v] : [], nota: '', precio: f.precio || 0 }; });
     guardar(s => s.pedidos.push({ id: nuevoId(), sesion: 'mozo', mesa, items, total: items.reduce((a, i) => a + i.precio * i.cant, 0), estado: 'cocina', creado: Date.now() }));
     for (const k in pedido) delete pedido[k];
     vista = 'salon'; aviso(`Pedido de la mesa ${mesa} enviado`); scrollTo(0, 0);

@@ -443,8 +443,11 @@ function ahora() {
 }
 function estado(fecha = ahora()) {
   const { dia, min } = relojCba(fecha), H = D.horarios, hoy = H[dia] || [];
-  for (const [a, c] of hoy) if (min >= aMin(a) && min < aMin(c)) {
-    const resta = aMin(c) - min;
+  // un turno puede terminar después de medianoche (08:00 a 00:30)
+  const turnos = [...hoy.map(([a, c]) => [aMin(a), aMin(c) <= aMin(a) ? aMin(c) + 1440 : aMin(c), c]),
+    ...(H[(dia + 6) % 7] || []).filter(([a, c]) => aMin(c) <= aMin(a)).map(([, c]) => [0, aMin(c), c])];
+  for (const [a, f, c] of turnos) if (min >= a && min < f) {
+    const resta = f - min;
     return { abierto: true, texto: resta <= 30 ? `Abierto, cierra en ${resta} min` : `Abierto ahora, cierra a las ${hhmm(c)}` };
   }
   for (const [a] of hoy) if (aMin(a) > min) return { abierto: false, texto: `Cerrado, abre hoy a las ${hhmm(a)}` };

@@ -1,0 +1,1954 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<script src="/demos/salon.js" data-slug="luco" data-clave="luco-demo-v1"></script>
+<script>
+/* CARTA DE LUCO GOURMET. Productos y precios: su web oficial, lucogourmet.com.ar/carta.html (14/12/2026).
+   Se genera con investigacion/luco/convertir.mjs; para un cambio puntual se puede editar acá a mano. */
+const PEDIDO_ACTIVO = true;
+
+const DATOS = {
+ "local": {
+  "nombre": "Luco Gourmet",
+  "slug": "luco",
+  "calle": "José Manuel Estrada 54",
+  "barrio": "Nueva Córdoba",
+  "instagram": "lucogourmet",
+  "web": "https://lucogourmet.com.ar/",
+  "whatsapp": null,
+  "url": "https://www.mybdigitals.com/demos/menu/luco/"
+ },
+ "actualizado": "14/12/2026",
+ "textos": {
+  "efectivo": "10% de descuento pagando en efectivo",
+  "pedidoVacio": "Tocá un plato y sumalo al pedido."
+ },
+ "horarios": {
+  "0": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ],
+  "1": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ],
+  "2": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ],
+  "3": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ],
+  "4": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ],
+  "5": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ],
+  "6": [
+   [
+    "08:00",
+    "00:30"
+   ]
+  ]
+ },
+ "etiquetas": {},
+ "filtros": [],
+ "extras": {
+  "guarnicion-pasta": {
+   "nombre": "Guarnición de ñoquis o tallarines",
+   "precio": 3000
+  },
+  "medallon": {
+   "nombre": "Medallón extra",
+   "precio": 4500
+  },
+  "salsa-extra": {
+   "nombre": "Salsa extra (hongos, bolognesa o carne mechada)",
+   "precio": 3500
+  }
+ },
+ "categorias": [
+  {
+   "id": "picoteo",
+   "nombre": "Picoteo",
+   "productos": [
+    {
+     "id": "tabla-luco",
+     "nombre": "Tabla Luco",
+     "desc": "Sorrentinos mixtos: pollo y nuez, vacío braseado, bondiola de cerdo, osobuco, jamón y queso, verdura y pimientos asados.",
+     "precios": {
+      "14-unidades": 30900,
+      "7-unidades": 20100
+     }
+    },
+    {
+     "id": "provoleta-ahumada",
+     "nombre": "Provoleta ahumada",
+     "desc": "Queso provoleta ahumada al horno de barro, con tomates cherry.",
+     "precio": 17800
+    },
+    {
+     "id": "focaccinas-gourmet",
+     "nombre": "Focaccinas gourmet",
+     "desc": "Mini focaccias con crema de queso azul gorgonzola, mozzari, panceta ahumada, miel picante y nueces. 4 unidades.",
+     "precio": 14100
+    },
+    {
+     "id": "duo-de-empanadas",
+     "nombre": "Dúo de empanadas",
+     "desc": "Dos empanadas criollas con salsa Romanesco.",
+     "precio": 10200
+    },
+    {
+     "id": "crocante-de-lasagna",
+     "nombre": "Crocante de lasagna",
+     "desc": "Lasagna de carne, verdura, jamón y queso, rebozada y frita, sobre salsa bolognesa y crema. 2 unidades.",
+     "precio": 21900
+    },
+    {
+     "id": "papas-fritas",
+     "nombre": "Papas fritas",
+     "precios": {
+      "clasicas": 13300,
+      "con-cheddar": 14300
+     }
+    }
+   ],
+   "variantes": [
+    {
+     "id": "14-unidades",
+     "nombre": "14 unidades"
+    },
+    {
+     "id": "7-unidades",
+     "nombre": "7 unidades"
+    },
+    {
+     "id": "clasicas",
+     "nombre": "Clásicas"
+    },
+    {
+     "id": "con-cheddar",
+     "nombre": "Con cheddar"
+    }
+   ]
+  },
+  {
+   "id": "minutas",
+   "nombre": "Minutas",
+   "desc": "Con puré de papas, papas rústicas o ensalada. Cambiá la guarnición por ñoquis o tallarines: $3.000.",
+   "productos": [
+    {
+     "id": "milanesa-de-bife-de-ch",
+     "nombre": "Milanesa de bife de chorizo",
+     "precios": {
+      "simple": 26200,
+      "a-caballo": 27600,
+      "napolitana": 29800,
+      "cuatro-quesos": 30800
+     },
+     "opciones": {
+      "nombre": "Guarnición",
+      "lista": [
+       "Puré de papas",
+       "Papas rústicas",
+       "Ensalada"
+      ]
+     },
+     "extras": [
+      "guarnicion-pasta"
+     ]
+    },
+    {
+     "id": "milanesa-de-pollo",
+     "nombre": "Milanesa de pollo",
+     "precios": {
+      "simple": 23500,
+      "a-caballo": 24600,
+      "napolitana": 26300,
+      "cuatro-quesos": 27300
+     },
+     "opciones": {
+      "nombre": "Guarnición",
+      "lista": [
+       "Puré de papas",
+       "Papas rústicas",
+       "Ensalada"
+      ]
+     },
+     "extras": [
+      "guarnicion-pasta"
+     ]
+    },
+    {
+     "id": "pechuga-de-pollo-grill",
+     "nombre": "Pechuga de pollo grillada",
+     "desc": "Al limón y romero.",
+     "precio": 23100,
+     "opciones": {
+      "nombre": "Guarnición",
+      "lista": [
+       "Puré de papas",
+       "Papas rústicas",
+       "Ensalada"
+      ]
+     },
+     "extras": [
+      "guarnicion-pasta"
+     ]
+    },
+    {
+     "id": "bistec-de-lomo-grillad",
+     "nombre": "Bistec de lomo grillado",
+     "desc": "Bistequitos de lomo de ternera.",
+     "precio": 38100,
+     "opciones": {
+      "nombre": "Guarnición",
+      "lista": [
+       "Puré de papas",
+       "Papas rústicas",
+       "Ensalada"
+      ]
+     },
+     "extras": [
+      "guarnicion-pasta"
+     ]
+    },
+    {
+     "id": "bife-de-chorizo-grilla",
+     "nombre": "Bife de chorizo grillado",
+     "desc": "Bife de chorizo de ternera marinado 24 h (300 g).",
+     "precio": 36100,
+     "opciones": {
+      "nombre": "Guarnición",
+      "lista": [
+       "Puré de papas",
+       "Papas rústicas",
+       "Ensalada"
+      ]
+     },
+     "extras": [
+      "guarnicion-pasta"
+     ]
+    }
+   ],
+   "variantes": [
+    {
+     "id": "simple",
+     "nombre": "Simple"
+    },
+    {
+     "id": "a-caballo",
+     "nombre": "A caballo"
+    },
+    {
+     "id": "napolitana",
+     "nombre": "Napolitana"
+    },
+    {
+     "id": "cuatro-quesos",
+     "nombre": "Cuatro quesos"
+    }
+   ]
+  },
+  {
+   "id": "ensaladas",
+   "nombre": "Ensaladas",
+   "productos": [
+    {
+     "id": "serrana",
+     "nombre": "Serrana",
+     "desc": "Rúcula, jamón crudo, queso reggianito, tomates cherry salteados y vinagreta de la casa.",
+     "precio": 22100
+    },
+    {
+     "id": "luco",
+     "nombre": "Luco",
+     "desc": "Rúcula, kale, lechugín, lechuga morada, tofu grillado, zucchinis al limón, zanahoria en cintas, champiñones, tomates confitados, cherrys, nuez, remolacha y vinagreta.",
+     "precio": 22200
+    },
+    {
+     "id": "cesar",
+     "nombre": "César",
+     "desc": "Rúcula, lechugín, kale, pollo a la plancha, queso reggianito, crutones y aderezo césar.",
+     "precio": 21100
+    },
+    {
+     "id": "riviera-mediterranea",
+     "nombre": "Riviera Mediterránea",
+     "desc": "Lechugín, lechuga morada, tomates cherry, pasta tirabuzón, cebolla morada, muzzarella perla, lomito de atún y crutones.",
+     "precio": 24000
+    }
+   ]
+  },
+  {
+   "id": "hamburguesas",
+   "nombre": "Hamburguesas",
+   "desc": "Carne madurada 25 días. Con papas rústicas o aros de cebolla. Medallón extra: $4.500.",
+   "foto": "/demos/menu/luco/img/hamburguesa.webp",
+   "productos": [
+    {
+     "id": "clasica",
+     "nombre": "Clásica",
+     "desc": "Pan de papa, medallón de carne (150 g), queso tybo, jamón, lechuguín, tomate, cebolla morada, huevo frito y aderezo.",
+     "precio": 18600,
+     "opciones": {
+      "nombre": "Acompañamiento",
+      "lista": [
+       "Papas rústicas",
+       "Aros de cebolla"
+      ]
+     },
+     "extras": [
+      "medallon"
+     ]
+    },
+    {
+     "id": "oklahoma",
+     "nombre": "Oklahoma",
+     "desc": "Pan de papa, medallón de carne (150 g), cheddar, bacon, pepinillos, lechuguín, tomate, aros de cebolla, salsa barbacoa y aderezo.",
+     "precio": 19700,
+     "opciones": {
+      "nombre": "Acompañamiento",
+      "lista": [
+       "Papas rústicas",
+       "Aros de cebolla"
+      ]
+     },
+     "extras": [
+      "medallon"
+     ]
+    },
+    {
+     "id": "americana",
+     "nombre": "Americana",
+     "desc": "Pan de papa, medallón de carne (150 g), cheddar, bacon, cebolla caramelizada, barbacoa y aderezo.",
+     "precio": 18600,
+     "opciones": {
+      "nombre": "Acompañamiento",
+      "lista": [
+       "Papas rústicas",
+       "Aros de cebolla"
+      ]
+     },
+     "extras": [
+      "medallon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pastas",
+   "nombre": "Pastas",
+   "desc": "Incluyen salsa fileto, mixta o crema.",
+   "foto": "/demos/menu/luco/img/noquis.webp",
+   "productos": [
+    {
+     "id": "rotolo",
+     "nombre": "Rotolo",
+     "desc": "Masa de pasta rellena de espinaca y ricota, reggianito, crema de leche, salsa de carne mechada y orégano fresco.",
+     "destacado": "Especial Luco",
+     "precio": 28400
+    },
+    {
+     "id": "cannelloni-di-vacio-al",
+     "nombre": "Cannelloni di vacío al vino rosso",
+     "desc": "Pasta casera al huevo, rellena de vacío braseado estilo ragú, con crema de leche y aceite de perejil.",
+     "destacado": "Especial Luco",
+     "precio": 30400
+    },
+    {
+     "id": "ravioli-rose",
+     "nombre": "Ravioli rosé",
+     "desc": "Ravioles de salmón, emulsión de vino blanco, manteca, aceite de oliva y perejil.",
+     "destacado": "Especial Luco",
+     "precio": 32400
+    },
+    {
+     "id": "noquis",
+     "nombre": "Ñoquis",
+     "desc": "Servidos en cazuela de masa de pizza napolitana.",
+     "precios": {
+      "de-papa": 21600,
+      "de-espinaca": 21600
+     },
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     }
+    },
+    {
+     "id": "tallarines",
+     "nombre": "Tallarines",
+     "desc": "Servidos en cazuela de masa de pizza napolitana.",
+     "precios": {
+      "al-huevo": 21200,
+      "de-espinaca": 21200
+     },
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     }
+    },
+    {
+     "id": "canelones",
+     "nombre": "Canelones",
+     "precios": {
+      "verdura-ricota-y-nuez": 25600,
+      "carne-y-verdura": 28400
+     },
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     }
+    },
+    {
+     "id": "lasagna-de-carne",
+     "nombre": "Lasagna de carne",
+     "desc": "Capas de pasta fresca, salsa bolognesa, bechamel, espinaca, jamón y muzzarella. Hecha en horno de barro.",
+     "precio": 31100
+    }
+   ],
+   "variantes": [
+    {
+     "id": "de-papa",
+     "nombre": "De papa"
+    },
+    {
+     "id": "de-espinaca",
+     "nombre": "De espinaca"
+    },
+    {
+     "id": "al-huevo",
+     "nombre": "Al huevo"
+    },
+    {
+     "id": "verdura-ricota-y-nuez",
+     "nombre": "Verdura, ricota y nuez"
+    },
+    {
+     "id": "carne-y-verdura",
+     "nombre": "Carne y verdura"
+    }
+   ]
+  },
+  {
+   "id": "sorrentinos",
+   "nombre": "Sorrentinos",
+   "desc": "Hechos en horno de barro. Incluyen salsa fileto, mixta o crema. Salsa extra de hongos, bolognesa o carne mechada: $3.500.",
+   "productos": [
+    {
+     "id": "pollo-y-nuez",
+     "nombre": "Pollo y nuez",
+     "desc": "Pollo, cebolla, espinaca, nuez, muzzarella y ricota.",
+     "precio": 25300,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "jamon-y-muzza",
+     "nombre": "Jamón y muzza",
+     "desc": "Jamón cocido y muzzarella.",
+     "precio": 24300,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "vacio-braseado",
+     "nombre": "Vacío braseado",
+     "desc": "Vacío braseado al vino blanco, cebolla, morrones, zanahorias y muzzarella.",
+     "precio": 26700,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "verdura",
+     "nombre": "Verdura",
+     "desc": "Acelga, espinaca, morrones, zanahoria, cebolla y muzzarella.",
+     "precio": 23500,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "bondiola-de-cerdo",
+     "nombre": "Bondiola de cerdo",
+     "desc": "Bondiola de cerdo ahumada, zanahoria, berenjena asada, cebolla caramelizada y muzzarella.",
+     "precio": 26700,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "pimientos-asados",
+     "nombre": "Pimientos asados",
+     "desc": "Pimientos asados, orégano, tomillo fresco, muzzarella y aceite de ajo.",
+     "precio": 24800,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "osobuco-al-malbec",
+     "nombre": "Osobuco al Malbec",
+     "desc": "Osobuco braseado al vino tinto, especias, verduras y muzzarella.",
+     "precio": 26700,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    },
+    {
+     "id": "veganos",
+     "nombre": "Veganos",
+     "desc": "Acelga, espinaca, morrones, zanahoria y cebolla.",
+     "precio": 24100,
+     "opciones": {
+      "nombre": "Salsa",
+      "lista": [
+       "Fileto",
+       "Mixta",
+       "Crema"
+      ]
+     },
+     "extras": [
+      "salsa-extra"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pizzas",
+   "nombre": "Pizzas",
+   "desc": "Hechas en horno de barro. En tamaño grande o chica.",
+   "foto": "/demos/menu/luco/img/pizza.webp",
+   "productos": [
+    {
+     "id": "estilo-italiano",
+     "nombre": "Estilo Italiano",
+     "desc": "Campeona del mundo en Nápoles. Fior di latte Mozzari, reggianito, panceta arrollada, cebolla morada, provola ahumada, albahaca y aceite de oliva.",
+     "destacado": "Podio Mundial Italia 2025",
+     "precios": {
+      "grande": 33800,
+      "chica": 22000
+     }
+    },
+    {
+     "id": "muzzarella",
+     "nombre": "Muzzarella",
+     "desc": "Salsa de tomate italiana, muzzarella, aceitunas, oliva, orégano y sal especiada.",
+     "precios": {
+      "grande": 23900,
+      "chica": 16900
+     }
+    },
+    {
+     "id": "margherita",
+     "nombre": "Margherita",
+     "desc": "Salsa de tomate italiana, fior di latte Mozzari, albahaca fresca y sal especiada.",
+     "precios": {
+      "grande": 30900,
+      "chica": 20200
+     }
+    },
+    {
+     "id": "especial",
+     "nombre": "Especial",
+     "desc": "Salsa de tomate italiana, muzzarella, jamón cocido y pimientos al rescoldo.",
+     "precios": {
+      "grande": 27300,
+      "chica": 19300
+     }
+    },
+    {
+     "id": "cuatro-quesos",
+     "nombre": "Cuatro quesos",
+     "desc": "Queso azul, reggianito, muzzarella, Holanda y nueces tostadas. Opcional: miel picante.",
+     "precios": {
+      "grande": 30600,
+      "chica": 20400
+     }
+    },
+    {
+     "id": "napolitana",
+     "nombre": "Napolitana",
+     "desc": "Salsa de tomate italiana, muzzarella, tomate cherry salteado con ajo, albahaca y aceite de oliva.",
+     "precios": {
+      "grande": 28500,
+      "chica": 19500
+     }
+    },
+    {
+     "id": "rucula",
+     "nombre": "Rúcula",
+     "desc": "Salsa de tomate italiana, muzzarella, rúcula, jamón crudo, reggianito, oliva y sal especiada.",
+     "precios": {
+      "grande": 33400,
+      "chica": 21800
+     }
+    },
+    {
+     "id": "provo-vacio",
+     "nombre": "Provo & Vacío",
+     "desc": "Fior di latte Mozzari, provoleta, vacío braseado, papines fritos, alioli, perejil y aceite de oliva.",
+     "precios": {
+      "grande": 33700,
+      "chica": 22000
+     }
+    },
+    {
+     "id": "otona",
+     "nombre": "Otoña",
+     "desc": "Salsa de tomate italiana, fior di latte Mozzari, champiñones, ciboulette, paté de hongos de pino, pesto de nuez y sal especiada.",
+     "precios": {
+      "grande": 33800,
+      "chica": 22000
+     }
+    }
+   ],
+   "variantes": [
+    {
+     "id": "grande",
+     "nombre": "Grande"
+    },
+    {
+     "id": "chica",
+     "nombre": "Chica"
+    }
+   ]
+  },
+  {
+   "id": "bebidas",
+   "nombre": "Bebidas",
+   "productos": [
+    {
+     "id": "agua-con-gas-500-cc",
+     "nombre": "Agua con gas 500 cc",
+     "precio": 4800
+    },
+    {
+     "id": "agua-sin-gas-500-cc",
+     "nombre": "Agua sin gas 500 cc",
+     "precio": 4800
+    },
+    {
+     "id": "coca-cola-350-cc",
+     "nombre": "Coca-Cola 350 cc",
+     "precio": 4800
+    },
+    {
+     "id": "coca-cola-zero-350-cc",
+     "nombre": "Coca-Cola Zero 350 cc",
+     "precio": 4800
+    },
+    {
+     "id": "sprite-350-cc",
+     "nombre": "Sprite 350 cc",
+     "precio": 4800
+    },
+    {
+     "id": "fanta-350-cc",
+     "nombre": "Fanta 350 cc",
+     "precio": 4800
+    },
+    {
+     "id": "vaso-de-limonada",
+     "nombre": "Vaso de limonada",
+     "precio": 4800
+    },
+    {
+     "id": "jarra-de-limonada",
+     "nombre": "Jarra de limonada",
+     "precio": 12900
+    },
+    {
+     "id": "jarra-de-maracuya-y-li",
+     "nombre": "Jarra de maracuyá y lima",
+     "desc": "Maracuyá, syrup, lima, jugo de naranja y mix de frutos rojos.",
+     "precio": 14100
+    }
+   ]
+  },
+  {
+   "id": "cervezas",
+   "nombre": "Cervezas",
+   "productos": [
+    {
+     "id": "andes-origen-1-l",
+     "nombre": "Andes Origen 1 L",
+     "desc": "Rubia, roja o IPA.",
+     "precio": 14100
+    },
+    {
+     "id": "chopp-stella-artois-pi",
+     "nombre": "Chopp Stella Artois pinta",
+     "precio": 10300
+    },
+    {
+     "id": "chopp-stella-artois--2",
+     "nombre": "Chopp Stella Artois ½ pinta",
+     "precio": 5600
+    },
+    {
+     "id": "stella-artois-sin-alco",
+     "nombre": "Stella Artois sin alcohol 330 cc",
+     "precio": 7600
+    },
+    {
+     "id": "stella-artois-pure-gol",
+     "nombre": "Stella Artois Pure Gold 330 cc",
+     "precio": 7600
+    },
+    {
+     "id": "corona-330-cc",
+     "nombre": "Corona 330 cc",
+     "precio": 10100
+    },
+    {
+     "id": "corona-710-cc",
+     "nombre": "Corona 710 cc",
+     "precio": 13400
+    }
+   ]
+  },
+  {
+   "id": "tragos",
+   "nombre": "Tragos",
+   "productos": [
+    {
+     "id": "fernet",
+     "nombre": "Fernet",
+     "desc": "Branca y Coca-Cola.",
+     "precio": 10100
+    },
+    {
+     "id": "cuba-libre",
+     "nombre": "Cuba Libre",
+     "desc": "Ron Havana Dorado y Coca-Cola.",
+     "precio": 10100
+    },
+    {
+     "id": "fernet-buhero",
+     "nombre": "Fernet Buhero",
+     "desc": "Buhero Negro, Coca-Cola o Schweppes pomelo.",
+     "precio": 9600
+    },
+    {
+     "id": "negroni",
+     "nombre": "Negroni",
+     "desc": "Vermú, gin Brighton y Campari.",
+     "precio": 10700
+    },
+    {
+     "id": "gin-tonic-beefeater",
+     "nombre": "Gin tonic Beefeater",
+     "desc": "Clásico, Orange o Pink, con agua tónica.",
+     "precio": 11300
+    },
+    {
+     "id": "mojito",
+     "nombre": "Mojito",
+     "desc": "Ron Havana, jugo de limón, almíbar, menta y soda.",
+     "precio": 10100
+    },
+    {
+     "id": "gin-tonic-brighton",
+     "nombre": "Gin tonic Brighton",
+     "desc": "Clásico, Pink o Tangerina, con agua tónica.",
+     "precio": 9900
+    },
+    {
+     "id": "mojito-malibu",
+     "nombre": "Mojito Malibú",
+     "desc": "Ron de coco, jugo de limón, almíbar, menta y soda.",
+     "precio": 11300
+    },
+    {
+     "id": "ramazzotti",
+     "nombre": "Ramazzotti",
+     "desc": "Tonic Ramazzotti y agua tónica.",
+     "precio": 10100
+    },
+    {
+     "id": "aperol",
+     "nombre": "Aperol",
+     "desc": "Spritz Aperol, espumante Mumm y soda.",
+     "precio": 12500
+    },
+    {
+     "id": "ferroviario",
+     "nombre": "Ferroviario",
+     "desc": "Fernet Buhero Negro, vermú y soda.",
+     "precio": 10100
+    },
+    {
+     "id": "vodka",
+     "nombre": "Vodka",
+     "desc": "Absolut y bebida energizante.",
+     "precio": 11300
+    },
+    {
+     "id": "campari",
+     "nombre": "Campari",
+     "desc": "Orange o Tonic, con jugo de naranja o agua tónica.",
+     "precio": 10100
+    },
+    {
+     "id": "jagermeister",
+     "nombre": "Jägermeister",
+     "desc": "Con bebida energizante.",
+     "precio": 13200
+    },
+    {
+     "id": "gancia",
+     "nombre": "Gancia",
+     "desc": "Aperitivo Gancia Americano y Sprite.",
+     "precio": 8800
+    },
+    {
+     "id": "medida-de-whisky-james",
+     "nombre": "Medida de whisky Jameson",
+     "precio": 11400
+    },
+    {
+     "id": "vermu",
+     "nombre": "Vermú",
+     "desc": "Lunfa Rosso, Rosado o Bianco, con agua tónica o soda.",
+     "precio": 10100
+    },
+    {
+     "id": "medida-de-whisky-chiva",
+     "nombre": "Medida de whisky Chivas",
+     "precio": 13400
+    }
+   ]
+  },
+  {
+   "id": "autor",
+   "nombre": "De autor",
+   "productos": [
+    {
+     "id": "basil-sour",
+     "nombre": "Basil Sour",
+     "desc": "Gin Brighton, limón, almíbar, oporto, nube de Malbec y hoja de albahaca.",
+     "precio": 11100
+    },
+    {
+     "id": "sunset",
+     "nombre": "Sunset",
+     "desc": "Aperol, vino torrontés, cordial de naranja, licor de saúco Golden Age, soda y cáscara de lima.",
+     "precio": 11100
+    },
+    {
+     "id": "rancheria-54",
+     "nombre": "Ranchería 54",
+     "desc": "Absolut Mango, Jägermeister, limón, almíbar y energizante.",
+     "precio": 11100
+    }
+   ]
+  },
+  {
+   "id": "espumantes",
+   "nombre": "Espumantes",
+   "productos": [
+    {
+     "id": "chandon-aperitif",
+     "nombre": "Chandon Aperitif",
+     "precio": 35900
+    },
+    {
+     "id": "chandon-brut",
+     "nombre": "Chandon Brut",
+     "precio": 41600
+    },
+    {
+     "id": "chandon-extra-brut",
+     "nombre": "Chandon Extra Brut",
+     "precio": 36500
+    },
+    {
+     "id": "baron-b",
+     "nombre": "Baron B",
+     "precio": 59600
+    },
+    {
+     "id": "chandon-delice",
+     "nombre": "Chandon Délice",
+     "precio": 36600
+    },
+    {
+     "id": "mumm-extra-brut",
+     "nombre": "Mumm Extra Brut",
+     "precio": 33200
+    }
+   ]
+  },
+  {
+   "id": "tintos",
+   "nombre": "Vinos tintos",
+   "productos": [
+    {
+     "id": "trumpeter-malbec",
+     "nombre": "Trumpeter Malbec",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 22200
+    },
+    {
+     "id": "trumpeter-reserva-malb",
+     "nombre": "Trumpeter Reserva Malbec",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 28700
+    },
+    {
+     "id": "alma-mora",
+     "nombre": "Alma Mora",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 15600
+    },
+    {
+     "id": "don-david",
+     "nombre": "Don David",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 18900
+    },
+    {
+     "id": "fond-de-cave-reserva",
+     "nombre": "Fond de Cave Reserva",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 25100
+    },
+    {
+     "id": "fond-de-cave-varietal",
+     "nombre": "Fond de Cave Varietal",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 18400
+    },
+    {
+     "id": "trapiche-medalla",
+     "nombre": "Trapiche Medalla",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 41300
+    },
+    {
+     "id": "trapiche-reserva",
+     "nombre": "Trapiche Reserva",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 20100
+    },
+    {
+     "id": "portillo",
+     "nombre": "Portillo",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 16800
+    },
+    {
+     "id": "alamos",
+     "nombre": "Alamos",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 17600
+    },
+    {
+     "id": "nicasia-red-blend",
+     "nombre": "Nicasia Red Blend",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 21100
+    },
+    {
+     "id": "las-perdices-varietal",
+     "nombre": "Las Perdices Varietal",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 28400
+    },
+    {
+     "id": "las-perdices-reserva",
+     "nombre": "Las Perdices Reserva",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 43500
+    },
+    {
+     "id": "salentein",
+     "nombre": "Salentein",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 26000
+    },
+    {
+     "id": "numina",
+     "nombre": "Numina",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 35600
+    },
+    {
+     "id": "la-mascota",
+     "nombre": "La Mascota",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 31200
+    },
+    {
+     "id": "cordero-con-piel-de-lo",
+     "nombre": "Cordero con Piel de Lobo",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 20700
+    },
+    {
+     "id": "norton-reserva",
+     "nombre": "Norton Reserva",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 23200
+    },
+    {
+     "id": "la-linda",
+     "nombre": "La Linda",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 25000
+    },
+    {
+     "id": "luigi-bosca",
+     "nombre": "Luigi Bosca",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 41000
+    },
+    {
+     "id": "rutini",
+     "nombre": "Rutini",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 56600
+    },
+    {
+     "id": "angelica-zapata-alta",
+     "nombre": "Angélica Zapata Alta",
+     "grupo": "Malbec",
+     "alias": "vino Malbec",
+     "precio": 69500
+    },
+    {
+     "id": "alamos-cabernet-sauvig",
+     "nombre": "Alamos Cabernet Sauvignon",
+     "grupo": "Cabernet Sauvignon",
+     "alias": "vino Cabernet Sauvignon",
+     "precio": 17600
+    },
+    {
+     "id": "las-perdices-reserva-c",
+     "nombre": "Las Perdices Reserva Cabernet Sauvignon",
+     "grupo": "Cabernet Sauvignon",
+     "alias": "vino Cabernet Sauvignon",
+     "precio": 43500
+    },
+    {
+     "id": "las-perdices-varietal-",
+     "nombre": "Las Perdices Varietal Cabernet Sauvignon",
+     "grupo": "Cabernet Sauvignon",
+     "alias": "vino Cabernet Sauvignon",
+     "precio": 28400
+    },
+    {
+     "id": "numina-cabernet-sauvig",
+     "nombre": "Numina Cabernet Sauvignon",
+     "grupo": "Cabernet Sauvignon",
+     "alias": "vino Cabernet Sauvignon",
+     "precio": 35600
+    },
+    {
+     "id": "salentein-cabernet-sau",
+     "nombre": "Salentein Cabernet Sauvignon",
+     "grupo": "Cabernet Sauvignon",
+     "alias": "vino Cabernet Sauvignon",
+     "precio": 26000
+    },
+    {
+     "id": "ala-colorada-cabernet-",
+     "nombre": "Ala Colorada Cabernet Franc",
+     "grupo": "Otros tintos",
+     "alias": "vino Otros tintos",
+     "precio": 55500
+    },
+    {
+     "id": "salentein-cabernet-fra",
+     "nombre": "Salentein Cabernet Franc",
+     "grupo": "Otros tintos",
+     "alias": "vino Otros tintos",
+     "precio": 27200
+    },
+    {
+     "id": "nicasia-cabernet-franc",
+     "nombre": "Nicasia Cabernet Franc",
+     "grupo": "Otros tintos",
+     "alias": "vino Otros tintos",
+     "precio": 21100
+    },
+    {
+     "id": "nicasia-gran-blend",
+     "nombre": "Nicasia Gran Blend",
+     "grupo": "Otros tintos",
+     "alias": "vino Otros tintos",
+     "precio": 38100
+    }
+   ]
+  },
+  {
+   "id": "blancos",
+   "nombre": "Vinos blancos",
+   "productos": [
+    {
+     "id": "salentein-chardonnay",
+     "nombre": "Salentein Chardonnay",
+     "grupo": "Chardonnay",
+     "alias": "vino Chardonnay",
+     "precio": 26000
+    },
+    {
+     "id": "las-perdices-reserva-2",
+     "nombre": "Las Perdices Reserva Chardonnay",
+     "grupo": "Chardonnay",
+     "alias": "vino Chardonnay",
+     "precio": 43500
+    },
+    {
+     "id": "portillo-sauvignon-bla",
+     "nombre": "Portillo Sauvignon Blanc",
+     "grupo": "Sauvignon Blanc",
+     "alias": "vino Sauvignon Blanc",
+     "precio": 16200
+    },
+    {
+     "id": "alamos-sauvignon-blanc",
+     "nombre": "Alamos Sauvignon Blanc",
+     "grupo": "Sauvignon Blanc",
+     "alias": "vino Sauvignon Blanc",
+     "precio": 15800
+    },
+    {
+     "id": "las-perdices-varieta-2",
+     "nombre": "Las Perdices Varietal Sauvignon Blanc",
+     "grupo": "Sauvignon Blanc",
+     "alias": "vino Sauvignon Blanc",
+     "precio": 28400
+    },
+    {
+     "id": "salentein-sauvignon-bl",
+     "nombre": "Salentein Sauvignon Blanc",
+     "grupo": "Sauvignon Blanc",
+     "alias": "vino Sauvignon Blanc",
+     "precio": 25400
+    },
+    {
+     "id": "las-perdices-torrontes",
+     "nombre": "Las Perdices Torrontés",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 28500
+    },
+    {
+     "id": "don-david-torrontes",
+     "nombre": "Don David Torrontés",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 18900
+    },
+    {
+     "id": "elementos-rose",
+     "nombre": "Elementos Rosé",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 13600
+    },
+    {
+     "id": "portillo-dulce",
+     "nombre": "Portillo Dulce",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 16800
+    },
+    {
+     "id": "las-perdices-torront-2",
+     "nombre": "Las Perdices Torrontés Dulce",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 28400
+    },
+    {
+     "id": "norton-cosecha-tardia",
+     "nombre": "Norton Cosecha Tardía",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 17300
+    },
+    {
+     "id": "alamos-dulce-natural",
+     "nombre": "Alamos Dulce Natural",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 15600
+    },
+    {
+     "id": "nicasia-blanc-de-blanc",
+     "nombre": "Nicasia Blanc de Blancs",
+     "grupo": "Otros",
+     "alias": "vino Otros",
+     "precio": 21100
+    },
+    {
+     "id": "copa-las-perdices-rese",
+     "nombre": "Copa Las Perdices Reserva Malbec",
+     "grupo": "Copa de vino (220 ml)",
+     "alias": "vino Copa de vino (220 ml)",
+     "precio": 5700
+    },
+    {
+     "id": "copa-las-perdices-re-2",
+     "nombre": "Copa Las Perdices Reserva Chardonnay",
+     "grupo": "Copa de vino (220 ml)",
+     "alias": "vino Copa de vino (220 ml)",
+     "precio": 5700
+    },
+    {
+     "id": "copa-alaris-malbec",
+     "nombre": "Copa Alaris Malbec",
+     "grupo": "Copa de vino (220 ml)",
+     "alias": "vino Copa de vino (220 ml)",
+     "precio": 4800
+    }
+   ]
+  }
+ ],
+ "promos": [],
+ "promosNota": "",
+ "pendientes": [
+  "La carta de cafetería (desayunos y meriendas) no está publicada."
+ ]
+};
+</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luco Gourmet | Carta</title>
+<meta name="description" content="Carta de Luco Gourmet, comedor y mercado en Nueva Córdoba: sorrentinos y pizzas al horno de barro, pastas, minutas y vinos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luco Gourmet | Carta">
+<meta property="og:description" content="Carta de Luco Gourmet, comedor y mercado en Nueva Córdoba: sorrentinos y pizzas al horno de barro, pastas, minutas y vinos.">
+<meta property="og:image" content="https://www.mybdigitals.com/demos/menu/luco/og.png">
+<meta property="og:url" content="https://www.mybdigitals.com/demos/menu/luco/">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#62714F">
+<script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-luco')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Jost:wght@400;500;600&display=swap">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Luco Gourmet"}</script>
+<style>
+/* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--fondo);color:var(--tinta)}
+html.con-modal{overflow:hidden}
+body{margin:0;min-height:100dvh;font-family:var(--f-texto);font-size:1rem;line-height:1.5;background:var(--fondo);color:var(--tinta);overflow-x:hidden}
+img{max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.precio{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-cat],[data-seccion]{scroll-margin-top:calc(var(--alto-nav,56px) + 12px)}
+#buscar{scroll-margin-top:calc(var(--alto-nav,56px) + 24px)}
+
+/* hoja inferior (celular) / ventana centrada (tablet y compu) */
+.dialogo{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:92dvh;background:transparent;color:var(--tinta);overflow:visible}
+.dialogo::backdrop{background:rgb(0 0 0 / .45)}
+.hoja{position:relative;display:flex;flex-direction:column;gap:14px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--superficie);padding:22px 18px calc(18px + env(safe-area-inset-bottom));border-radius:var(--radio-hoja) var(--radio-hoja) 0 0}
+.dialogo[open] .hoja{animation:sube .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+@media (min-width:768px){.dialogo{margin:auto;max-width:520px}.hoja{border-radius:var(--radio-hoja)}}
+.hoja-cerrar{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radio);color:var(--tinta)}
+.ficha-titulo{padding-right:48px}
+.ficha-grupo{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ficha-grupo legend{padding:0;margin-bottom:8px;font-weight:700}
+.ficha-opciones{display:grid;gap:8px}
+.opcion{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border:2px solid var(--linea);border-radius:var(--radio);cursor:pointer}
+.opcion:has(input:checked){border-color:var(--acento)}
+.opcion:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.opcion input{width:20px;height:20px;margin:0;accent-color:var(--acento);flex:none}
+.opcion span{flex:1}
+.ficha-etqs{display:flex;flex-wrap:wrap;gap:8px}
+.ficha-aviso{font-size:.9rem;color:var(--tenue)}
+.ficha-agotado{color:var(--tinta);font-weight:700}
+.hoja-pie{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:4px -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--superficie)}
+.boton,.boton-sec,.boton-texto{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:var(--radio);font-weight:700;text-decoration:none;text-align:center}
+.boton{width:100%;background:var(--acento);color:var(--acento-tinta)}
+.boton .precio{margin-left:auto}
+.boton-sec{border:2px solid currentColor}
+.boton-texto{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* barra de pedido */
+.barra-pedido{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.barra-pedido .boton{pointer-events:auto;max-width:520px;margin:0 auto;display:flex;box-shadow:0 6px 24px rgb(0 0 0 / .22)}
+.barra-pedido .cuenta{min-width:28px;height:28px;padding:0 6px;display:inline-grid;place-items:center;border-radius:99px;background:var(--acento-tinta);color:var(--acento);font-size:.9rem}
+.barra-pedido.latido .boton{animation:latido .35s ease}
+@keyframes latido{50%{transform:scale(1.04)}}
+body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
+
+/* pedido */
+.pedido-lista{list-style:none;margin:0;padding:0;display:grid}
+.pedido-linea{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.pedido-nombre{grid-column:1/-1;display:grid}
+.pedido-nombre span{font-size:.9rem;color:var(--tenue)}
+.pedido-cant{display:flex;align-items:center;gap:4px}
+.pedido-cant output{min-width:28px;text-align:center;font-weight:700}
+.paso{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--linea);border-radius:var(--radio)}
+.pedido-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15rem}
+.pedido-nota{font-size:.9rem;color:var(--tenue)}
+.pedido-acciones{display:grid;gap:10px}
+.pedido-pantalla{display:none}
+.mostrando .hoja-pedido>*:not(.pedido-pantalla){display:none}
+.mostrando .pedido-pantalla{display:grid;gap:16px}
+.pedido-pantalla ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.5rem;line-height:1.25}
+.pedido-pantalla small{display:block;font-size:1rem;color:var(--tenue)}
+.pantalla-total{font-size:1.25rem;font-weight:700}
+
+.aviso{position:fixed;left:50%;bottom:96px;z-index:30;transform:translate(-50%,20px);opacity:0;max-width:calc(100% - 32px);padding:10px 16px;border-radius:var(--radio);background:var(--tinta);color:var(--fondo);font-size:.95rem;pointer-events:none;transition:opacity .2s,transform .2s}
+.aviso.visible{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.pedido-mesa{display:flex;align-items:center;gap:12px;font-weight:700;margin:4px 0 12px}
+.pedido-mesa input{width:96px;min-height:48px;text-align:center;font:inherit;font-size:1.2rem;background:transparent;color:inherit;border:2px solid currentColor;border-radius:var(--radio)}
+/* ---- Luco Gourmet: oliva #62714F, vainilla #E0CEBD, crema #F3EBE2, dorado #E3A95B, marrón #623B20; Antonio + Jost (los reemplazos que usa su web) ---- */
+:root{
+  --f-titulo:"Antonio",sans-serif; --f-texto:"Jost",system-ui,sans-serif;
+  --oliva:#62714F; --vainilla:#E0CEBD; --dorado:#E3A95B;
+  --fondo:#F3EBE2; --superficie:#FBF7F2; --tinta:#262626; --tenue:#5A5651; --linea:#CDBBA8; --titulo:#623B20;
+  --acento:#62714F; --acento-tinta:#FFFFFF; --foco:#C98A32;
+  --radio:6px; --radio-hoja:14px; --alto-nav:124px; color-scheme:light;
+}
+[data-tema="oscuro"]{--fondo:#1E1E1C;--superficie:#282825;--tinta:#F3EBE2;--tenue:#BDB3A6;--linea:#45423B;--titulo:#E3A95B;--acento:#E3A95B;--acento-tinta:#262626;--foco:#E3A95B;color-scheme:dark}
+body{background:var(--fondo);font-size:17px}
+.saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta)}
+.saltar:focus{top:12px}
+.cabeza{position:sticky;top:0;z-index:20;background:var(--oliva);color:#F3EBE2}
+.banda{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:64px;padding:0 10px}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:inherit}
+.marca{justify-self:center;display:flex;align-items:center;gap:10px;margin:0}
+.marca img{width:20px;height:auto}
+.marca b{font:600 1.45rem/1 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase}
+.tabs{border-top:1px solid rgb(255 255 255 / .2)}
+.tabs-in{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 6px;position:relative}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;height:48px;padding:0 13px;font:500 1rem/1 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#E8DDCF;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:#fff;border-bottom-color:var(--dorado)}
+
+.portada{position:relative;max-width:1100px;margin:0 auto;height:min(64vh,460px);overflow:hidden}
+.salon{width:100%;height:100%;object-fit:cover}
+.sobre{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:10px;padding:80px 16px 18px;background:linear-gradient(transparent,rgb(20 22 16 / .9))}
+.sobre img{width:min(300px,72vw);height:auto}
+.estado{padding:6px 14px;background:#F3EBE2;color:#262626;font-weight:500;font-size:.88rem;border-radius:var(--radio)}
+.estado:empty{display:none}
+
+main{max-width:1100px;margin:0 auto;padding:0 16px 40px;outline:none}
+.efectivo{margin:16px 0 0;padding:11px 14px;border:1.5px solid var(--acento);border-radius:var(--radio);text-align:center;font-weight:500}
+.buscador{display:grid;gap:8px;margin-top:14px}
+.campo{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px solid var(--linea);border-radius:var(--radio);background:var(--superficie);color:var(--tenue)}
+.campo:focus-within{outline:3px solid var(--foco);outline-offset:2px}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1rem;min-height:48px;color:var(--tinta)}
+.resultado{display:flex;align-items:center;gap:12px;color:var(--tenue);font-weight:500}
+.resultado:not(:has(:not(:empty):not([hidden]))){display:none}
+.resultado .boton-texto{min-height:44px;color:var(--tinta)}
+
+.cat{margin-top:36px;scroll-margin-top:var(--alto-nav)}
+.cat header{display:flex;align-items:flex-end;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--titulo)}
+.cat header img{width:78px;height:auto;flex:none}
+.cat h2,.vacio h2{font:600 clamp(2rem,8vw,2.8rem)/1 var(--f-titulo);text-transform:uppercase;color:var(--titulo);margin:0}
+.cat header p{margin-top:8px;color:var(--tenue);font-size:.92rem}
+.lista{list-style:none;margin:0;padding:0}
+.subtitulo{padding:20px 0 4px;font:500 1.15rem/1.2 var(--f-titulo);letter-spacing:.1em;text-transform:uppercase;color:var(--titulo)}
+.fila{display:grid;gap:5px;width:100%;padding:13px 0;text-align:left;min-height:52px}
+.renglon{display:flex;align-items:center;gap:8px;min-width:0}
+.nombre{font-weight:600;font-size:1.05rem;min-width:0}
+.sello{justify-self:start;font-style:normal;font-size:.72rem;font-weight:500;padding:2px 7px;background:var(--dorado);color:#262626;border-radius:3px}
+.renglon u,.vars u{flex:1;min-width:8px;border-bottom:2px dotted var(--linea);text-decoration:none;align-self:center;height:0}
+.precio{font-weight:600;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.mas{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--acento);color:var(--acento-tinta)}
+.mas svg{width:16px;height:16px}
+.desc{color:var(--tenue);font-size:.92rem;line-height:1.45;max-width:58ch;padding-right:36px}
+.vars{display:grid;gap:4px;padding-right:38px;font-size:.95rem}
+.vars>span{display:flex;gap:8px}
+.vars i{font-style:normal;color:var(--tenue)}
+[data-agotado] .fila{opacity:.5}
+
+.vacio{display:grid;gap:10px;justify-items:start;padding:36px 0}
+.boton-linea{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--tinta);border-radius:var(--radio);color:var(--tinta)}
+.pie{display:grid;gap:12px;justify-items:center;text-align:center;margin:52px -16px -40px;padding:34px 20px 110px;background:var(--oliva);color:#F3EBE2}
+.pie>img{width:200px;height:auto}
+.pie dl{margin:0}.pie dl div{display:flex;gap:10px}.pie dt{font-weight:600}.pie dd{margin:0}
+.pie p{font-size:.85rem;opacity:.85}
+.enlace{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid rgb(243 235 226 / .5);border-radius:var(--radio);text-decoration:none;color:inherit}
+
+.ficha-titulo{font:600 1.7rem/1.1 var(--f-titulo);text-transform:uppercase}
+.dialogo .boton,.barra-pedido .boton{background:var(--acento);color:var(--acento-tinta)}
+
+@media (min-width:760px){
+  main{padding:0 28px 56px}
+  .banda{height:74px}.marca b{font-size:1.8rem}.marca img{width:24px}
+  .portada{height:480px}
+  .carta{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;align-items:start}
+  .pie{margin:56px -28px -56px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
+<script>
+/* Vista de Luco Gourmet: su oliva y vainilla, títulos condensados en mayúscula, precios con línea de puntos y el vapor de su isotipo. */
+const VISTA = {
+  pagina(c) {
+    const { D, esc, plata, variantes, horariosTexto, ICON } = c;
+    const precio = p => { const vs = variantes(p); return vs.length === 1 ? `<b class="precio">${plata(vs[0].precio)}</b>` : ''; };
+    const vars = p => { const vs = variantes(p); return vs.length > 1 ? `<span class="vars">${vs.map(v => `<span><i>${esc(v.nombre)}</i><u></u><b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>` : ''; };
+    const fila = p => `<li data-p="${p.id}"><button type="button" class="fila" data-abrir="${p.id}">
+        ${p.destacado ? `<em class="sello">${esc(p.destacado)}</em>` : ''}
+        <span class="renglon"><span class="nombre">${esc(p.nombre)}</span><u></u>${precio(p)}<span class="mas" aria-hidden="true">${ICON.mas}</span></span>
+        ${p.desc ? `<span class="desc">${esc(p.desc)}</span>` : ''}${vars(p)}
+      </button></li>`;
+    const lista = k => { let g = null; return k.productos.map(p => { const t = p.grupo && p.grupo !== g ? `<li class="subtitulo">${esc(g = p.grupo)}</li>` : ''; return t + fila(p); }).join(''); };
+    const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Luco Gourmet Estrada 54 Córdoba')}`;
+    return `<a class="saltar" href="#carta">Ir a la carta</a>
+    <div class="cabeza">
+      <div class="banda">
+        <button type="button" class="icono" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
+        <h1 class="marca"><img src="/demos/menu/luco/img/isotipo.webp" alt="" width="160" height="300"><b>Luco Gourmet</b></h1>
+        <button type="button" class="icono" data-tema-boton></button>
+      </div>
+      <nav class="tabs" aria-label="Secciones"><div class="tabs-in" data-scroller>${D.categorias.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</div></nav>
+    </div>
+
+    <section class="portada" aria-label="Luco Gourmet, comedor y mercado">
+      <img class="salon" src="/demos/menu/luco/img/salon.webp" alt="El salón de Luco: pared de ladrillo verde y olivo en el centro" width="1100" height="825">
+      <div class="sobre"><img src="/demos/menu/luco/img/logo.webp" alt="Luco Gourmet, comedor y mercado" width="640" height="366">
+        <p class="estado" data-estado></p></div>
+    </section>
+
+    <main id="carta" tabindex="-1">
+      <p class="efectivo">${esc(D.textos.efectivo)}</p>
+      <form class="buscador" data-buscador role="search">
+        <label for="buscar" class="sr">Buscar en la carta</label>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá sorrentinos, malbec…" autocomplete="off" enterkeyhint="search"></div>
+        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
+      </form>
+
+      <div class="carta">
+      ${D.categorias.map(k => `<section class="cat" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <header>${k.foto ? `<img src="${k.foto}" alt="" loading="lazy" width="240" height="374">` : ''}<div><h2 id="t-${k.id}">${esc(k.nombre)}</h2>${k.desc ? `<p>${esc(k.desc)}</p>` : ''}</div></header>
+        <ul class="lista">${lista(k)}</ul>
+      </section>`).join('')}
+      </div>
+
+      <div class="vacio" data-vacio hidden>
+        <h2>No lo encontramos</h2>
+        <p>Probá con otra palabra o mirá la carta completa.</p>
+        <button type="button" class="boton-linea" data-limpiar>Ver toda la carta</button>
+      </div>
+
+      <footer class="pie">
+        <img src="/demos/menu/luco/img/logo.webp" alt="" loading="lazy" width="640" height="366">
+        <dl>${horariosTexto().map(h => `<div><dt>${h.dias === 'Lunes a domingo' ? 'Todos los días' : h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
+        <a class="enlace" href="${mapa}" target="_blank" rel="noopener">${ICON.mapa}<span>${esc(D.local.calle)}, ${esc(D.local.barrio)}</span></a>
+        <a class="enlace" href="https://www.instagram.com/${esc(D.local.instagram)}/" target="_blank" rel="noopener">${ICON.ig}<span>@${esc(D.local.instagram)}</span></a>
+        <p>Precios en pesos según lucogourmet.com.ar al ${esc(D.actualizado)}.</p>
+      </footer>
+    </main>`;
+  }
+};
+</script>
+<script>
+/* ======================================================================
+   MOTOR DEL MENÚ (común a los tres locales)
+   Para cambiar precios, productos, promos u horarios NO toques esto:
+   todo está en DATOS, arriba de todo en el archivo.
+   ====================================================================== */
+(() => {
+'use strict';
+const D = DATOS, V = VISTA, PEDIDO = typeof PEDIDO_ACTIVO === 'undefined' ? true : !!PEDIDO_ACTIVO;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const plata = n => n == null ? null : '$' + miles(n);
+// "Capuchino", "capuccino" y "CAPPUCCINO" quedan iguales: sin tildes, sin mayúsculas, sin letras dobles, ch=c, z=s, v=b, k=c
+const plegar = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/ch/g, 'c').replace(/k/g, 'c').replace(/z/g, 's').replace(/v/g, 'b')
+  .replace(/([a-z])\1+/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ico = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICON = {
+  lupa: ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>'),
+  luna: ico('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'),
+  sol: ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  cerrar: ico('<path d="M6 6l12 12M18 6 6 18"/>'),
+  mas: ico('<path d="M12 5v14M5 12h14"/>'),
+  menos: ico('<path d="M5 12h14"/>'),
+  ig: ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
+  mapa: ico('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  wa: ico('<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z"/>'),
+  tienda: ico('<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')
+};
+
+/* ---------- productos ---------- */
+const PROD = new Map();
+for (const c of D.categorias) for (const p of c.productos) {
+  p.cat = c;
+  // etiquetas automáticas: la variante "Frío" suma la etiqueta frío, la leche vegetal suma "vegetal", etc.
+  const et = new Set(p.etiquetas || []);
+  for (const v of c.variantes || []) if (v.etiqueta && p.precios?.[v.id] != null) et.add(v.etiqueta);
+  for (const x of p.extras || []) if (D.extras[x]?.etiqueta) et.add(D.extras[x].etiqueta);
+  for (const e of c.etiquetas || []) et.add(e);
+  p.etiquetas = [...et];
+  p._t = plegar([p.nombre, p.desc, p.alias, c.nombre, p.grupo, ...(p.etiquetas || []).map(e => D.etiquetas[e]?.nombre), ...(p.animos || []).map(a => D.animos?.find(x => x.id === a)?.nombre)].join(' '));
+  PROD.set(p.id, p);
+}
+const variantes = p => p.precios
+  ? (p.cat.variantes || []).filter(v => p.precios[v.id] != null).map(v => ({ id: v.id, nombre: v.nombre, precio: p.precios[v.id] }))
+  : [{ id: 'u', nombre: '', precio: p.precio ?? null }];
+const desde = p => { const ps = variantes(p).map(v => v.precio).filter(x => x != null); return ps.length ? Math.min(...ps) : null; };
+
+/* ---------- horarios (hora de Córdoba) ---------- */
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const fmtCba = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Cordoba', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function relojCba(fecha) {
+  const o = {}; for (const x of fmtCba.formatToParts(fecha)) o[x.type] = x.value;
+  return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), min: (+o.hour % 24) * 60 + +o.minute };
+}
+const aMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const hhmm = s => s.replace(/^0/, '');
+// Para probar: agregá ?ahora=2026-12-19T14:00 a la dirección (hora de Córdoba)
+function ahora() {
+  const q = new URLSearchParams(location.search).get('ahora');
+  return q ? new Date(q + (q.length <= 16 ? ':00' : '') + '-03:00') : new Date();
+}
+function estado(fecha = ahora()) {
+  const { dia, min } = relojCba(fecha), H = D.horarios, hoy = H[dia] || [];
+  // un turno puede terminar después de medianoche (08:00 a 00:30)
+  const turnos = [...hoy.map(([a, c]) => [aMin(a), aMin(c) <= aMin(a) ? aMin(c) + 1440 : aMin(c), c]),
+    ...(H[(dia + 6) % 7] || []).filter(([a, c]) => aMin(c) <= aMin(a)).map(([, c]) => [0, aMin(c), c])];
+  for (const [a, f, c] of turnos) if (min >= a && min < f) {
+    const resta = f - min;
+    return { abierto: true, texto: resta <= 30 ? `Abierto, cierra en ${resta} min` : `Abierto ahora, cierra a las ${hhmm(c)}` };
+  }
+  for (const [a] of hoy) if (aMin(a) > min) return { abierto: false, texto: `Cerrado, abre hoy a las ${hhmm(a)}` };
+  for (let k = 1; k <= 7; k++) {
+    const d = (dia + k) % 7, t = H[d];
+    if (t && t.length) return { abierto: false, texto: `Cerrado, abre ${k === 1 ? 'mañana' : 'el ' + DIAS[d]} a las ${hhmm(t[0][0])}` };
+  }
+  return { abierto: false, texto: 'Cerrado' };
+}
+function horariosTexto() {
+  const g = [], cap = s => s[0].toUpperCase() + s.slice(1);
+  for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+    const t = D.horarios[d] || [], k = JSON.stringify(t), u = g[g.length - 1];
+    if (u && u.k === k) u.hasta = d; else g.push({ k, desde: d, hasta: d, t });
+  }
+  return g.map(x => ({
+    dias: x.desde === x.hasta ? cap(DIAS[x.desde]) : `${cap(DIAS[x.desde])} a ${DIAS[x.hasta]}`,
+    horas: x.t.length ? x.t.map(([a, c]) => `${hhmm(a)} a ${hhmm(c)}`).join(' y ') : 'Cerrado'
+  }));
+}
+function pintarEstado() {
+  const e = estado();
+  $$('[data-estado]').forEach(n => { n.textContent = e.texto; n.dataset.abierto = e.abierto; });
+}
+
+/* ---------- enlaces: sólo los que existen en DATOS ---------- */
+function links() {
+  const L = D.local, a = [];
+  if (L.instagram) a.push({ id: 'ig', nombre: 'Instagram', url: `https://www.instagram.com/${L.instagram}/`, icono: ICON.ig });
+  a.push({ id: 'mapa', nombre: 'Cómo llegar', url: L.mapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(L.nombre + ', ' + L.calle + ', Córdoba, Argentina')}`, icono: ICON.mapa });
+  if (L.whatsapp) a.push({ id: 'wa', nombre: 'WhatsApp', url: `https://wa.me/${L.whatsapp}`, icono: ICON.wa });
+  if (L.tienda) a.push({ id: 'tienda', nombre: 'Tienda online', url: L.tienda, icono: ICON.tienda });
+  return a;
+}
+function jsonld() {
+  const L = D.local, en = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let s = $('#ld'); if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld'; document.head.appendChild(s); }
+  s.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: L.nombre, url: L.url || location.href, menu: L.url || location.href,
+    address: { '@type': 'PostalAddress', streetAddress: L.calle, addressLocality: 'Córdoba', addressRegion: 'Córdoba', addressCountry: 'AR' },
+    sameAs: [L.instagram && `https://www.instagram.com/${L.instagram}/`, L.web, L.tienda].filter(Boolean),
+    openingHoursSpecification: Object.entries(D.horarios).flatMap(([d, t]) => t.map(([a, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: en[d], opens: a, closes: c })))
+  });
+}
+
+/* ---------- filtros y búsqueda ---------- */
+const st = { q: '', qs: [], f: new Set(), animo: null };
+function coincide(p) {
+  if (st.qs.length && !st.qs.every(w => p._t.includes(w))) return false;
+  for (const f of st.f) if (!(p.etiquetas || []).includes(f)) return false;
+  if (st.animo && !(p.animos || []).includes(st.animo)) return false;
+  return true;
+}
+function aplicar() {
+  st.qs = plegar(st.q).split(' ').filter(Boolean);
+  let total = 0;
+  for (const c of D.categorias) {
+    let n = 0;
+    for (const p of c.productos) { const ok = coincide(p); n += ok; $$(`[data-p="${p.id}"]`).forEach(e => { e.hidden = !ok; }); }
+    $$(`[data-cat="${c.id}"] [data-grupo]`).forEach(g => { g.hidden = !$$('[data-p]', g).some(e => !e.hidden); });
+    $$(`[data-cat="${c.id}"]`).forEach(e => { e.hidden = !n; });
+    $$(`[data-nav="${c.id}"]`).forEach(e => { e.hidden = !n; });
+    total += n;
+  }
+  const filtrando = !!(st.qs.length || st.f.size || st.animo);
+  document.documentElement.toggleAttribute('data-filtrando', filtrando);
+  $$('[data-vacio]').forEach(e => { e.hidden = total > 0; });
+  $$('[data-resultado]').forEach(e => { e.textContent = filtrando && total ? `${total} ${total === 1 ? 'opción' : 'opciones'}` : (filtrando ? 'Nada por acá' : ''); });
+  $$('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', st.f.has(b.dataset.filtro)));
+  $$('[data-animo]').forEach(b => b.setAttribute('aria-pressed', st.animo === b.dataset.animo));
+  $$('[data-limpiar]').forEach(b => { b.hidden = !filtrando; });
+  return total;
+}
+function limpiar() { st.q = ''; st.f.clear(); st.animo = null; const b = $('#buscar'); if (b) b.value = ''; aplicar(); }
+
+/* ---------- sección activa al scrollear ---------- */
+function espia() {
+  const secciones = $$('[data-cat],[data-seccion]');
+  const marcar = id => {
+    $$('[data-nav]').forEach(a => { if (a.dataset.nav === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    for (const sc of $$('[data-scroller]')) {
+      const a = $(`[data-nav="${id}"]`, sc);
+      if (a && sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: Math.max(0, a.offsetLeft - 56), behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) marcar(e.target.dataset.cat || e.target.dataset.seccion); }, { rootMargin: '-35% 0px -60% 0px' });
+  secciones.forEach(s => io.observe(s));
+}
+
+/* ---------- ficha de producto (hoja inferior) ---------- */
+const KEY = 'pedido-' + D.local.slug;
+let pedido = [];
+try { pedido = (JSON.parse(localStorage.getItem(KEY)) || []).filter(l => PROD.has(l.id)); } catch { pedido = []; }
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(pedido)); } catch {} };
+const precioLinea = l => {
+  const v = variantes(PROD.get(l.id)).find(v => v.id === l.v);
+  if (!v || v.precio == null) return null;
+  return v.precio + (l.x || []).reduce((s, x) => s + (D.extras[x]?.precio || 0), 0);
+};
+const detalleLinea = l => {
+  const p = PROD.get(l.id), v = variantes(p).find(v => v.id === l.v);
+  return [v?.nombre, l.o, ...(l.x || []).map(x => D.extras[x]?.nombre)].filter(Boolean).join(', ');
+};
+const etqHTML = id => V.etiqueta ? V.etiqueta(id, ctx) : `<span class="etq">${esc(D.etiquetas[id]?.nombre || id)}</span>`;
+
+let fichaP = null, volverA = null;
+function abrirDialogo(dlg) { volverA = document.activeElement; document.documentElement.classList.add('con-modal'); dlg.showModal(); }
+function cerrarDialogo(dlg) { if (dlg.open) dlg.close(); }
+function ficha(id) {
+  const p = PROD.get(id); if (!p) return;
+  fichaP = p;
+  const vs = variantes(p), dlg = $('#ficha'), c = p.cat;
+  const agotado = p.disponible === false, sePide = PEDIDO && !c.tienda && !agotado;
+  const opc = p.opciones ? `<fieldset class="ficha-grupo"><legend>${esc(p.opciones.nombre)}</legend><div class="ficha-opciones">${p.opciones.lista.map((o, i) => `<label class="opcion"><input type="radio" name="o" value="${esc(o)}" ${i ? '' : 'checked'}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>` : '';
+  const vsHTML = vs.length > 1 || vs[0].nombre ? `<fieldset class="ficha-grupo"><legend>${esc(c.variantesNombre || 'Elegí')}</legend><div class="ficha-opciones">${vs.map((v, i) => `<label class="opcion"><input type="radio" name="v" value="${v.id}" ${i ? '' : 'checked'}><span>${esc(v.nombre)}</span><b class="precio">${plata(v.precio) ?? 'a confirmar'}</b></label>`).join('')}</div></fieldset>` : '';
+  const exHTML = (p.extras || []).length ? `<fieldset class="ficha-grupo"><legend>Extras</legend><div class="ficha-opciones">${p.extras.map(x => `<label class="opcion"><input type="checkbox" name="x" value="${x}"><span>${esc(D.extras[x].nombre)}</span><b class="precio">+${plata(D.extras[x].precio)}</b></label>`).join('')}</div></fieldset>` : '';
+  dlg.innerHTML = `<form method="dialog" class="hoja" aria-labelledby="ficha-titulo">
+    <button type="button" class="hoja-cerrar" data-cerrar aria-label="Cerrar ficha">${ICON.cerrar}</button>
+    ${V.fichaCabeza ? V.fichaCabeza(p, ctx) : ''}
+    <h2 id="ficha-titulo" class="ficha-titulo">${esc(p.nombre)}</h2>
+    ${p.desc ? `<p class="ficha-desc">${esc(p.desc)}</p>` : ''}
+    ${(p.etiquetas || []).length ? `<p class="ficha-etqs">${p.etiquetas.map(etqHTML).join('')}</p>` : ''}
+    ${p.ejemplo ? '<p class="ficha-aviso">Producto de ejemplo: falta confirmarlo con el local.</p>' : ''}
+    ${agotado ? '<p class="ficha-aviso ficha-agotado" role="status">Hoy se terminó. Preguntá en la barra si vuelve más tarde.</p>' : ''}
+    ${vsHTML}${opc}${sePide ? exHTML : ''}
+    ${c.tienda ? `<p class="ficha-desc">Lo encontrás en el local${D.local.tienda ? ' y en la tienda online' : ''}.</p>${D.local.tienda ? `<a class="boton-sec" href="${esc(D.local.tienda)}" target="_blank" rel="noopener">${ICON.tienda}<span>Ver en la tienda online</span></a>` : ''}` : ''}
+    ${sePide ? `<div class="hoja-pie"><button type="button" class="boton" data-agregar><span>Agregar al pedido</span><b class="precio" data-ficha-precio></b></button></div>` : ''}
+  </form>`;
+  const precioFicha = () => {
+    const f = $('.hoja', dlg), v = f.v ? (f.v.value ?? f.v[0]?.value) : vs[0].id;
+    const l = { id: p.id, v: v || vs[0].id, x: $$('input[name=x]:checked', f).map(i => i.value) };
+    const n = precioLinea(l); const b = $('[data-ficha-precio]', dlg); if (b) b.textContent = n == null ? '' : plata(n);
+  };
+  dlg.oninput = precioFicha; precioFicha();
+  abrirDialogo(dlg);
+  $('.hoja-cerrar', dlg).focus();
+}
+function agregarDesdeFicha() {
+  const p = fichaP, f = $('#ficha .hoja'), vs = variantes(p);
+  const v = $('input[name=v]:checked', f)?.value || vs[0].id, o = $('input[name=o]:checked', f)?.value || '';
+  const x = $$('input[name=x]:checked', f).map(i => i.value).sort();
+  const k = [p.id, v, o, x.join('+')].join('|');
+  const l = pedido.find(l => l.k === k);
+  if (l) l.n++; else pedido.push({ k, id: p.id, v, o, x, n: 1 });
+  guardar(); pintarPedido();
+  cerrarDialogo($('#ficha'));
+  avisar(`Sumaste ${p.nombre}${detalleLinea({ id: p.id, v, o, x }) ? ' (' + detalleLinea({ id: p.id, v, o, x }) + ')' : ''} al pedido`);
+  const b = $('.barra-pedido'); if (b && !reduce) { b.classList.remove('latido'); void b.offsetWidth; b.classList.add('latido'); }
+}
+
+/* ---------- mi pedido ---------- */
+function totales() {
+  let n = 0, t = 0, faltan = false;
+  for (const l of pedido) { n += l.n; const pl = precioLinea(l); if (pl == null) faltan = true; else t += pl * l.n; }
+  return { n, t, faltan };
+}
+function pintarPedido() {
+  if (!PEDIDO) return;
+  const { n, t, faltan } = totales(), bar = $('.barra-pedido');
+  bar.hidden = n === 0;
+  $('[data-pedido-cuenta]', bar).textContent = n;
+  $('[data-pedido-total]', bar).textContent = t ? plata(t) + (faltan ? ' + a confirmar' : '') : '';
+  const dlg = $('#pedido'); if (dlg.open) pintarDialogoPedido();
+}
+function textoPedido() {
+  const { t, faltan } = totales();
+  return `Hola ${D.local.nombre}! Quiero pedir:\n` + pedido.map(l => `${l.n} x ${PROD.get(l.id).nombre}${detalleLinea(l) ? ' (' + detalleLinea(l) + ')' : ''}`).join('\n') + `\nTotal sin promos: ${plata(t)}${faltan ? ' + precios a confirmar' : ''}`;
+}
+function pintarDialogoPedido() {
+  const dlg = $('#pedido'), { n, t, faltan } = totales(), wa = D.local.whatsapp;
+  const foco = document.activeElement?.dataset?.mas || document.activeElement?.dataset?.menos;
+  dlg.innerHTML = `<div class="hoja hoja-pedido" aria-labelledby="pedido-titulo">
+    <button type="button" class="hoja-cerrar" data-cerrar aria-label="Cerrar pedido">${ICON.cerrar}</button>
+    <h2 id="pedido-titulo" class="ficha-titulo">${n ? 'Mi pedido' : 'Tu pedido está vacío'}</h2>
+    ${n ? `<ul class="pedido-lista">${pedido.map(l => {
+      const p = PROD.get(l.id), pl = precioLinea(l);
+      return `<li class="pedido-linea"><div class="pedido-nombre"><b>${esc(p.nombre)}</b>${detalleLinea(l) ? `<span>${esc(detalleLinea(l))}</span>` : ''}</div>
+        <div class="pedido-cant"><button type="button" class="paso" data-menos="${esc(l.k)}" aria-label="Sacar uno de ${esc(p.nombre)}">${ICON.menos}</button><output aria-label="Cantidad">${l.n}</output><button type="button" class="paso" data-mas="${esc(l.k)}" aria-label="Sumar uno de ${esc(p.nombre)}">${ICON.mas}</button></div>
+        <b class="precio">${pl == null ? 'a confirmar' : plata(pl * l.n)}</b></li>`;
+    }).join('')}</ul>
+    <p class="pedido-total"><span>Total sin promos</span><b class="precio">${plata(t)}${faltan ? ' + a confirmar' : ''}</b></p>
+    <p class="pedido-nota">Las promos las aplica la caja.</p>
+    <label class="pedido-mesa">Tu mesa <input id="mesa" inputmode="numeric" maxlength="3" value="${mesa}"></label>
+    <div class="pedido-acciones">
+      <button type="button" class="boton" data-enviar>Enviar a la cocina</button>
+      <button type="button" class="boton-sec" data-mostrar>Mostrar en la caja</button>
+      <button type="button" class="boton-texto" data-llamar="mozo">Llamar al mozo</button>
+      <button type="button" class="boton-texto" data-llamar="cuenta">Pedir la cuenta</button>
+      ${wa ? `<a class="boton-sec" href="https://wa.me/${wa}?text=${encodeURIComponent(textoPedido())}" target="_blank" rel="noopener">${ICON.wa}<span>Enviar por WhatsApp</span></a>` : ''}
+      <button type="button" class="boton-texto" data-vaciar>Vaciar pedido</button>
+    </div>
+    <div class="pedido-pantalla" aria-label="Pedido para mostrar en la caja">
+      <p class="pantalla-local">${esc(D.local.nombre)}</p>
+      <ul>${pedido.map(l => `<li><b>${l.n} ×</b> ${esc(PROD.get(l.id).nombre)}${detalleLinea(l) ? `<small>${esc(detalleLinea(l))}</small>` : ''}</li>`).join('')}</ul>
+      <p class="pantalla-total">Total sin promos ${plata(t)}${faltan ? ' + a confirmar' : ''}</p>
+      <button type="button" class="boton-sec" data-volver>Volver al pedido</button>
+    </div>` : `<p class="ficha-desc">${esc(D.textos?.pedidoVacio || 'Tocá un producto y sumalo con “Agregar al pedido”.')}</p><button type="button" class="boton" data-cerrar>Ver la carta</button>`}
+  </div>`;
+  if (foco) $(`[data-mas="${CSS.escape(foco)}"],[data-menos="${CSS.escape(foco)}"]`, dlg)?.focus();
+  else $('.hoja-cerrar', dlg).focus();
+}
+function abrirPedido() { const dlg = $('#pedido'); dlg.classList.remove('mostrando'); pintarDialogoPedido(); abrirDialogo(dlg); $('.hoja-cerrar', dlg).focus(); }
+
+/* ---------- paneles del local (mozo, cocina, dueño) ---------- */
+// Demo: viajan por localStorage, así que sólo se ven en los paneles abiertos en este mismo navegador.
+const CLAVE_PANEL = D.local.slug.replace(/-/g, '') + '-demo-v1';
+let mesa = (new URLSearchParams(location.search).get('mesa') || '').replace(/\D/g, '').slice(0, 3);
+function leerPanel() {
+  let s; try { s = JSON.parse(localStorage.getItem(CLAVE_PANEL)); } catch {}
+  return { pedidos: [], llamados: [], agotados: {}, recomendado: '', clientes: [], resenas: [], promos: [], ...(s || {}) };
+}
+function guardarPanel(fn) {
+  const s = leerPanel(); fn(s);
+  try { localStorage.setItem(CLAVE_PANEL, JSON.stringify(s)); new BroadcastChannel(CLAVE_PANEL).postMessage(1); } catch {}
+}
+const nuevoId = () => Math.random().toString(36).slice(2, 9);
+function nombreCorto(p) {
+  const k = String(p.alias || '').split(' ')[0], pre = { alfajor: 'Alfajor', budin: 'Budín', cookie: 'Cookie' }[k];
+  return pre && !plegar(p.nombre).includes(k) ? `${pre} ${p.nombre}` : p.nombre;
+}
+function faltaMesa() {
+  if (mesa) return false;
+  avisar('Poné el número de tu mesa'); $('#mesa')?.focus(); return true;
+}
+function enviarACocina() {
+  if (faltaMesa()) return;
+  const items = pedido.map(l => ({ id: l.id, cant: l.n, nombre: nombreCorto(PROD.get(l.id)), mods: detalleLinea(l) ? [detalleLinea(l)] : [], nota: '', precio: precioLinea(l) || 0 }));
+  guardarPanel(s => s.pedidos.push({ id: nuevoId(), sesion: 'carta', mesa, items, total: totales().t, estado: 'cocina', creado: Date.now() }));
+  pedido = []; guardar(); cerrarDialogo($('#pedido')); pintarPedido();
+  avisar(`Pedido de la mesa ${mesa} enviado a la cocina`);
+}
+function llamar(tipo) {
+  if (faltaMesa()) return;
+  guardarPanel(s => s.llamados.push({ id: nuevoId(), sesion: 'carta', mesa, tipo, ts: Date.now(), atendido: false }));
+  avisar(tipo === 'cuenta' ? 'Pediste la cuenta' : 'El mozo ya fue avisado');
+}
+// lo que el dueño marca como agotado se ve en la carta
+function aplicarAgotados() {
+  const ag = leerPanel().agotados;
+  for (const li of $$('[data-p]')) {
+    const p = PROD.get(li.dataset.p); if (!p) continue;
+    if (p.fijo === undefined) p.fijo = p.disponible;
+    p.disponible = ag[p.id] ? false : p.fijo;
+    li.toggleAttribute('data-agotado', p.disponible === false);
+  }
+}
+
+/* ---------- avisos para lectores de pantalla ---------- */
+let tAviso;
+function avisar(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('visible'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('visible'), 2400); }
+
+/* ---------- tema claro / oscuro ---------- */
+const KT = 'tema-' + D.local.slug;
+function tema(t) {
+  document.documentElement.dataset.tema = t;
+  $$('[data-tema-boton]').forEach(b => { b.innerHTML = t === 'oscuro' ? ICON.sol : ICON.luna; b.setAttribute('aria-label', t === 'oscuro' ? 'Pasar a tema claro' : 'Pasar a tema oscuro'); });
+  const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+}
+
+/* ---------- arranque ---------- */
+const ctx = { D, esc, plata, miles, variantes, desde, horariosTexto, links, ICON, PEDIDO, estado };
+document.getElementById('app').innerHTML = V.pagina(ctx) + (PEDIDO ? `
+  <div class="barra-pedido" hidden><button type="button" class="boton" data-pedido-abrir><span>Mi pedido</span><span class="cuenta" data-pedido-cuenta>0</span><b class="precio" data-pedido-total></b></button></div>
+  <dialog id="pedido" class="dialogo"></dialog>` : '') + `<dialog id="ficha" class="dialogo"></dialog><p id="aviso" class="aviso" role="status" aria-live="polite"></p>`;
+
+tema(document.documentElement.dataset.tema || 'claro');
+pintarEstado(); setInterval(pintarEstado, 60000);
+jsonld(); aplicar(); espia(); pintarPedido(); aplicarAgotados();
+addEventListener('storage', e => { if (e.key === CLAVE_PANEL) aplicarAgotados(); });
+V.despues?.(ctx);
+
+let tBusca;
+document.addEventListener('input', e => {
+  if (e.target.id === 'mesa') { mesa = e.target.value.replace(/\D/g, ''); e.target.value = mesa; }
+  if (e.target.id === 'buscar') { clearTimeout(tBusca); tBusca = setTimeout(() => { st.q = e.target.value; aplicar(); }, 120); }
+});
+document.addEventListener('submit', e => { if (e.target.matches('[data-buscador]')) { e.preventDefault(); $('#buscar')?.blur(); } });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a, [data-abrir]'); if (!t) {
+    if (e.target.tagName === 'DIALOG') cerrarDialogo(e.target); // toque en el fondo oscuro
+    return;
+  }
+  const d = t.dataset;
+  if (d.abrir) { e.preventDefault(); ficha(d.abrir); }
+  else if (d.filtro) { st.f.has(d.filtro) ? st.f.delete(d.filtro) : st.f.add(d.filtro); aplicar(); }
+  else if (d.animo !== undefined) { st.animo = st.animo === d.animo ? null : d.animo; aplicar(); }
+  else if (d.limpiar !== undefined) limpiar();
+  else if (d.irBuscar !== undefined) { const b = $('#buscar'); b.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); b.focus({ preventScroll: true }); }
+  else if (d.temaBoton !== undefined) { const n = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'; tema(n); try { localStorage.setItem(KT, n); } catch {} }
+  else if (d.cerrar !== undefined) cerrarDialogo(t.closest('dialog'));
+  else if (d.agregar !== undefined) agregarDesdeFicha();
+  else if (d.pedidoAbrir !== undefined) abrirPedido();
+  else if (d.mas || d.menos) { const l = pedido.find(l => l.k === (d.mas || d.menos)); if (l) { l.n += d.mas ? 1 : -1; if (l.n <= 0) pedido.splice(pedido.indexOf(l), 1); } guardar(); pintarPedido(); }
+  else if (d.vaciar !== undefined) { pedido = []; guardar(); pintarPedido(); avisar('Vaciaste el pedido'); }
+  else if (d.enviar !== undefined) enviarACocina();
+  else if (d.llamar) llamar(d.llamar);
+  else if (d.mostrar !== undefined) { $('#pedido').classList.add('mostrando'); $('#pedido [data-volver]').focus(); }
+  else if (d.volver !== undefined) { $('#pedido').classList.remove('mostrando'); $('#pedido [data-mostrar]').focus(); }
+});
+for (const id of ['ficha', 'pedido']) {
+  const dlg = document.getElementById(id);
+  dlg?.addEventListener('close', () => { document.documentElement.classList.remove('con-modal'); volverA?.focus?.({ preventScroll: true }); });
+}
+
+// Para pruebas desde la consola
+window.MENU = { estado: iso => estado(new Date(iso + (iso.length <= 16 ? ':00' : '') + '-03:00')), plegar, aplicar, limpiar, st, PROD, ficha, pedido: () => pedido, totales };
+})();
+</script>
+</body>
+</html>

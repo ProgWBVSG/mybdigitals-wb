@@ -13,31 +13,93 @@ export const CARTA = [
   "id": "americano",
   "cat": "tomar",
   "nombre": "Americano",
-  "precio": 3800
+  "precio": 3800,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 3800
+   },
+   {
+    "nombre": "Frío",
+    "precio": 4500
+   }
+  ]
  },
  {
   "id": "flat-white",
   "cat": "tomar",
   "nombre": "Flat White",
-  "precio": 4600
+  "precio": 4600,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 4600
+   },
+   {
+    "nombre": "Frío",
+    "precio": 4900
+   }
+  ]
  },
  {
   "id": "latte",
   "cat": "tomar",
   "nombre": "Latte",
-  "precio": 4400
+  "precio": 4400,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 4400
+   },
+   {
+    "nombre": "XL",
+    "precio": 4800
+   },
+   {
+    "nombre": "Frío",
+    "precio": 5000
+   }
+  ]
  },
  {
   "id": "capuccino",
   "cat": "tomar",
   "nombre": "Capuccino",
-  "precio": 4500
+  "precio": 4500,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 4500
+   },
+   {
+    "nombre": "XL",
+    "precio": 4900
+   },
+   {
+    "nombre": "Frío",
+    "precio": 5100
+   }
+  ]
  },
  {
   "id": "mocaccino",
   "cat": "tomar",
   "nombre": "Mocaccino",
-  "precio": 4800
+  "precio": 4800,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 4800
+   },
+   {
+    "nombre": "XL",
+    "precio": 5000
+   },
+   {
+    "nombre": "Frío",
+    "precio": 5200
+   }
+  ]
  },
  {
   "id": "espresso-tonic",
@@ -61,7 +123,21 @@ export const CARTA = [
   "id": "latte-especial",
   "cat": "tomar",
   "nombre": "Latte especial",
-  "precio": 4600
+  "precio": 4600,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 4600
+   },
+   {
+    "nombre": "XL",
+    "precio": 5000
+   },
+   {
+    "nombre": "Frío",
+    "precio": 5200
+   }
+  ]
  },
  {
   "id": "cafe-del-dia",
@@ -73,13 +149,41 @@ export const CARTA = [
   "id": "matcha-latte",
   "cat": "tomar",
   "nombre": "Matcha Latte",
-  "precio": 5600
+  "precio": 5600,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 5600
+   },
+   {
+    "nombre": "XL",
+    "precio": 5900
+   },
+   {
+    "nombre": "Frío",
+    "precio": 6200
+   }
+  ]
  },
  {
   "id": "submarino",
   "cat": "tomar",
   "nombre": "Submarino",
-  "precio": 4500
+  "precio": 4500,
+  "variantes": [
+   {
+    "nombre": "M",
+    "precio": 4500
+   },
+   {
+    "nombre": "XL",
+    "precio": 4800
+   },
+   {
+    "nombre": "Frío",
+    "precio": 5000
+   }
+  ]
  },
  {
   "id": "iced-tea-hibiscus",
@@ -265,7 +369,17 @@ export const CARTA = [
   "id": "ardu-brasil-colombia",
   "cat": "grano",
   "nombre": "Brasil/Colombia",
-  "precio": 22000
+  "precio": 22000,
+  "variantes": [
+   {
+    "nombre": "250 g",
+    "precio": 22000
+   },
+   {
+    "nombre": "500 g",
+    "precio": 39900
+   }
+  ]
  },
  {
   "id": "ardu-colombia",
@@ -277,7 +391,17 @@ export const CARTA = [
   "id": "ardu-peru",
   "cat": "grano",
   "nombre": "Perú",
-  "precio": 25000
+  "precio": 25000,
+  "variantes": [
+   {
+    "nombre": "250 g",
+    "precio": 25000
+   },
+   {
+    "nombre": "500 g",
+    "precio": 42900
+   }
+  ]
  },
  {
   "id": "ardu-1kg",

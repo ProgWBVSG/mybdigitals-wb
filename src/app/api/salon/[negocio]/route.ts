@@ -3,7 +3,7 @@ import { Choque, guardar, listar, motor } from "@/lib/tarjeta-almacen";
 /** Pedidos y llamados en vivo de las cartas demo (public/demos/salon.js). Nunca se cachea. */
 export const dynamic = "force-dynamic";
 
-const NEGOCIOS = new Set(["bruncheria", "pauza", "la-excusa-perfecta", "cafeclub", "nevora", "lattertulia", "chez", "cafe-de-barrio"]);
+const NEGOCIOS = new Set(["bruncheria", "pauza", "la-excusa-perfecta", "cafeclub", "nevora", "lattertulia", "chez", "cafe-de-barrio", "luco"]);
 const LISTAS = ["pedidos", "llamados"] as const;
 const VIDA = 12 * 60 * 60 * 1000; // un pedido viejo se borra solo
 
