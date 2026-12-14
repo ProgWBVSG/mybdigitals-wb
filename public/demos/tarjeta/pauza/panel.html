@@ -147,7 +147,7 @@
 <dialog id="hoja-nfc" aria-labelledby="titulo-nfc">
   <div class="hoja">
     <h2 id="titulo-nfc">Tarjetas NFC del mostrador</h2>
-    <p style="margin-top:8px">Cada local graba su enlace en su tarjeta NFC. El cliente acerca el celular y el sello se suma solo, anotado en ese local.</p>
+    <p style="margin-top:8px">Grabá este enlace en la tarjeta NFC del mostrador. El cliente acerca el celular y el sello se suma solo.</p>
     <ul class="nfc-locales" id="nfc-locales"></ul>
     <button class="accion sec" type="button" data-cerrar style="width:100%">Cerrar</button>
   </div>
@@ -169,7 +169,7 @@
 
   /* Estado de la pantalla */
   let vista = "hoy", segmento = "todos", dias = Number(leer("diasVolver")) || 14, elegido = "", texto = "";
-  let local = leer("miLocal") === "todos" ? "" : T.sucursal(leer("miLocal")) ? leer("miLocal") : (SUCS[0] ? SUCS[0].id : "");
+  let local = T.sucursal(leer("miLocal")) ? leer("miLocal") : "";
   const nombreLocal = (id) => { const x = T.sucursal(id); return x ? x.nombre : ""; };
   const primerNombre = (c) => c.nombre.split(" ")[0];
 
@@ -497,7 +497,6 @@
     if (!b || !elegido) return;
     const c = T.porCodigo(elegido), nom = primerNombre(c), a = b.dataset.f;
     if (a === "sumar") {
-      if (SUCS.length && !local) { avisar("Elegí en qué local estás (arriba) para sumar el sello."); return; }
       const r = T.sumar(c.codigo, "panel", local);
       avisar(r.descuento ? "Sello " + r.numero + " para " + nom + ": " + (r.descuento >= 100 ? "café gratis." : r.descuento + "% de descuento.") : "Sello " + r.numero + " de " + K.sellos + " para " + nom + ".");
     } else if (a === "deshacer") {
@@ -547,7 +546,7 @@
       if (/^\d{6,}$/.test(texto.replace(/\D/g, "")) && !/[a-z]/i.test(texto)) $("#n-tel").value = texto; else if (texto) $("#n-nombre").value = texto;
       $("#hoja-nuevo").showModal(); $("#n-nombre").focus();
     } else if (cual === "nfc") {
-      const lista = SUCS.length ? SUCS : [{ id: "", nombre: K.nombre }];
+      const lista = [{ id: "", nombre: K.nombre }]; // un solo enlace por café; por local, más adelante
       $("#nfc-locales").innerHTML = lista.map((x) => "<li><b>" + e(x.nombre) + '</b><span class="enlace-nfc">' + e(enlaceNfc(x.id)) +
         '</span><button class="enlace-p" type="button" data-copiar="' + x.id + '">Copiar</button></li>').join("");
       $("#hoja-nfc").showModal();
