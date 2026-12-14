@@ -243,13 +243,12 @@
   const invitados = (codigo) => clientes().filter((x) => x.ref === codigo && x.refPago).length;
 
   // Datos que carga el dueño: nombre, celular, notas ("flat white con leche de almendras") y cumpleaños ("MM-DD").
-  const CAMPOS = { nombre: 60, tel: 15, notas: 280, cumple: 5 };
+  const CAMPOS = { nombre: 60, tel: 15, notas: 280 };
   const editar = (codigo, campos) => cambiar(codigo, (c) => {
     Object.keys(CAMPOS).forEach((k) => {
       if (campos[k] === undefined) return;
       let v = String(campos[k]).trim().slice(0, CAMPOS[k]);
       if (k === "tel") v = v.replace(/\D/g, "");
-      if (k === "cumple" && v && !/^\d{2}-\d{2}$/.test(v)) return;
       if (k === "nombre" && !v) return;
       c[k] = v;
     });

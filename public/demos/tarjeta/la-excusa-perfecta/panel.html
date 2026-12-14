@@ -66,7 +66,6 @@
         <section class="sup"><h2>Sellos de hoy <small id="hoy-local"></small></h2><div id="lista-hoy"></div></section>
         <div class="grilla">
           <section class="sup"><h2>Le toca premio <small>en su próximo café</small></h2><div id="lista-premio"></div></section>
-          <section class="sup"><h2>Cumplen años <small>próximos 7 días</small></h2><div id="lista-cumple"></div></section>
         </div>
       </div>
     </section>
@@ -226,16 +225,6 @@
   }
   const vacio = (t) => '<p class="lista-vacia">' + t + "</p>";
 
-  /* ── Cumpleaños ─────────────────────────────────────── */
-  function diasAlCumple(c) {
-    if (!c.cumple) return null;
-    const [m, d] = c.cumple.split("-").map(Number), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-    let f = new Date(hoy.getFullYear(), m - 1, d);
-    if (f < hoy) f = new Date(hoy.getFullYear() + 1, m - 1, d);
-    return Math.round((f - hoy) / DIA);
-  }
-  const cumpleTexto = (c) => { if (!c.cumple) return ""; const [m, d] = c.cumple.split("-"); return d + "/" + m; };
-
   /* ── Mensaje para que vuelva ────────────────────────── */
   const MENSAJE = "Hola {nombre}! Hace rato que no te vemos por " + K.nombre + ". {premio} ¿Pasás esta semana?";
   const plantilla = () => leer("mensaje") || MENSAJE;
@@ -309,10 +298,6 @@
     }).join("") : vacio("Todavía no hay sellos hoy. Aparecen acá apenas un cliente acerca el celular al NFC o los sumás desde la caja.");
     $("#lista-premio").innerHTML = conPremio.length ? conPremio.slice(0, 8).map((c) => fila(c, '<span class="marca atiende">' + T.corto(T.descuentoAhora(c)) + "</span>")).join("")
       : vacio("Nadie por ahora. Cuando a alguien le toque descuento o café gratis, aparece acá para que lo reconozcan en la caja.");
-    const cumple = todos.filter((c) => { const d = diasAlCumple(c); return d !== null && d <= 7; }).sort((a, b) => diasAlCumple(a) - diasAlCumple(b));
-    $("#lista-cumple").innerHTML = cumple.length ? cumple.map((c) => { const d = diasAlCumple(c);
-      return fila(c, '<span class="marca' + (d === 0 ? " atiende" : "") + '">' + (d === 0 ? "Hoy" : d === 1 ? "Mañana" : cumpleTexto(c)) + "</span>"); }).join("")
-      : vacio("Nadie cumple esta semana. El cumpleaños se carga en la ficha de cada cliente o lo carga él desde su tarjeta.");
   }
 
   function pintarClientes(todos) {
@@ -446,7 +431,6 @@
       '<section class="ficha-sec"><div class="progreso" role="img" aria-label="' + n + " de " + K.sellos + ' sellos">' + prog + "</div>" +
       (d ? '<p class="premio-aviso">' + (d >= 100 ? "Este café es gratis" : "Este café tiene " + d + "% de descuento") + "</p>"
          : '<p class="ayuda" style="margin:0 0 12px">' + n + " de " + K.sellos + " · le faltan " + p.faltan + " para su " + T.premio(p.pct) + "</p>") +
-      (diasAlCumple(c) !== null && (diasAlCumple(c) === 0 || diasAlCumple(c) > 358) ? '<p class="premio-aviso">Semana de su cumple: el café va de regalo</p>' : "") +
       (c.regalo > 0 ? '<p class="ayuda" style="margin:0 0 12px">Tiene ' + c.regalo + (c.regalo === 1 ? " sello" : " sellos") + " de regalo que se suma con su próximo café.</p>" : "") +
       '<div class="ficha-acciones"><button class="accion" type="button" data-f="sumar">Sumar sello' + (local ? " en " + e(nombreLocal(local)) : "") + "</button>" +
       (c.tel ? '<a class="accion sec" href="' + whatsapp(c, "Hola " + primerNombre(c) + "! ") + '" target="_blank" rel="noopener">WhatsApp</a>' : '<button class="accion sec" type="button" data-f="editar-tel">Cargar celular</button>') +
@@ -461,8 +445,7 @@
       "<div><dt>Amigos que trajo</dt><dd>" + T.invitados(c.codigo) + "</dd></div>" +
       "<div><dt>Lo invitó</dt><dd>" + (c.ref && T.porCodigo(c.ref) ? e(T.porCodigo(c.ref).nombre) : "–") + "</dd></div></dl></section>" +
       '<section class="ficha-sec"><h3>Datos</h3>' +
-      '<div class="dos-campos"><div class="campo-p"><label for="f-tel">Celular</label><input id="f-tel" type="tel" inputmode="tel" value="' + e(c.tel || "") + '" data-campo="tel"></div>' +
-      '<div class="campo-p"><label for="f-cumple">Cumpleaños (dd/mm)</label><input id="f-cumple" inputmode="numeric" placeholder="24/05" maxlength="5" value="' + cumpleTexto(c) + '" data-campo="cumple"></div></div>' +
+      '<div class="campo-p"><label for="f-tel">Celular</label><input id="f-tel" type="tel" inputmode="tel" value="' + e(c.tel || "") + '" data-campo="tel"></div>' +
       '<div class="campo-p"><label for="f-notas">Notas</label><textarea id="f-notas" maxlength="280" placeholder="Qué toma, alergias, cómo le gusta" data-campo="notas">' + e(c.notas || "") + "</textarea></div>" +
       '<div class="campo-p"><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" maxlength="60" value="' + e(c.nombre) + '" data-campo="nombre"></div></section>' +
       (M ? '<section class="ficha-sec"><h3>' + e(M.nombre) + "</h3>" + (!c.socio ? '<p class="ayuda" style="margin:0 0 10px">No es socio.</p><button class="accion sec chica" type="button" data-f="socio">Hacerlo socio</button>'
@@ -483,13 +466,7 @@
   ficha.addEventListener("change", (ev) => {
     const campo = ev.target.dataset && ev.target.dataset.campo;
     if (!campo || !elegido) return;
-    let v = ev.target.value;
-    if (campo === "cumple") {
-      const m = v.match(/^(\d{1,2})\/(\d{1,2})$/);
-      if (v && !m) { avisar("El cumpleaños va como día/mes, por ejemplo 24/05."); return; }
-      v = m ? String(m[2]).padStart(2, "0") + "-" + String(m[1]).padStart(2, "0") : "";
-    }
-    T.editar(elegido, { [campo]: v });
+    T.editar(elegido, { [campo]: ev.target.value });
     avisar("Guardado.");
   });
   ficha.addEventListener("click", (ev) => {
@@ -572,10 +549,10 @@
 
   // Exportar clientes a una planilla.
   $("#exportar").addEventListener("click", () => {
-    const col = ["Número", "Nombre", "Celular", "Cumpleaños", "Alta", "Cafés", "Sellos en la tarjeta", "Último café", "Local habitual", "Socio", "Notas"];
-    const filas = T.clientes().map((c) => [c.codigo, c.nombre, c.tel || "", cumpleTexto(c), c.alta.slice(0, 10), reales(c).length, T.sellosDe(c).length,
+    const col = ["Número", "Nombre", "Celular", "Alta", "Cafés", "Sellos en la tarjeta", "Último café", "Local habitual", "Socio", "Notas"];
+    const filas = T.clientes().map((c) => [c.codigo, c.nombre, c.tel || "", c.alta.slice(0, 10), reales(c).length, T.sellosDe(c).length,
       reales(c).length ? T.ultima(c).slice(0, 10) : "", habitual(c), c.socio ? (T.alDia(c) ? "al día" : "vencida") : "", c.notas || ""]);
-    if (!K.membresia) { col.splice(9, 1); filas.forEach((f) => f.splice(9, 1)); }
+    if (!K.membresia) { col.splice(8, 1); filas.forEach((f) => f.splice(8, 1)); }
     const csv = [col].concat(filas).map((f) => f.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(";")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
