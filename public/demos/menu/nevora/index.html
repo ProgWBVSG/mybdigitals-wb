@@ -4,93 +4,67 @@
 <meta charset="utf-8">
 <script>
 /* =====================================================================
-   DATOS DEL MENÚ DE NEVORA: todo lo que se cambia está acá abajo.
+   DATOS DE LA CARTA DE NEVORA: todo lo que se cambia está acá abajo.
+   Fuentes (14/12/2026):
+     - Carta del café: nota de InfoNegocios (espresso, filtrados, cold brew, Pink Latte,
+       Golden Milk, blends sin cafeína; opciones keto, sin TACC y veganas; café Delirante).
+     - Tienda, logo, colores, Instagram y WhatsApp: su tienda online nevora.mitiendanube.com.
+     - Promo Pink Latte 2x1: nota de Pintalibre.
+   NO hay precios públicos del café: figuran como "Precio en el local" hasta que el local los pase.
    ---------------------------------------------------------------------
    Poner un precio ......... cambiá  precio: null  por el número, sin puntos (precio: 4800).
-                             Mientras sea null, la carta muestra "a confirmar".
    Agotar un producto ...... disponible: false  (y true cuando vuelve).
    Sumar un producto ....... copiá una línea de la misma categoría y cambiá id, nombre y precio.
-   Sumar una categoría ..... copiá un bloque { id, nombre, productos: [...] }. Sale sola en la barra.
-   Etiquetas dietarias ..... etiquetas: ['keto', 'sin-tacc', 'vegano'] en cada producto.
-   Cómo querés sentirte .... animos: ['energia', 'calma', 'sin-cafeina'] en cada bebida.
-   Sumar una promo ......... agregá una línea en  promos.
-   Tienda .................. productos sin precio; el botón a la tienda online aparece cuando
-                             completes  local.tienda  con la dirección.
+   Tienda .................. al final hay un botón a su tienda online (local.tienda).
    Horarios ................ 0 = domingo ... 6 = sábado. Dos turnos = dos pares.
-   Fuente: InfoNegocios (identidad y carta parcial). Todo lo marcado EJEMPLO es inventado
-   para mostrar el diseño y hay que reemplazarlo antes de publicar.
    ===================================================================== */
-const PEDIDO_ACTIVO = true;
+const PEDIDO_ACTIVO = false;   // sin precios del café no se puede sumar un pedido
 
 const DATOS = {
   local: {
     nombre: 'Nevora', slug: 'nevora',
     calle: 'José Manuel Estrada 23', barrio: 'Nueva Córdoba',
-    instagram: null,    // A CONFIRMAR: usuario de Instagram (sin @)
-    whatsapp: null,     // A CONFIRMAR: número con código de país, ej. 5493510000000
-    tienda: null,       // A CONFIRMAR: dirección de la tienda online
+    instagram: 'nevora.tiendanatural',
+    whatsapp: '543518003887',
+    tienda: 'https://nevora.mitiendanube.com/',
     url: 'https://www.mybdigitals.com/demos/menu/nevora/'
   },
   actualizado: '14/12/2026',
   textos: {
     frase: 'No vendemos un producto, vendemos una forma de vivir.',
-    pregunta: '¿Cómo querés sentirte hoy?',
-    petFriendly: 'Pet friendly: tu perro también pasa.',
-    pedidoVacio: 'Elegí algo de la carta y sumalo. Después se lo mostrás a quien te atiende.'
+    sinPrecio: 'Precio en el local',
+    tienda: 'Al lado del café está la tienda natural: cosmética natural, K-Beauty, aromas y bienestar. Hacen envíos a todo el país.'
   },
-  // A CONFIRMAR: vistos en una fuente de terceros
+  // A CONFIRMAR: horarios vistos en una fuente de terceros
   horarios: {
     1: [['08:00', '13:00'], ['17:00', '21:00']], 2: [['08:00', '13:00'], ['17:00', '21:00']], 3: [['08:00', '13:00'], ['17:00', '21:00']],
     4: [['08:00', '13:00'], ['17:00', '21:00']], 5: [['08:00', '13:00'], ['17:00', '21:00']], 6: [['08:00', '13:00'], ['17:00', '21:00']],
     0: []
   },
   horariosAConfirmar: true,
-  animos: [
-    { id: 'energia', nombre: 'Con energía', desc: 'Café de especialidad' },
-    { id: 'calma', nombre: 'En calma', desc: 'Algo tibio y suave' },
-    { id: 'sin-cafeina', nombre: 'Sin cafeína', desc: 'Raíces y blends' }
-  ],
   etiquetas: {
     keto: { nombre: 'Keto' },
     'sin-tacc': { nombre: 'Sin TACC' },
     vegano: { nombre: 'Vegano' }
   },
-  filtros: ['keto', 'sin-tacc', 'vegano'],
+  filtros: [],
   extras: {},
   categorias: [
-    { id: 'cafe', nombre: 'Café de especialidad', nota: 'Del tostador Delirante, de Bariloche.',
+    { id: 'cafe', nombre: 'Café de especialidad', desc: 'Trabajan con Delirante, tostador de Bariloche. Hay leches vegetales.',
       productos: [
-        { id: 'espresso', nombre: 'Espresso', precio: null, animos: ['energia'] },
-        { id: 'filtrado', nombre: 'Café filtrado', desc: 'Preguntá qué origen hay hoy.', alias: 'filtro v60', precio: null, animos: ['energia', 'calma'] },
-        { id: 'cold-brew', nombre: 'Cold brew', desc: 'Frío, de extracción lenta.', alias: 'frio', precio: null, animos: ['energia'] },
-        { id: 'latte-vegetal', nombre: 'Latte con leche vegetal', precio: null, etiquetas: ['vegano'], animos: ['energia', 'calma'], ejemplo: true } // EJEMPLO
+        { id: 'espresso', nombre: 'Espresso', precio: null },
+        { id: 'filtrado', nombre: 'Filtrados', alias: 'filtro v60 cafe filtrado', precio: null },
+        { id: 'cold-brew', nombre: 'Cold brew', alias: 'frio', precio: null }
       ] },
-    { id: 'raices', nombre: 'Raíces y blends', nota: 'Sin cafeína, con especias de verdad.',
+    { id: 'sin-cafeina', nombre: 'Sin cafeína', desc: 'Blends naturales e infusiones.',
       productos: [
-        { id: 'pink-latte', nombre: 'Pink Latte', desc: 'Remolacha, jengibre, pimienta negra y leche vegetal.', precio: null, etiquetas: ['vegano'], animos: ['calma', 'sin-cafeina'] },
-        { id: 'golden-milk', nombre: 'Golden Milk', desc: 'Cúrcuma, jengibre y pimienta negra.', alias: 'leche dorada curcuma', precio: null, animos: ['calma', 'sin-cafeina'] },
-        { id: 'blends', nombre: 'Blends naturales', desc: 'Infusiones sin cafeína. Preguntá cuáles hay hoy.', alias: 'te infusion', precio: null, animos: ['calma', 'sin-cafeina'] }
+        { id: 'pink-latte', nombre: 'Pink Latte', desc: 'Remolacha, jengibre y pimienta negra con leche vegetal.', precio: null, etiquetas: ['vegano'] },
+        { id: 'golden-milk', nombre: 'Golden Milk', desc: 'Cúrcuma, jengibre y pimienta negra.', alias: 'leche dorada curcuma', precio: null },
+        { id: 'blends', nombre: 'Blends e infusiones', alias: 'te infusion', precio: null }
       ] },
-    { id: 'pasteleria', nombre: 'Pastelería artesanal', nota: 'Hay opciones keto, sin TACC y veganas.',
+    { id: 'pasteleria', nombre: 'Pastelería artesanal', desc: 'Para acompañar el café.',
       productos: [
-        { id: 'budin-keto', nombre: 'Budín keto', precio: null, etiquetas: ['keto', 'sin-tacc'], ejemplo: true },       // EJEMPLO
-        { id: 'alfajor-sin-tacc', nombre: 'Alfajor sin TACC', precio: null, etiquetas: ['sin-tacc'], ejemplo: true },   // EJEMPLO
-        { id: 'cookie-vegana', nombre: 'Cookie vegana', precio: null, etiquetas: ['vegano'], ejemplo: true },           // EJEMPLO
-        { id: 'brownie-keto', nombre: 'Brownie keto', precio: null, etiquetas: ['keto', 'sin-tacc'], ejemplo: true, disponible: false } // EJEMPLO (agotado para mostrar el estado)
-      ] },
-    { id: 'tienda', nombre: 'Tienda', tienda: true, nota: 'Para llevarte a casa. Preguntá precios en el local. También hacen envíos a todo el país.',
-      productos: [
-        { id: 't-cosmetica', grupo: 'Cosmética', nombre: 'Cosmética natural nacional' },
-        { id: 't-kbeauty', grupo: 'Cosmética', nombre: 'Línea K-Beauty', alias: 'coreana' },
-        { id: 't-mascotas', grupo: 'Mascotas', nombre: 'Productos naturales para mascotas', alias: 'perro gato' },
-        { id: 't-brumas', grupo: 'Holístico', nombre: 'Brumas áuricas' },
-        { id: 't-sahumerios', grupo: 'Holístico', nombre: 'Sahumerios ecológicos', alias: 'sahumerio incienso' },
-        { id: 't-aromaterapia', grupo: 'Holístico', nombre: 'Aromaterapia' },
-        { id: 't-velas', grupo: 'Holístico', nombre: 'Velas intencionadas', alias: 'vela' },
-        { id: 't-cacao', grupo: 'Holístico', nombre: 'Cacao ceremonial' },
-        { id: 't-difusores', grupo: 'Bienestar', nombre: 'Difusores' },
-        { id: 't-magnesio', grupo: 'Bienestar', nombre: 'Magnesio' },
-        { id: 't-flores', grupo: 'Bienestar', nombre: 'Flores secas' }
+        { id: 'pasteleria-dia', nombre: 'Pastelería del día', desc: 'Hay opciones keto, sin TACC y veganas. Preguntá qué hay hoy.', alias: 'torta budin cookie alfajor', precio: null, etiquetas: ['keto', 'sin-tacc', 'vegano'] }
       ] }
   ],
   promos: [
@@ -98,33 +72,30 @@ const DATOS = {
   ],
   promosNota: 'Vigencia a confirmar con el local.',
   pendientes: [
-    'Precios de toda la carta (hoy figuran "a confirmar").',
-    'La pastelería real: los cuatro productos de pastelería y el latte con leche vegetal son de ejemplo.',
-    'Qué etiquetas (keto, sin TACC, vegano) lleva cada producto.',
-    'Horarios: los de la carta salen de una fuente de terceros.',
+    'Precios del café, las bebidas sin cafeína y la pastelería.',
+    'La pastelería real de cada día y sus etiquetas (keto, sin TACC, vegano).',
+    'Horarios: salen de una fuente de terceros.',
     'Si sigue la promo de Pink Latte 2x1.',
-    'Instagram, WhatsApp y dirección de la tienda online.',
-    'Qué leches vegetales hay y si se cobran aparte.',
-    'Logo y 3 o 4 fotos propias.'
+    'Fotos propias del café y del local.'
   ]
 };
 </script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nevora | Carta y tienda</title>
-<meta name="description" content="Carta de Nevora, cafetería saludable y tienda natural en José Manuel Estrada 23, Nueva Córdoba. Café de especialidad, Pink Latte, Golden Milk y pastelería keto, sin TACC y vegana.">
+<title>Nevora | Carta del café</title>
+<meta name="description" content="Carta de Nevora, café de especialidad en José Manuel Estrada 23, Nueva Córdoba. Pink Latte, Golden Milk y pastelería keto, sin TACC y vegana.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nevora | Carta y tienda">
-<meta property="og:description" content="Carta de Nevora, cafetería saludable y tienda natural en José Manuel Estrada 23, Nueva Córdoba. Café de especialidad, Pink Latte, Golden Milk y pastelería keto, sin TACC y vegana.">
+<meta property="og:title" content="Nevora | Carta del café">
+<meta property="og:description" content="Carta de Nevora, café de especialidad en José Manuel Estrada 23, Nueva Córdoba. Pink Latte, Golden Milk y pastelería keto, sin TACC y vegana.">
 <meta property="og:image" content="https://www.mybdigitals.com/demos/menu/nevora/og.png">
 <meta property="og:url" content="https://www.mybdigitals.com/demos/menu/nevora/">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBF5F7">
+<meta name="theme-color" content="#8EC067">
 <script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-nevora')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Nevora"}</script>
 <style>
 /* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
@@ -205,241 +176,193 @@ body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-/* ---- Nevora: tokens. El color sale de dos bebidas reales: Pink Latte (remolacha) y Golden Milk (cúrcuma) ---- */
+/* ---- Nevora: identidad de nevora.mitiendanube.com (verde #8EC067, logo negro, Libre Baskerville + Instrument Sans) ---- */
 :root{
-  --f-titulo:"Playpen Sans","Comic Neue","Segoe Print",system-ui,sans-serif;
-  --f-texto:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --remolacha:#8A1E4B;
-  --curcuma:#E2A11B;
-  --rosa:#F5D3DF;          /* rosa latte */
-  --fondo:#FBF5F7;         /* leche rosada */
-  --superficie:#FFFFFF;
-  --tinta:#2A1420;         /* ciruela */
-  --tenue:#6B4A5A;
-  --linea:#EBD7DF;
-  --linea-fuerte:#B88CA0;
-  --acento:#8A1E4B; --acento-tinta:#FFFFFF;
-  --foco:#8A1E4B;
-  --hover:#F8E8EE;
-  --radio:12px; --radio-hoja:22px;
-  --alto-nav:64px;
+  --f-titulo:"Libre Baskerville",Georgia,serif;
+  --f-texto:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --verde:#8EC067; --verde-hondo:#3F6A24; --verde-suave:#EEF5E7;
+  --fondo:#FFFFFF; --superficie:#FFFFFF; --tinta:#1C1C1A; --tenue:#5C5C57; --linea:#E6E6E1; --gris:#F3F3F1;
+  --acento:#1C1C1A; --acento-tinta:#FFFFFF; --foco:#3F6A24;
+  --radio:4px; --radio-hoja:16px; --alto-nav:118px;
   color-scheme:light;
 }
 [data-tema="oscuro"]{
-  --remolacha:#F07AA6;
-  --curcuma:#F2B53A;
-  --rosa:#4A2236;
-  --fondo:#1C0E15;
-  --superficie:#2A1520;
-  --tinta:#F8EAF0;
-  --tenue:#CBAABA;
-  --linea:#3E2432;
-  --linea-fuerte:#7A5466;
-  --acento:#F07AA6; --acento-tinta:#1C0E15;
-  --foco:#F2B53A;
-  --hover:#2F1824;
+  --verde:#5F8A3F; --verde-hondo:#B5DA92; --verde-suave:#1D2A16;
+  --fondo:#121410; --superficie:#1A1D17; --tinta:#EDEDE8; --tenue:#B3B5AC; --linea:#2C3027; --gris:#1F221C;
+  --acento:#EDEDE8; --acento-tinta:#121410; --foco:#B5DA92;
   color-scheme:dark;
 }
-body{font-size:1.0625rem;line-height:1.6}
-.saltar{position:absolute;left:16px;top:-60px;z-index:50;padding:10px 14px;background:var(--acento);color:var(--acento-tinta);border-radius:var(--radio)}
+.saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta)}
 .saltar:focus{top:12px}
-.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radio);flex:none;border:2px solid var(--linea)}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:#1C1C1A}
 
-/* ---- portada: la pregunta ---- */
-.portada{padding:16px 20px 8px;display:grid;gap:18px}
-.portada-top{display:flex;justify-content:space-between;align-items:center}
-.marca{font-family:var(--f-titulo);font-weight:700;font-size:1.9rem;line-height:1;color:var(--remolacha);letter-spacing:-.01em}
-.pregunta{font-family:var(--f-titulo);font-weight:600;font-size:clamp(1.9rem,8.4vw,2.6rem);line-height:1.15;text-wrap:balance;max-width:14ch}
-.animos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.animo{display:grid;justify-items:start;align-content:start;gap:4px;min-height:132px;padding:14px 12px;text-align:left;border:2px solid var(--linea);border-radius:18px;background:var(--superficie)}
-.animo i{width:38px;height:38px;margin-bottom:6px;animation:gota .6s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i) * 120ms + 100ms)}
-.animo-energia i{border-radius:50%;background:var(--curcuma)}
-.animo-calma i{border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--rosa);box-shadow:inset 0 0 0 2px var(--remolacha)}
-.animo-sin-cafeina i{border-radius:50%;border:7px solid var(--remolacha)}
-.animo b{font-weight:800;line-height:1.2}
-.animo span{font-size:.85rem;line-height:1.3;color:var(--tenue)}
-.animo[aria-pressed="true"]{border-color:var(--remolacha);background:var(--hover);box-shadow:inset 0 0 0 1px var(--remolacha)}
-@keyframes gota{from{transform:scale(0) translateY(-14px);opacity:0}}
-.portada-datos{display:grid;gap:2px;color:var(--tenue)}
-.portada-datos .estado{color:var(--tinta);font-weight:800}
-.estado::before{content:"";display:inline-block;width:.65em;height:.65em;margin-right:.45em;border-radius:50%;border:2px solid currentColor;vertical-align:-.02em}
-.estado[data-abierto="true"]::before{background:var(--curcuma);border-color:var(--curcuma)}
-.enlaces{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.enlace{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:2px solid var(--linea);border-radius:var(--radio);text-decoration:none;font-weight:700;color:var(--tinta)}
+.cabeza{position:sticky;top:0;z-index:20;background:var(--fondo)}
+.banda{background:var(--verde)}
+.banda-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:66px;padding:0 10px}
+.logo{justify-self:center;width:150px;height:44px;background:#1C1C1A;-webkit-mask:url(/demos/menu/nevora/img/logo.png) center/contain no-repeat;mask:url(/demos/menu/nevora/img/logo.png) center/contain no-repeat}
+.tabs{border-bottom:1px solid var(--linea);background:var(--fondo)}
+.tabs-in{max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;height:50px;padding:0 12px;text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a[aria-current]{color:var(--tinta);border-bottom-color:var(--tinta)}
 
-/* ---- barra pegajosa ---- */
-.pegajosa{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;height:var(--alto-nav);padding:0 20px;background:var(--fondo);box-shadow:0 1px 0 var(--linea)}
-.chips{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--radio);text-decoration:none;font-weight:700;white-space:nowrap;color:var(--tenue)}
-.chips a[aria-current]{background:var(--rosa);color:var(--tinta)}
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 
-/* ---- carta ---- */
-main{padding:0 20px 48px;outline:none}
-.buscador{display:grid;gap:12px;padding:22px 0 0}
-.campo{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;background:var(--superficie);border:2px solid var(--linea);border-radius:var(--radio)}
-.campo:focus-within{border-color:var(--acento);outline:3px solid var(--foco);outline-offset:2px}
-.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1.0625rem;min-height:48px}
+/* intro: la franja verde baja en una curva suave, como su portada */
+.intro{margin:0 -16px;padding:22px 20px 26px;background:var(--verde-suave);text-align:center;display:grid;gap:10px;justify-items:center}
+.titular{font-family:var(--f-titulo);font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.1}
+.frase{font-family:var(--f-titulo);font-style:italic;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.35;max-width:30ch;text-wrap:balance}
+.dire{color:var(--tenue);font-size:.92rem}
+.promo{margin-top:6px;display:grid;gap:2px;justify-items:center;padding:14px 18px;border:1px solid var(--tinta);background:var(--fondo);max-width:420px;width:100%}
+.promo b{font-family:var(--f-titulo);font-size:1.25rem}
+.promo small{color:var(--tenue);font-size:.8rem}
+
+.buscador{display:grid;gap:8px;margin-top:22px}
+.campo{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1px solid var(--linea);background:var(--superficie);color:var(--tenue)}
+.campo:focus-within{border-color:var(--tinta);outline:3px solid var(--foco);outline-offset:2px}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1rem;min-height:48px;color:var(--tinta)}
 .campo input::placeholder{color:var(--tenue)}
-.filtros{display:flex;flex-wrap:wrap;gap:8px}
-.filtro{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border:2px solid var(--linea);border-radius:var(--radio);font-weight:700}
-.filtro[aria-pressed="true"]{border-color:var(--remolacha);background:var(--hover)}
-.resultado{display:flex;align-items:center;gap:12px;min-height:24px;font-weight:700;color:var(--tenue)}
-.resultado .boton-texto{min-height:44px;padding:0 4px;color:var(--tinta)}
+.resultado{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--tenue)}
+.resultado:not(:has(:not(:empty):not([hidden]))){display:none}
+.resultado .boton-texto{min-height:44px;color:var(--tinta);text-decoration:underline}
 
-.seccion{padding-top:40px}
-.seccion h2,.pie h2{font-family:var(--f-titulo);font-weight:600;font-size:clamp(1.6rem,6.4vw,2rem);line-height:1.15}
-.pie h2 small{font-family:var(--f-texto);font-size:.9rem;font-weight:400;color:var(--tenue)}
-.nota{color:var(--tenue);margin-top:4px;max-width:58ch}
-.bloque h3{font-weight:800;font-size:1rem;color:var(--remolacha);padding:18px 0 2px}
-.lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
-.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;min-height:52px;padding:14px 0;text-align:left;border-bottom:1px solid var(--linea)}
-.item-nombre{font-weight:800;font-size:1.08rem}
-.item .precio{align-self:baseline}
-.a-confirmar{font-size:.85rem;color:var(--tenue)}
-.item-desc{grid-column:1/-1;color:var(--tenue);max-width:52ch}
-.item-pie{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
-.item-etqs{display:flex;gap:6px}
-.forma{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--fondo);border:1px solid var(--linea)}
-.ejemplo{font-size:.8rem;padding:1px 8px;border:1px dashed var(--linea-fuerte);border-radius:6px;color:var(--tenue)}
-.agotado{font-size:.85rem;font-weight:800;color:var(--remolacha)}
-[data-agotado] .item-nombre{text-decoration:line-through;text-decoration-thickness:2px;color:var(--tenue)}
-@media (hover:hover){.item:hover{background:var(--hover)}}
-.seccion-tienda .lista{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.seccion-tienda .item{min-height:64px;padding:12px 14px;border:2px solid var(--linea);border-radius:var(--radio);align-content:center}
-.seccion-tienda .item-nombre{font-weight:700;font-size:1rem}
-.seccion-tienda .boton-sec{margin-top:18px}
+.titulo-2{font-family:var(--f-titulo);font-weight:400;font-size:1.55rem;line-height:1.15}
+.titulo-3{font-family:var(--f-titulo);font-size:1.2rem;font-weight:400}
+.titulo-3 small{font-family:var(--f-texto);font-size:.8rem;color:var(--tenue)}
+.cat{margin-top:34px;scroll-margin-top:var(--alto-nav)}
+.cat-desc{color:var(--tenue);margin-top:4px;font-size:.95rem}
+.lista{list-style:none;margin:10px 0 0;padding:0}
+.fila{display:flex;align-items:flex-start;gap:16px;width:100%;padding:14px 0;text-align:left;border-bottom:1px solid var(--linea);min-height:56px}
+.fila-texto{flex:1;min-width:0;display:grid;gap:4px}
+.fila-nombre{font-weight:600;font-size:1.05rem}
+.fila-desc{color:var(--tenue);font-size:.92rem}
+.fila-precio{flex:none;font-weight:700;padding-top:2px}
+.fila-precio.sin{font-weight:500;font-size:.82rem;color:var(--tenue);padding-top:5px}
+.etqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.etq{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:1px solid var(--verde-hondo);color:var(--verde-hondo);font-size:.76rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+@media (hover:hover){.fila:hover .fila-nombre{text-decoration:underline;text-underline-offset:3px}}
 
-.promos{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.promos li{display:grid;gap:4px;padding:18px;border-radius:18px;background:var(--rosa);color:var(--tinta)}
-.promos b{font-family:var(--f-titulo);font-weight:700;font-size:1.6rem;line-height:1.1}
+/* tienda: un solo bloque al final, el café va primero */
+.tienda{margin-top:44px;padding:24px 20px;background:var(--verde-suave);display:grid;gap:8px;justify-items:center;text-align:center}
+.tienda .cat-desc{max-width:44ch}
+.tienda-acciones{display:grid;gap:10px;margin-top:10px;width:100%;max-width:420px}
+.boton-negro,.boton-linea{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;text-decoration:none;font-weight:600;letter-spacing:.04em}
+.boton-negro{background:var(--acento);color:var(--acento-tinta)}
+.boton-linea{border:1px solid var(--tinta);color:var(--tinta);background:transparent}
 
-.vacio{display:grid;gap:8px;justify-items:start;padding:40px 0}
-.vacio-titulo{font-family:var(--f-titulo);font-weight:600;font-size:1.4rem}
+.vacio{display:grid;gap:8px;justify-items:start;padding:36px 0}
 
-.pie{display:grid;gap:16px;margin-top:56px;padding-top:28px;border-top:2px solid var(--linea)}
-.frase{margin:0;font-family:var(--f-titulo);font-size:1.35rem;line-height:1.35;color:var(--remolacha);max-width:24ch}
-.horarios{display:grid;gap:4px;margin:8px 0 0}
-.horarios div{display:grid;grid-template-columns:minmax(8.5em,auto) 1fr;gap:12px}
-.horarios dt{font-weight:800}
+.pie{display:grid;gap:14px;margin-top:48px;padding:28px 0 0;border-top:1px solid var(--linea)}
+.pie-logo{width:130px;height:38px;background:var(--tinta);-webkit-mask:url(/demos/menu/nevora/img/logo.png) left center/contain no-repeat;mask:url(/demos/menu/nevora/img/logo.png) left center/contain no-repeat}
+.horarios{display:grid;gap:4px;margin-top:8px}
+.horarios div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:12px}
+.horarios dt{font-weight:600}
 .horarios dd{margin:0}
-.actualizado{color:var(--tenue);font-size:.95rem}
-.pendientes{padding:18px;border:2px dashed var(--linea-fuerte);border-radius:var(--radio)}
-.pendientes h2{font-size:1.2rem!important}
-.pendientes ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:.95rem}
+.enlaces{display:flex;flex-wrap:wrap;gap:8px}
+.enlace{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linea);text-decoration:none;font-weight:600}
+.actualizado{color:var(--tenue);font-size:.88rem}
 
-/* ficha */
-.ficha-titulo{font-family:var(--f-titulo);font-weight:600;font-size:1.7rem;line-height:1.15}
-.etq{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 8px;border:2px solid var(--linea);border-radius:10px;font-weight:700;font-size:.92rem}
+.ficha-titulo{font-family:var(--f-titulo);font-weight:400;font-size:1.6rem;line-height:1.15}
+.dialogo .boton,.boton-sec{border-radius:0}
 
-@media (max-width:374px){.animo span{display:none}.animo{min-height:104px}}
-@media (min-width:640px){
-  .portada,main{max-width:720px;margin-inline:auto;padding-inline:28px}
-  .pegajosa{padding-inline:max(28px,calc((100% - 720px) / 2 + 28px))}
-  .animo{min-height:140px;padding:18px 16px}
+@media (min-width:700px){
+  main{padding:0 24px 56px}
+  .intro{margin:0 -24px;padding:34px 24px 38px}
+  .banda-in{height:78px;padding:0 20px}
+  .logo{width:190px;height:52px}
+  .carta{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .carta .cat:last-child{grid-column:1 / -1}
+  .tienda-acciones{grid-template-columns:1fr 1fr;max-width:560px}
 }
-/* compu: la pregunta queda fija a la izquierda */
-@media (min-width:1024px){
-  :root{--alto-nav:0px}
-  .marco{display:grid;grid-template-columns:400px minmax(0,640px);justify-content:center;gap:64px;padding:0 32px}
-  .portada{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;margin:0;padding:40px 0;max-width:none}
-  .pegajosa{display:none}
-  main{margin:0;padding:24px 0 64px;max-width:none}
+@media (min-width:1000px){
+  .carta{grid-template-columns:repeat(3,1fr)}
+  .carta .cat:last-child{grid-column:auto}
 }
-.buscador+.seccion{padding-top:28px}
-.resultado:not(:has(:not(:empty):not([hidden]))){min-height:0}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
 <script>
-/* Vista de Nevora: portada con "¿cómo querés sentirte?", etiquetas dietarias como formas propias y tienda al final. */
-const FORMAS = {
-  keto: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1.8 14.6 14H1.4Z" fill="var(--curcuma)" stroke="var(--tinta)" stroke-width="1.4" stroke-linejoin="round"/></svg>',
-  'sin-tacc': '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.2" fill="none" stroke="var(--remolacha)" stroke-width="2"/><path d="M3.6 12.4 12.4 3.6" stroke="var(--remolacha)" stroke-width="2"/></svg>',
-  vegano: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2.5 13.5C2.5 6 7 2.5 13.5 2.5 13.5 9 10 13.5 2.5 13.5Z" fill="var(--rosa)" stroke="var(--tinta)" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 13.5 9 7" stroke="var(--tinta)" stroke-width="1.4"/></svg>'
-};
+/* Vista de Nevora: la identidad de su tienda online (franja verde, logo negro, serif en itálica) llevada a la carta. */
 const VISTA = {
-  etiqueta: (id, c) => `<span class="etq">${FORMAS[id] || ''}<span>${c.esc(c.D.etiquetas[id]?.nombre || id)}</span></span>`,
   pagina(c) {
     const { D, esc, plata, horariosTexto, links, ICON } = c;
-    const agrupar = ps => { const m = new Map(); for (const p of ps) { const g = p.grupo || ''; if (!m.has(g)) m.set(g, []); m.get(g).push(p); } return [...m]; };
-    const etqs = p => (p.etiquetas || []).length ? `<span class="item-etqs">${p.etiquetas.map(e => `<span class="forma" title="${esc(D.etiquetas[e].nombre)}">${FORMAS[e]}<span class="sr">${esc(D.etiquetas[e].nombre)}</span></span>`).join('')}</span>` : '';
-    const precio = p => { const n = c.desde(p); return n == null ? '<span class="precio a-confirmar">a confirmar</span>' : `<b class="precio">${plata(n)}</b>`; };
-    const item = p => `<li data-p="${p.id}"${p.disponible === false ? ' data-agotado' : ''}><button type="button" class="item" data-abrir="${p.id}">
-      <span class="item-nombre">${esc(p.nombre)}</span>
-      ${p.cat.tienda ? '' : precio(p)}
-      ${p.desc ? `<span class="item-desc">${esc(p.desc)}</span>` : ''}
-      ${etqs(p) || p.ejemplo || p.disponible === false ? `<span class="item-pie">${etqs(p)}${p.disponible === false ? '<span class="agotado">Hoy no hay</span>' : ''}${p.ejemplo ? '<span class="ejemplo">de ejemplo</span>' : ''}</span>` : ''}
-    </button></li>`;
-    const navs = [...D.categorias.map(k => ({ id: k.id, nombre: k.nombre })), { id: 'promos', nombre: 'Promo' }];
-    const enlaces = links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${l.nombre}</span></a>`).join('');
+    const etq = p => (p.etiquetas || []).length ? `<span class="etqs">${p.etiquetas.map(e => `<span class="etq">${esc(D.etiquetas[e].nombre)}</span>`).join('')}</span>` : '';
+    const fila = p => `<li data-p="${p.id}"${p.disponible === false ? ' data-agotado' : ''}>
+      <div class="fila">
+        <span class="fila-texto">
+          <span class="fila-nombre">${esc(p.nombre)}</span>
+          ${p.desc ? `<span class="fila-desc">${esc(p.desc)}</span>` : ''}
+          ${etq(p)}
+        </span>
+        <span class="fila-precio${p.precio == null ? ' sin' : ''}">${p.precio == null ? esc(D.textos.sinPrecio) : plata(p.precio)}</span>
+      </div></li>`;
+    const cafe = D.categorias;
+    const tabs = cafe.map(k => ({ id: k.id, nombre: k.nombre }));
+    const P = D.promos[0];
+    const wa = D.local.whatsapp && `https://wa.me/${D.local.whatsapp}?text=${encodeURIComponent('Hola Nevora, quería hacer una consulta.')}`;
 
     return `<a class="saltar" href="#carta">Ir a la carta</a>
-    <div class="marco">
-      <header class="portada">
-        <div class="portada-top">
-          <h1 class="marca">nevora</h1>
+    <div class="cabeza">
+      <div class="banda">
+        <div class="banda-in">
+          <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
+          <h1 class="logo"><span class="sr">Nevora, tienda natural</span></h1>
           <button type="button" class="icono" data-tema-boton></button>
         </div>
-        <p class="pregunta">${esc(D.textos.pregunta)}</p>
-        <div class="animos" role="group" aria-label="Filtrar bebidas por cómo querés sentirte">
-          ${D.animos.map((a, i) => `<button type="button" class="animo animo-${a.id}" data-animo="${a.id}" aria-pressed="false" style="--i:${i}"><i aria-hidden="true"></i><b>${esc(a.nombre)}</b><span>${esc(a.desc)}</span></button>`).join('')}
-        </div>
-        <div class="portada-datos">
-          <p class="estado" data-estado></p>
-          <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}</p>
-          <p>${esc(D.textos.petFriendly)}</p>
-          <div class="enlaces">${enlaces}</div>
-        </div>
-      </header>
+      </div>
+      <nav class="tabs" data-scroller aria-label="Secciones"><div class="tabs-in">${tabs.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</div></nav>
+    </div>
 
-      <div class="pegajosa">
-        <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
-        <nav class="chips" data-scroller aria-label="Ir a una sección">${navs.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</nav>
+    <main id="carta" tabindex="-1">
+      <section class="intro" aria-label="Nevora">
+        <p class="titular">Café de especialidad</p>
+        <p class="frase">Pink Latte, Golden Milk y pastelería keto, sin TACC y vegana.</p>
+        <p class="dire">${esc(D.local.calle)}, ${esc(D.local.barrio)}</p>
+        ${P ? `<div class="promo"><b>${esc(P.titulo)}</b><span>${esc(P.detalle)}</span><small>${esc(D.promosNota)}</small></div>` : ''}
+      </section>
+
+      <form class="buscador" data-buscador role="search">
+        <label for="buscar" class="sr">Buscar en la carta</label>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá Pink Latte, cold brew…" autocomplete="off" enterkeyhint="search"></div>
+        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver todo</button></p>
+      </form>
+
+      <div class="carta">
+      ${cafe.map(k => `<section class="cat" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <h2 id="t-${k.id}" class="titulo-2">${esc(k.nombre)}</h2>
+        ${k.desc ? `<p class="cat-desc">${esc(k.desc)}</p>` : ''}
+        <ul class="lista">${k.productos.map(fila).join('')}</ul>
+      </section>`).join('')}
       </div>
 
-      <main id="carta" tabindex="-1">
-        <form class="buscador" data-buscador role="search">
-          <label for="buscar" class="sr">Buscar en la carta y la tienda</label>
-          <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Golden, keto, velas…" autocomplete="off" enterkeyhint="search"></div>
-          <div class="filtros" role="group" aria-label="Filtrar por dieta">${D.filtros.map(f => `<button type="button" class="filtro" data-filtro="${f}" aria-pressed="false">${FORMAS[f]}<span>${esc(D.etiquetas[f].nombre)}</span></button>`).join('')}</div>
-          <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver todo</button></p>
-        </form>
-
-        ${D.categorias.map(k => `<section class="seccion${k.tienda ? ' seccion-tienda' : ''}" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
-          <h2 id="t-${k.id}">${esc(k.nombre)}</h2>
-          ${k.nota ? `<p class="nota">${esc(k.nota)}</p>` : ''}
-          ${agrupar(k.productos).map(([g, ps]) => `<div class="bloque"${g ? ' data-grupo' : ''}>${g ? `<h3>${esc(g)}</h3>` : ''}<ul class="lista">${ps.map(item).join('')}</ul></div>`).join('')}
-          ${k.tienda ? (D.local.tienda ? `<a class="boton-sec" href="${esc(D.local.tienda)}" target="_blank" rel="noopener">${ICON.tienda}<span>Ver la tienda online</span></a>` : '<p class="nota">El link de la tienda online lo tienen en el mostrador.</p>') : ''}
-        </section>`).join('')}
-
-        <div class="vacio" data-vacio hidden>
-          <p class="vacio-titulo">No encontramos eso.</p>
-          <p>Probá con otra palabra o mirá la carta completa.</p>
-          <button type="button" class="boton-sec" data-limpiar>Ver todo</button>
+      <section class="tienda" aria-labelledby="t-tienda">
+        <h2 id="t-tienda" class="titulo-3">Nevora también es tienda natural</h2>
+        <p class="cat-desc">${esc(D.textos.tienda)}</p>
+        <div class="tienda-acciones">
+          <a class="boton-negro" href="${esc(D.local.tienda)}" target="_blank" rel="noopener">${ICON.tienda}<span>Ver la tienda online</span></a>
+          ${wa ? `<a class="boton-linea" href="${esc(wa)}" target="_blank" rel="noopener">${ICON.wa}<span>Consultar por WhatsApp</span></a>` : ''}
         </div>
+      </section>
 
-        <section class="seccion" id="cat-promos" data-seccion="promos" aria-labelledby="t-promos">
-          <h2 id="t-promos">Promo</h2>
-          <ul class="promos">${D.promos.map(p => `<li><b>${esc(p.titulo)}</b><span>${esc(p.detalle)}</span></li>`).join('')}</ul>
-          <p class="nota">${esc(D.promosNota)}</p>
+      <div class="vacio" data-vacio hidden>
+        <p class="titulo-2">No lo encontramos.</p>
+        <p>Probá con otra palabra o mirá todo.</p>
+        <button type="button" class="boton-linea" data-limpiar>Ver todo</button>
+      </div>
+
+      <footer class="pie">
+        <span class="pie-logo" aria-hidden="true"></span>
+        <section aria-labelledby="t-horarios">
+          <h2 id="t-horarios" class="titulo-3">Horarios${D.horariosAConfirmar ? ' <small>(a confirmar)</small>' : ''}</h2>
+          <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
         </section>
-
-        <footer class="pie">
-          <blockquote class="frase"><p>${esc(D.textos.frase)}</p></blockquote>
-          <section aria-labelledby="t-horarios">
-            <h2 id="t-horarios">Horarios${D.horariosAConfirmar ? ' <small>(a confirmar)</small>' : ''}</h2>
-            <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
-          </section>
-          <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}, Córdoba.</p>
-          <div class="enlaces">${enlaces}</div>
-          <p class="actualizado">Carta actualizada al ${esc(D.actualizado)}.</p>
-          ${D.pendientes.length ? `<section class="pendientes" aria-labelledby="t-pend"><h2 id="t-pend">Para confirmar con Nevora</h2><ul>${D.pendientes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
-        </footer>
-      </main>
-    </div>`;
+        <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}, Córdoba.</p>
+        <div class="enlaces">${links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${esc(l.nombre)}</span></a>`).join('')}</div>
+        <p class="actualizado">Carta actualizada al ${esc(D.actualizado)}.</p>
+      </footer>
+    </main>`;
   }
 };
 </script>

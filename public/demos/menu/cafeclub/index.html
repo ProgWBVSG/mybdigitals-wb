@@ -5,17 +5,16 @@
 <script>
 /* =====================================================================
    DATOS DEL MENÚ DE CAFÉCLUB: todo lo que se cambia está acá abajo.
+   Fuente: la carta pública de cafeclubcba.com.ar (/api/carta, /api/promos,
+   /api/novedades, /api/horarios), leída el 14/12/2026. Fotos y logo: de su web.
    ---------------------------------------------------------------------
-   Cambiar un precio ...... buscá el producto y editá el número (sin puntos: 4400).
-   Agotar un producto ..... poné  disponible: false  en su línea (y true cuando vuelve).
-   Sumar un producto ...... copiá una línea de la misma categoría y cambiá id, nombre y precio.
-                            El id tiene que ser único, en minúscula y sin espacios.
-   Sumar una categoría .... copiá un bloque { id: ..., nombre: ..., productos: [ ... ] }.
-                            Aparece sola en el damero, en la barra y en la carta.
-   Sumar una promo ........ agregá una línea en  promos  con titulo y detalle.
-   Horarios ............... 0 = domingo, 1 = lunes ... 6 = sábado. Dos turnos = dos pares.
-   Pedido ................. PEDIDO_ACTIVO = false apaga "Mi pedido" sin tocar nada más.
-   Fuente: cafeclubcba.com.ar, relevado el 14/12/2026. Precios a confirmar con el local.
+   Cambiar un precio ...... editá el número, sin puntos (4400).
+   Agotar un producto ..... disponible: false  (y true cuando vuelve).
+   Sumar un producto ...... copiá una línea del mismo grupo y cambiá id, nombre y precio.
+   Sumar una categoría .... copiá un bloque { id, nombre, productos: [...] }. Sale sola en las pestañas.
+   Novedades .............. la tira de fotos de arriba. producto: id de la carta (o null si no se vende suelto).
+   Promos ................. agregá una línea en  promos.
+   Horarios ............... 0 = domingo ... 6 = sábado. Dos turnos = dos pares.
    ===================================================================== */
 const PEDIDO_ACTIVO = true;
 
@@ -24,14 +23,15 @@ const DATOS = {
     nombre: 'CaféClub', slug: 'cafeclub',
     calle: 'Obispo Salguero 491', barrio: 'Nueva Córdoba',
     instagram: 'cafeclubcba',
-    whatsapp: null,               // no tiene WhatsApp público: el botón no aparece y el pedido es para mostrar en caja
+    whatsapp: null,               // no tiene WhatsApp público: el pedido es para mostrar en la barra
     web: 'https://cafeclubcba.com.ar',
     url: 'https://www.mybdigitals.com/demos/menu/cafeclub/'
   },
   actualizado: '14/12/2026',
   textos: {
     titular: 'Más que un café, un club.',
-    lema: 'Directo al grano',
+    aviso: 'Todos nuestros productos son frescos y de stock limitado. ¡Chusmeá el mostrador!',
+    leches: 'Leche entera, descremada o deslactosada sin costo adicional. Si lo tomás más caliente, avisanos.',
     pedidoVacio: 'Tocá algo de la carta y sumalo. Después se lo mostrás a la barra.'
   },
   horarios: {
@@ -40,56 +40,55 @@ const DATOS = {
     0: []
   },
   etiquetas: {
-    frio: { nombre: 'Se toma frío' },
+    frio: { nombre: 'Frío' },
     'sin-cafe': { nombre: 'Sin café' },
-    vegetal: { nombre: 'Con leche vegetal' },
     dulce: { nombre: 'Dulce' },
     salado: { nombre: 'Salado' }
   },
-  filtros: ['frio', 'sin-cafe', 'vegetal', 'dulce', 'salado'],
+  filtros: ['frio', 'sin-cafe', 'dulce', 'salado'],
   extras: {
-    almendra: { nombre: 'Leche de almendra', precio: 1000, etiqueta: 'vegetal' },
-    coco: { nombre: 'Leche de coco', precio: 1000, etiqueta: 'vegetal' },
+    vegetal: { nombre: 'Leche vegetal (almendras o coco)', precio: 1000 },
     syrup: { nombre: 'Shot de syrup', precio: 1000 }
   },
+  novedades: {
+    titulo: 'El verano se toma frío',
+    items: [
+      { titulo: 'Cold Brew', desc: 'Café filtrado en frío.', img: '/demos/menu/cafeclub/img/cold-brew.jpg', producto: 'cold-brew' },
+      { titulo: 'Cold Brew Tonic', desc: 'Cold brew, tónica y jugo de naranja.', img: '/demos/menu/cafeclub/img/cold-brew-tonic.jpg', producto: 'cold-brew-tonic' },
+      { titulo: 'Iced Tea de Hibiscus', desc: 'Té helado de hibiscus.', img: '/demos/menu/cafeclub/img/iced-tea.jpg', producto: 'iced-tea-hibiscus' },
+      { titulo: 'Iced Matcha Frambuesa', desc: 'Matcha latte frío con syrup de frambuesa.', img: '/demos/menu/cafeclub/img/frambuesa-matcha.jpg', producto: null }
+    ]
+  },
   categorias: [
-    { id: 'cafe', nombre: 'Café', variantesNombre: 'Cómo lo querés',
-      variantes: [{ id: 'm', nombre: 'Medio' }, { id: 'xl', nombre: 'XL' }, { id: 'f', nombre: 'Frío', etiqueta: 'frio' }],
+    { id: 'tomar', nombre: 'Para tomar', img: '/demos/menu/cafeclub/img/cat-tomar.webp', desc: 'Cafés, especiales y bebidas sin café. Calientes o fríos, a tu gusto.',
+      variantesNombre: 'Tamaño', variantes: [{ id: 'm', nombre: 'M' }, { id: 'xl', nombre: 'XL' }, { id: 'f', nombre: 'Frío', etiqueta: 'frio' }],
       productos: [
-        { id: 'doble-espresso', nombre: 'Doble espresso', precio: 3400, extras: ['syrup'] },
-        { id: 'americano', nombre: 'Americano', precios: { m: 3800, f: 4500 }, extras: ['syrup'] },
-        { id: 'flat-white', nombre: 'Flat White', precios: { m: 4600, f: 4900 }, extras: ['almendra', 'coco', 'syrup'] },
-        { id: 'latte', nombre: 'Latte', precios: { m: 4400, xl: 4800, f: 5000 }, extras: ['almendra', 'coco', 'syrup'] },
-        { id: 'capuccino', nombre: 'Capuccino', alias: 'capuchino cappuccino', precios: { m: 4500, xl: 4900, f: 5100 }, extras: ['almendra', 'coco', 'syrup'] },
-        { id: 'mocaccino', nombre: 'Mocaccino', alias: 'mocachino moca', precios: { m: 4800, xl: 5000, f: 5200 }, extras: ['almendra', 'coco', 'syrup'] },
-        { id: 'espresso-tonic', nombre: 'Espresso Tonic', precios: { f: 5000 } },
-        { id: 'cold-brew', nombre: 'Cold Brew', precios: { f: 5500 }, extras: ['syrup'] },
-        { id: 'cold-brew-tonic', nombre: 'Cold Brew Tonic', precios: { f: 6000 } }
+        { id: 'doble-espresso', grupo: 'Café', nombre: 'Doble espresso', precios: { m: 3400 }, extras: ['syrup'] },
+        { id: 'americano', grupo: 'Café', nombre: 'Americano', precios: { m: 3800, f: 4500 }, extras: ['syrup'] },
+        { id: 'flat-white', grupo: 'Café', nombre: 'Flat White', precios: { m: 4600, f: 4900 }, extras: ['vegetal', 'syrup'] },
+        { id: 'latte', grupo: 'Café', nombre: 'Latte', precios: { m: 4400, xl: 4800, f: 5000 }, extras: ['vegetal', 'syrup'] },
+        { id: 'capuccino', grupo: 'Café', nombre: 'Capuccino', alias: 'capuchino cappuccino', precios: { m: 4500, xl: 4900, f: 5100 }, extras: ['vegetal', 'syrup'] },
+        { id: 'mocaccino', grupo: 'Café', nombre: 'Mocaccino', alias: 'mocachino moca', precios: { m: 4800, xl: 5000, f: 5200 }, extras: ['vegetal', 'syrup'] },
+        { id: 'espresso-tonic', grupo: 'Café', nombre: 'Espresso Tonic', precios: { f: 5000 } },
+        { id: 'cold-brew', grupo: 'Café', nombre: 'Cold Brew', desc: 'Café filtrado en frío.', img: '/demos/menu/cafeclub/img/cold-brew.jpg', precios: { f: 5500 }, extras: ['syrup'] },
+        { id: 'cold-brew-tonic', grupo: 'Café', nombre: 'Cold Brew Tonic', desc: 'Cold Brew con tónica y jugo de naranja.', img: '/demos/menu/cafeclub/img/cold-brew-tonic.jpg', precios: { f: 6000 } },
+        { id: 'latte-especial', grupo: 'Café y algo más', nombre: 'Latte especial', desc: 'Pistacho, coco, avellana, caramel, vainilla o amaretti.', precios: { m: 4600, xl: 5000, f: 5200 },
+          opciones: { nombre: 'Sabor', lista: ['Pistacho', 'Coco', 'Avellana', 'Caramel', 'Vainilla', 'Amaretti'] }, extras: ['vegetal'] },
+        { id: 'cafe-del-dia', grupo: 'Café y algo más', nombre: 'Café del día', desc: 'Consultá con el barista de turno.', precios: { m: 4200 } },
+        { id: 'matcha-latte', grupo: 'Sin café', nombre: 'Matcha Latte', alias: 'te verde', precios: { m: 5600, xl: 5900, f: 6200 }, etiquetas: ['sin-cafe'], extras: ['vegetal', 'syrup'] },
+        { id: 'submarino', grupo: 'Sin café', nombre: 'Submarino', alias: 'chocolate', precios: { m: 4500, xl: 4800, f: 5000 }, etiquetas: ['sin-cafe'], extras: ['vegetal'] },
+        { id: 'iced-tea-hibiscus', grupo: 'Sin café', nombre: 'Iced Tea de Hibiscus', desc: 'Té helado de hibiscus.', alias: 'te frio', img: '/demos/menu/cafeclub/img/iced-tea.jpg', precios: { f: 4500 }, etiquetas: ['sin-cafe'] }
       ] },
-    { id: 'algo-mas', nombre: 'Café y algo más', variantesNombre: 'Cómo lo querés',
-      variantes: [{ id: 'm', nombre: 'Medio' }, { id: 'xl', nombre: 'XL' }, { id: 'f', nombre: 'Frío', etiqueta: 'frio' }],
+    { id: 'acompanar', nombre: 'Para acompañar', img: '/demos/menu/cafeclub/img/cat-acompanar.webp', desc: 'Algo rico para tu café. Consultá por opciones veganas y vegetarianas.',
       productos: [
-        { id: 'latte-especial', nombre: 'Latte especial', desc: 'Pistacho, coco, avellana, caramel, vainilla o amaretti.', precios: { m: 4600, xl: 5000, f: 5200 },
-          opciones: { nombre: 'Sabor', lista: ['Pistacho', 'Coco', 'Avellana', 'Caramel', 'Vainilla', 'Amaretti'] }, extras: ['almendra', 'coco'] },
-        { id: 'cafe-del-dia', nombre: 'Café del día', desc: 'Preguntá en la barra cuál toca hoy.', precio: 4200 }
-      ] },
-    { id: 'sin-cafe', nombre: 'Sin café', variantesNombre: 'Cómo lo querés', etiquetas: ['sin-cafe'],
-      variantes: [{ id: 'm', nombre: 'Medio' }, { id: 'xl', nombre: 'XL' }, { id: 'f', nombre: 'Frío', etiqueta: 'frio' }],
-      productos: [
-        { id: 'matcha-latte', nombre: 'Matcha Latte', alias: 'te verde', precios: { m: 5600, xl: 5900, f: 6200 }, extras: ['almendra', 'coco'] },
-        { id: 'submarino', nombre: 'Submarino', alias: 'chocolate', precios: { m: 4500, xl: 4800, f: 5000 }, extras: ['almendra', 'coco'] },
-        { id: 'iced-tea-hibiscus', nombre: 'Iced Tea de Hibiscus', alias: 'te frio', precios: { f: 4500 } }
-      ] },
-    { id: 'acompanar', nombre: 'Para acompañar',
-      productos: [
-        { id: 'croissant', nombre: 'Croissant', precio: 4200, etiquetas: ['dulce'] },
-        { id: 'medialuna', nombre: 'Medialuna de manteca', precio: 4200, etiquetas: ['dulce'] },
-        { id: 'pan-chocolate', nombre: 'Pan de chocolate', precio: 5500, etiquetas: ['dulce'] },
-        { id: 'roll-canela', nombre: 'Roll de canela', precio: 5500, etiquetas: ['dulce'] },
-        { id: 'scon-queso', nombre: 'Scon de queso', precio: 5200, etiquetas: ['salado'] },
-        { id: 'chipa', nombre: 'Chipa de queso', desc: 'Vienen dos.', alias: 'chipá', precio: 3000, etiquetas: ['salado'] },
-        { id: 'lemonie', nombre: 'Lemonie', precio: 4500, etiquetas: ['dulce'] },
-        { id: 'brownie', nombre: 'Brownie', precio: 5000, etiquetas: ['dulce'] },
+        { id: 'croissant', grupo: 'Panadería y algo más', nombre: 'Croissant', precio: 4200, etiquetas: ['dulce'] },
+        { id: 'medialuna', grupo: 'Panadería y algo más', nombre: 'Medialuna de manteca', precio: 4200, etiquetas: ['dulce'] },
+        { id: 'pan-chocolate', grupo: 'Panadería y algo más', nombre: 'Pan de chocolate', precio: 5500, etiquetas: ['dulce'] },
+        { id: 'roll-canela', grupo: 'Panadería y algo más', nombre: 'Roll de canela', precio: 5500, etiquetas: ['dulce'] },
+        { id: 'scon-queso', grupo: 'Panadería y algo más', nombre: 'Scon de queso', precio: 5200, etiquetas: ['salado'] },
+        { id: 'chipa', grupo: 'Panadería y algo más', nombre: 'Chipa de queso (x2)', alias: 'chipá', precio: 3000, etiquetas: ['salado'] },
+        { id: 'lemonie', grupo: 'Panadería y algo más', nombre: 'Lemonie', precio: 4500, etiquetas: ['dulce'] },
+        { id: 'brownie', grupo: 'Panadería y algo más', nombre: 'Brownie', precio: 5000, etiquetas: ['dulce'] },
         { id: 'cookie-crunch', grupo: 'Cookies', nombre: 'Crunch', alias: 'cookie galleta', precio: 5000, etiquetas: ['dulce'] },
         { id: 'cookie-red-velvet', grupo: 'Cookies', nombre: 'Red Velvet', alias: 'cookie galleta', precio: 5000, etiquetas: ['dulce'] },
         { id: 'cookie-limon-pistacho', grupo: 'Cookies', nombre: 'Limón y pistacho', alias: 'cookie galleta', precio: 5000, etiquetas: ['dulce'] },
@@ -98,33 +97,33 @@ const DATOS = {
         { id: 'budin-limon', grupo: 'Budines', nombre: 'Limón y amapolas', alias: 'budin', precio: 5200, etiquetas: ['dulce'] },
         { id: 'budin-banana', grupo: 'Budines', nombre: 'Banana y tahini', alias: 'budin', precio: 5200, etiquetas: ['dulce'] },
         { id: 'alfajor-maicena', grupo: 'Alfajores', nombre: 'Maicena', alias: 'alfajor', precio: 4000, etiquetas: ['dulce'] },
-        { id: 'alfajor-almendras', grupo: 'Alfajores', nombre: 'Almendras/nueces', alias: 'alfajor', precio: 5000, etiquetas: ['dulce'] }
+        { id: 'alfajor-almendras-nueces', grupo: 'Alfajores', nombre: 'Almendras/nueces', alias: 'alfajor', precio: 5000, etiquetas: ['dulce'] }
       ] },
-    { id: 'panes', nombre: 'Entre panes', etiquetas: ['salado'],
+    { id: 'panes', nombre: 'Entre panes', img: '/demos/menu/cafeclub/img/cat-panes.webp', desc: 'Para cuando querés comer algo más.', etiquetas: ['salado'],
       productos: [
-        { id: 'croissant-jyq', nombre: 'Croissant o medialuna con jamón y queso', precio: 7500, opciones: { nombre: 'Pan', lista: ['Croissant', 'Medialuna'] } },
-        { id: 'tostado', nombre: 'Tostado americano', desc: 'En pan de papa.', alias: 'tostado sandwich', precio: 7500, opciones: { nombre: 'Relleno', lista: ['Jamón y queso', 'Lomo y cheddar'] } },
-        { id: 'focaccia', nombre: 'Sándwich de focaccia', precio: 9500 },
-        { id: 'ciabatta', nombre: 'Sándwich de ciabatta', precio: 9500 }
+        { id: 'croissant-medialuna-jyq', nombre: 'Croissant o medialuna con jamón y queso', precio: 7500, opciones: { nombre: 'Pan', lista: ['Croissant', 'Medialuna'] } },
+        { id: 'tostado-americano', nombre: 'Tostado americano', desc: 'En pan de papa.', alias: 'tostado sandwich', precio: 7500, opciones: { nombre: 'Relleno', lista: ['Jamón y queso', 'Lomo y cheddar'] } },
+        { id: 'sandwich-focaccia', nombre: 'Sándwich de focaccia', precio: 9500 },
+        { id: 'sandwich-ciabatta', nombre: 'Sándwich de ciabatta', precio: 9500 }
       ] },
-    { id: 'combos', nombre: 'Combos', nota: 'Café y algo rico. Incluye americano o latte medio.',
+    { id: 'combos', nombre: 'Combos', img: '/demos/menu/cafeclub/img/cat-combos.webp', desc: 'Todos incluyen un americano o un latte, más el acompañamiento que elijas.',
       productos: [
-        { id: 'combo-alfajor', nombre: 'Café + alfajor de maicena', precio: 6700, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
-        { id: 'combo-medialuna', nombre: 'Café + medialuna', precio: 6800, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
-        { id: 'combo-cookie', nombre: 'Café + cookie', precio: 7500, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
-        { id: 'combo-budin', nombre: 'Café + budín', precio: 7600, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
-        { id: 'combo-scon', nombre: 'Café + scon de queso', precio: 7600, etiquetas: ['salado'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
-        { id: 'combo-roll', nombre: 'Café + roll de canela', precio: 7900, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
-        { id: 'combo-sandwich', nombre: 'Café + sándwich americano', precio: 9000, etiquetas: ['salado'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } }
+        { id: 'combo-maicena', nombre: 'Alfajor de maicena', precio: 6700, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
+        { id: 'combo-medialuna', nombre: 'Medialuna', precio: 6800, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
+        { id: 'combo-cookie', nombre: 'Cookie', precio: 7500, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
+        { id: 'combo-budin', nombre: 'Budín', precio: 7600, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
+        { id: 'combo-scon', nombre: 'Scon de queso', precio: 7600, etiquetas: ['salado'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
+        { id: 'combo-roll', nombre: 'Roll de canela', precio: 7900, etiquetas: ['dulce'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } },
+        { id: 'combo-americano', nombre: 'Sándwich americano', desc: 'En pan de papa. Jamón y queso o lomo y cheddar.', precio: 9000, etiquetas: ['salado'], opciones: { nombre: 'Café', lista: ['Americano', 'Latte'] } }
       ] },
-    { id: 'grano', nombre: 'Café en grano', variantesNombre: 'Peso',
-      variantes: [{ id: 'g250', nombre: '250 g' }, { id: 'g500', nombre: '500 g' }, { id: 'kg1', nombre: '1 kg' }],
+    { id: 'grano', nombre: 'Café en grano', desc: 'Para preparar en casa. Disponibles o a pedido: consultá por stock y orígenes.',
+      variantesNombre: 'Peso', variantes: [{ id: 'g250', nombre: '250 g' }, { id: 'g500', nombre: '500 g' }, { id: 'kg1', nombre: '1 kg' }],
       productos: [
         { id: 'ardu-brasil', grupo: 'Ardu', nombre: 'Brasil', alias: 'ardu', precios: { g250: 20000 } },
         { id: 'ardu-brasil-colombia', grupo: 'Ardu', nombre: 'Brasil/Colombia', alias: 'ardu', precios: { g250: 22000, g500: 39900 } },
         { id: 'ardu-colombia', grupo: 'Ardu', nombre: 'Colombia', alias: 'ardu', precios: { g250: 23500 } },
         { id: 'ardu-peru', grupo: 'Ardu', nombre: 'Perú', alias: 'ardu', precios: { g250: 25000, g500: 42900 } },
-        { id: 'ardu-kilo', grupo: 'Ardu', nombre: 'Ardu por kilo', desc: 'Origen a confirmar.', alias: 'ardu', precios: { kg1: 69000 } },
+        { id: 'ardu-1kg', grupo: 'Ardu', nombre: 'Ardu 1 kg', alias: 'ardu kilo', precios: { kg1: 69000 } },
         { id: 'rito-brasil', grupo: 'Rito', nombre: 'Brasil', alias: 'rito', precios: { g250: 24000 } },
         { id: 'rito-brasil-colombia', grupo: 'Rito', nombre: 'Brasil/Colombia', alias: 'rito', precios: { g250: 25500 } },
         { id: 'rito-colombia', grupo: 'Rito', nombre: 'Colombia', alias: 'rito', precios: { g250: 28000 } },
@@ -132,22 +131,13 @@ const DATOS = {
       ] }
   ],
   promos: [
-    { titulo: '10% OFF', detalle: 'En toda la carta.' },
-    { titulo: '15% OFF', detalle: 'En desayunos y meriendas, con consumo mayor a $17.000.' },
-    { titulo: '2x1', detalle: 'En bebidas, si llevás algo para comer. Se bonifica la de menor valor.' },
-    { titulo: '10% OFF', detalle: 'En café en grano.' }
+    { titulo: '10% OFF en toda la carta', detalle: 'En todos los productos de la carta.', fuente: 'Con Tuki', url: 'https://tuki.app/discounts/details?discountId=444&branchId=10085178-3e6d-4ed7-8ca0-cf874eef3adc' },
+    { titulo: '15% OFF en desayunos y meriendas', detalle: 'En consumos superiores a $17.000.', fuente: 'Con Tuki', url: 'https://tuki.app/discounts/details?discountId=446&branchId=10085178-3e6d-4ed7-8ca0-cf874eef3adc' },
+    { titulo: '2×1 en bebidas', detalle: 'Llevando algo para comer. Se bonifica la bebida de menor valor.', fuente: 'Con Tuki', url: 'https://tuki.app/discounts/details?discountId=2625&branchId=10085178-3e6d-4ed7-8ca0-cf874eef3adc' },
+    { titulo: '10% OFF en café en grano', detalle: 'En todos los orígenes y tamaños.', fuente: 'En el local', url: null }
   ],
-  promosNota: 'No se acumulan: elegí la que más te sirva.',
-  pendientes: [
-    'Que los precios del sitio sigan vigentes (relevados el 14/12/2026).',
-    'Que las cuatro promos sigan vigentes y con esas condiciones.',
-    'Ardu por kilo: de qué origen es.',
-    'Alfajor "almendras/nueces": si es uno solo o son dos sabores.',
-    'A qué bebidas se les puede sumar leche vegetal y syrup.',
-    'Qué llevan los sándwiches de focaccia y de ciabatta.',
-    'Alérgenos: qué productos tienen TACC, lácteos o frutos secos.',
-    'Logo en vector y dirección final del menú para el QR.'
-  ]
+  promosNota: 'Todos los medios de pago. Las promociones y los combos no son acumulables con otras promociones.',
+  pendientes: []
 };
 </script>
 <meta name="robots" content="noindex, nofollow">
@@ -161,11 +151,11 @@ const DATOS = {
 <meta property="og:url" content="https://www.mybdigitals.com/demos/menu/cafeclub/">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F3F5EF">
+<meta name="theme-color" content="#F6F8EC">
 <script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-cafeclub')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,600..900&family=Archivo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"CaféClub"}</script>
 <style>
 /* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
@@ -246,278 +236,257 @@ body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-/* ---- CaféClub: tokens ---- */
+/* ---- CaféClub: colores y tipografías de cafeclubcba.com.ar (Fraunces + DM Sans, verde #1a4f22) ---- */
 :root{
-  --f-titulo:"Anybody","Arial Black","Helvetica Neue",system-ui,sans-serif;
-  --f-texto:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --club:#1A4F22;          /* verde club, el ancla de la marca */
-  --carnet:#1A4F22;
-  --carnet-tinta:#F3F8F1;
-  --fondo:#F3F5EF;         /* tiza */
-  --superficie:#FFFFFF;
-  --tinta:#0F2414;
-  --tenue:#46594A;
-  --linea:#C9D6C5;
-  --linea-fuerte:#7D927F;
-  --casilla-a:#1A4F22; --casilla-a-tinta:#F3F8F1;
-  --casilla-b:#D7E6D2; --casilla-b-tinta:#0F2414;   /* hoja */
-  --lampara:#E9A23B;       /* luz cálida de la barra: promos y "abierto" */
-  --acento:#1A4F22; --acento-tinta:#FFFFFF;
-  --foco:#1A4F22;
-  --hover:#E6EDE2;
-  --radio:6px; --radio-hoja:16px;
-  --alto-nav:62px;
+  --f-titulo:"Fraunces",Georgia,serif;
+  --f-texto:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --verde:#1A4F22; --verde-claro:#CEDDB2; --terracota:#BD5722;
+  --fondo:#F6F8EC; --superficie:#FFFFFF; --tinta:#292929; --tenue:#585C52; --linea:#E1E6D3;
+  --acento:#1A4F22; --acento-tinta:#FFFFFF; --foco:#BD5722;
+  --radio:14px; --radio-hoja:22px; --alto-nav:110px;
   color-scheme:light;
 }
 [data-tema="oscuro"]{
-  --carnet:#16421D;
-  --fondo:#0B1A0E;
-  --superficie:#12281A;
-  --tinta:#E7F0E3;
-  --tenue:#A9BEA9;
-  --linea:#24402A;
-  --linea-fuerte:#4F6E55;
-  --casilla-a:#1E5A27; --casilla-a-tinta:#F0F7EC;
-  --casilla-b:#0D2111; --casilla-b-tinta:#E7F0E3;
-  --lampara:#F2B24E;
-  --acento:#7FC48A; --acento-tinta:#0B1A0E;
-  --foco:#F2B24E;
-  --hover:#132E19;
+  --verde:#9CCB9F; --verde-claro:#22402A; --terracota:#E89363;
+  --fondo:#0E1A10; --superficie:#16271A; --tinta:#EEF3E6; --tenue:#B1C2AF; --linea:#27412C;
+  --acento:#9CCB9F; --acento-tinta:#0E1A10; --foco:#E89363;
   color-scheme:dark;
 }
-
-body{font-size:1.0625rem}
-.saltar{position:absolute;left:16px;top:-60px;z-index:50;padding:10px 14px;background:var(--acento);color:var(--acento-tinta);border-radius:var(--radio)}
+.saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta);border-radius:10px}
 .saltar:focus{top:12px}
-.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radio);flex:none}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--tinta)}
+main,.cabeza-top,.pestanas{width:100%;max-width:1080px;margin-inline:auto}
 
-/* ---- carnet + tablero (un solo objeto) ---- */
-.lateral{padding:16px 16px 0}
-.carnet{--foco:var(--lampara);background:var(--carnet);color:var(--carnet-tinta);border-radius:14px 14px 0 0;padding:16px 16px 14px;display:grid;gap:10px}
-.carnet-fila>div{min-width:0}
-.carnet-fila{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.carnet h1{font-family:var(--f-titulo);font-stretch:125%;font-weight:850;font-size:clamp(2.1rem,9.5vw,2.8rem);line-height:.92;letter-spacing:-.01em}
-.lema{font-family:var(--f-titulo);font-stretch:100%;font-weight:600;font-size:1rem;margin-top:6px}
-.titular{font-size:1rem}
-.carnet .icono{border:2px solid rgb(255 255 255 / .35);margin:-4px -4px 0 0}
-.carnet-datos{display:grid;gap:4px;margin:0;padding-top:12px;border-top:1px solid rgb(255 255 255 / .25)}
-.carnet-datos div{display:grid;grid-template-columns:3.2em 1fr;gap:8px}
-.carnet-datos dt{font-weight:700;opacity:.85}
-.carnet-datos dd{margin:0}
-.estado::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.45em;vertical-align:.05em;background:currentColor;opacity:.5}
-.estado[data-abierto="true"]::before{background:var(--lampara);opacity:1}
-.carnet-links,.pie-links{display:flex;flex-wrap:wrap;gap:8px}
-.enlace{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;font-size:.95rem;border:2px solid currentColor;border-radius:var(--radio);text-decoration:none;font-weight:700}
-.carnet .enlace{border-color:rgb(255 255 255 / .4)}
+/* cabecera fija: logo real + pestañas */
+.cabeza{position:sticky;top:0;z-index:20;background:var(--fondo);border-bottom:1px solid var(--linea)}
+.cabeza-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;height:60px;padding:0 12px}
+.iso{width:40px;height:40px;border-radius:50%}
+.logo{justify-self:center;width:148px;height:40px;background:var(--tinta);-webkit-mask:url(/demos/menu/cafeclub/img/logo.png) center/contain no-repeat;mask:url(/demos/menu/cafeclub/img/logo.png) center/contain no-repeat}
+.pestanas{display:flex;align-items:center;gap:2px;height:50px;padding:0 6px}
+.lupa{width:42px;height:42px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;height:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--tenue);white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--verde);border-bottom-color:var(--verde)}
 
-/* el damero: índice de la carta. Cada casilla es una categoría. */
-.tablero{display:grid;grid-template-columns:1fr 1fr;border-radius:0 0 14px 14px;overflow:hidden}
-.casilla{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:66px;padding:10px 14px;text-decoration:none;background:var(--casilla-b);color:var(--casilla-b-tinta);animation:pieza .5s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:calc(var(--i) * 55ms)}
-.casilla:nth-child(4n+1),.casilla:nth-child(4n){background:var(--casilla-a);color:var(--casilla-a-tinta)}
-.casilla b{font-family:var(--f-titulo);font-stretch:112%;font-weight:800;font-size:1.08rem;line-height:1.05}
-.casilla span{font-size:.88rem}
-.casilla[aria-current]::after{content:"";position:absolute;top:10px;right:10px;width:12px;height:12px;background:var(--lampara)}
-.casilla:focus-visible{outline-offset:-5px;outline-color:var(--lampara)}
-@keyframes pieza{from{opacity:0;transform:scale(.55) rotate(-8deg)}}
+main{padding:16px 16px 40px;outline:none}
 
-/* ---- barra pegajosa ---- */
-.pegajosa{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;height:var(--alto-nav);padding:0 16px;margin-top:16px;background:var(--fondo);border-bottom:2px solid var(--tinta)}
-.lupa{border:2px solid var(--linea-fuerte)}
-.chips{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--radio);text-decoration:none;font-family:var(--f-titulo);font-stretch:100%;font-weight:700;font-size:.95rem;white-space:nowrap}
-.chips a[aria-current]{background:var(--acento);color:var(--acento-tinta)}
+/* portada con la foto de la casa */
+.portada{position:relative;border-radius:22px;overflow:hidden;background:#1A4F22;aspect-ratio:5/4;max-height:440px;width:100%}
+.portada-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgb(8 22 10 / .85))}
+.portada-texto{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:18px;color:#fff;display:grid;gap:8px}
+.titular{font-family:var(--f-titulo);font-weight:600;font-size:clamp(1.7rem,7.4vw,2.6rem);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.portada .estado{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:#1A4F22;font-weight:600;font-size:.9rem}
+.estado::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c9c9;flex:none}
+.estado[data-abierto="true"]::before{background:#8BE09A}
+.dire{font-size:.92rem;opacity:.92}
 
-/* ---- carta ---- */
-main{padding:0 16px 40px;outline:none}
-.buscador{display:grid;gap:12px;padding:20px 0 4px}
-.campo{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;background:var(--superficie);border:2px solid var(--linea-fuerte);border-radius:var(--radio)}
-.campo:focus-within{border-color:var(--acento);outline:3px solid var(--foco);outline-offset:2px}
-.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1.0625rem;min-height:48px}
+.titulo-2{font-family:var(--f-titulo);font-weight:600;font-size:1.55rem;line-height:1.1;letter-spacing:-.01em}
+
+/* novedades: tira de fotos reales */
+.novedades{margin-top:28px}
+.carrusel{list-style:none;margin:12px -16px 0;padding:0 16px 4px;display:grid;grid-auto-flow:column;grid-auto-columns:min(58%,260px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel li{scroll-snap-align:start;display:flex}
+.nov{position:relative;display:flex;flex-direction:column;width:100%;text-align:left;border-radius:18px;overflow:hidden;background:var(--superficie);border:1px solid var(--linea)}
+.nov img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.nov-texto{display:grid;gap:2px;padding:10px 12px 14px}
+.nov-texto b{font-weight:700;font-size:1.02rem}
+.nov-texto>span{font-size:.88rem;color:var(--tenue)}
+.nov-texto .nov-precio{color:var(--tinta);font-weight:700;margin-top:4px}
+.nov .mas{position:absolute;right:10px;bottom:12px}
+.nov-texto{padding-right:52px}
+
+/* buscador */
+.buscador{display:grid;gap:10px;margin-top:28px}
+.campo{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;background:var(--superficie);border:1px solid var(--linea);border-radius:14px;color:var(--tenue)}
+.campo:focus-within{border-color:var(--verde);outline:3px solid var(--foco);outline-offset:2px}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1rem;min-height:48px;color:var(--tinta)}
 .campo input::placeholder{color:var(--tenue)}
-.filtros{display:flex;flex-wrap:wrap;gap:8px}
-.filtro{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:2px solid var(--linea);border-radius:var(--radio);font-weight:700;font-size:.95rem;background:var(--superficie)}
-/* el ícono del filtro es un damero de 2x2 que se llena al activarlo */
-.filtro i{width:14px;height:14px;flex:none;border:2px solid var(--linea-fuerte)}
-.filtro[aria-pressed="true"]{border-color:var(--acento)}
-.filtro[aria-pressed="true"] i{border-color:var(--acento);background:conic-gradient(var(--acento) 25%,transparent 0 50%,var(--acento) 0 75%,transparent 0)}
-.resultado{display:flex;align-items:center;gap:12px;min-height:24px;font-weight:700;color:var(--tenue)}
-.resultado .boton-texto{min-height:44px;padding:0 4px;color:var(--tinta)}
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--linea);background:var(--superficie);font-weight:600;font-size:.92rem}
+.filtro[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--acento-tinta)}
+.resultado{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--tenue)}
+.resultado:not(:has(:not(:empty):not([hidden]))){display:none}
+.resultado .boton-texto{min-height:44px;padding:0 4px;color:var(--tinta);text-decoration:underline}
 
-.seccion{padding-top:32px}
-.seccion h2,.pie h2{font-family:var(--f-titulo);font-stretch:125%;font-weight:850;font-size:clamp(1.65rem,6.5vw,2.1rem);line-height:1;letter-spacing:-.01em;margin-bottom:10px}
-.nota{color:var(--tenue);margin-bottom:10px;max-width:60ch}
-.seccion .nota:last-child{margin:12px 0 0}
+/* categorías */
+.cat{margin-top:36px;scroll-margin-top:var(--alto-nav)}
+.cat-cabeza{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cat-desc{color:var(--tenue);margin-top:4px;font-size:.95rem;max-width:52ch}
+.cat-foto{width:84px;height:84px;object-fit:cover;border-radius:18px;flex:none}
+.nota{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--verde-claro);color:var(--tinta);font-size:.9rem}
+.grupo h3{font-family:var(--f-titulo);font-weight:600;font-style:italic;font-size:1.15rem;margin:22px 0 0;color:var(--verde)}
+.lista{list-style:none;margin:0;padding:0}
+.fila{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px 0;text-align:left;border-bottom:1px solid var(--linea)}
+.fila-texto{flex:1;min-width:0;display:grid;gap:3px}
+.fila-nombre{font-weight:700;font-size:1.02rem}
+.fila-desc{color:var(--tenue);font-size:.9rem}
+.precios{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:2px}
+.var small{font-size:.8rem;color:var(--tenue);font-weight:600}
+.precio{font-weight:700;font-variant-numeric:lining-nums}
+.fila-foto{display:none}
+.mas{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:var(--acento-tinta)}
+.mas svg{width:18px;height:18px}
+.fila-foto+.mas{position:absolute;right:-6px;bottom:6px;box-shadow:0 0 0 3px var(--fondo)}
+@media (hover:hover){.fila:hover .fila-nombre{text-decoration:underline;text-underline-offset:3px}}
+[data-agotado] .fila{opacity:.6}
+[data-agotado] .mas{display:none}
+.agotado{font-size:.8rem;font-weight:700;color:var(--terracota);margin-left:6px}
 
-.matriz{width:100%;border-collapse:collapse}
-.matriz thead th{position:sticky;top:var(--alto-nav);z-index:2;background:var(--fondo);padding:10px 4px;text-align:right;font-family:var(--f-titulo);font-stretch:100%;font-weight:700;font-size:.85rem;border-bottom:2px solid var(--tinta)}
-.matriz thead th:first-child{text-align:left;font-family:var(--f-texto);font-weight:400;color:var(--tenue)}
-.matriz th[scope="row"]{padding:0;text-align:left;font-weight:400}
-.matriz th[scope="row"] button{display:flex;flex-direction:column;width:100%;min-height:52px;padding:12px 8px 12px 0;text-align:left;font-weight:700}
-.matriz small{display:block;font-weight:400;font-size:.88rem;color:var(--tenue)}
-.matriz tbody tr{border-bottom:1px solid var(--linea)}
-.matriz tr[data-abrir]{cursor:pointer}
-.matriz td{width:4.2em;padding:0 4px;text-align:right}
-.matriz td.unico{text-align:left;width:auto;padding-left:4px}
-.matriz td.unico small{display:inline;margin-left:6px}
-.nada::before{content:"";display:inline-block;width:12px;height:2px;background:var(--linea-fuerte);vertical-align:middle}
-.matriz tr.grupo{border:0}
-.matriz tr.grupo th{padding:20px 0 6px;text-align:left;font-family:var(--f-titulo);font-stretch:112%;font-weight:800;font-size:1.15rem}
+/* promos: la tarjeta verde con el damero de la marca en la esquina */
+.promos-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.promo{position:relative;display:grid;gap:4px;align-content:start;padding:16px 18px;border-radius:18px;background:#1A4F22;color:#F6F8EC;overflow:hidden}
+.promo::after{content:"";position:absolute;top:0;right:0;width:56px;height:56px;background:conic-gradient(#ffffff2e 25%,transparent 0 50%,#ffffff2e 0 75%,transparent 0) 0 0/14px 14px}
+.promo-fuente{font-size:.82rem;font-weight:700;color:#CEDDB2}
+.promo b{font-family:var(--f-titulo);font-weight:600;font-size:1.3rem;line-height:1.15;padding-right:56px}
+.promo a{color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
 
-.bloque h3{font-family:var(--f-titulo);font-stretch:112%;font-weight:800;font-size:1.15rem;padding:20px 0 4px}
-.lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinta)}
-.bloque:not(:first-of-type) .lista{border-top-width:1px;border-top-color:var(--linea)}
-.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;min-height:52px;padding:12px 0;text-align:left;border-bottom:1px solid var(--linea)}
-.item-nombre{font-weight:700}
-.item-desc{grid-column:1;color:var(--tenue);font-size:.92rem}
-.item .precio{grid-column:2;grid-row:1;font-weight:400}
-@media (hover:hover){.item:hover,.matriz tr[data-abrir]:hover{background:var(--hover)}}
-[data-agotado] .precio,[data-agotado] td{color:var(--tenue);text-decoration:line-through}
-.agotado{display:inline-block;margin-top:2px;font-size:.85rem;font-weight:700;color:var(--tinta)!important;text-decoration:none}
+.vacio{display:grid;gap:8px;justify-items:start;padding:36px 0}
 
-.promos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.promos li{display:grid;align-content:start;gap:6px;padding:14px;background:var(--lampara);color:#0F2414;border-radius:var(--radio)}
-.promos b{font-family:var(--f-titulo);font-stretch:125%;font-weight:900;font-size:1.8rem;line-height:1}
-
-.vacio{display:grid;gap:8px;justify-items:start;padding:40px 0}
-.vacio-titulo{font-family:var(--f-titulo);font-stretch:112%;font-weight:800;font-size:1.4rem}
-
-.pie{display:grid;gap:14px;margin-top:48px;padding-top:24px;border-top:2px solid var(--tinta)}
-.horarios{display:grid;gap:4px;margin:0 0 8px}
+/* pie */
+.pie{display:grid;gap:14px;margin-top:48px;padding-top:28px;border-top:1px solid var(--linea)}
+.pie-iso{width:72px;height:72px;border-radius:50%}
+.horarios{display:grid;gap:4px;margin:10px 0 8px}
 .horarios div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:12px}
 .horarios dt{font-weight:700}
 .horarios dd{margin:0}
-.pie .enlace{color:var(--tinta)}
-.actualizado{color:var(--tenue);font-size:.95rem}
-.pendientes{padding:16px;border:2px dashed var(--linea-fuerte);border-radius:var(--radio)}
-.pendientes h2{font-size:1.2rem!important}
-.pendientes ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.95rem}
+.pie .estado{display:flex;align-items:center;gap:8px;font-weight:600}
+.enlaces{display:flex;flex-wrap:wrap;gap:8px}
+.enlace{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:12px;background:var(--superficie);text-decoration:none;font-weight:600}
+.actualizado{color:var(--tenue);font-size:.9rem}
 
 /* ficha */
-.ficha-titulo{font-family:var(--f-titulo);font-stretch:112%;font-weight:850;font-size:1.7rem;line-height:1.05}
-.etq{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:2px solid var(--linea);border-radius:var(--radio);font-size:.9rem;font-weight:700}
+.ficha-foto{display:block;width:calc(100% + 36px);max-width:none;margin:-18px -18px 6px;aspect-ratio:4/3;object-fit:cover}
+.ficha-titulo{font-family:var(--f-titulo);font-weight:600;font-size:1.7rem;line-height:1.1}
+.etq{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:8px;background:var(--verde-claro);font-size:.85rem;font-weight:600}
+.dialogo .boton,.barra-pedido .boton{border-radius:16px}
 
-/* ---- tablet ---- */
-@media (min-width:600px){
-  .tablero{grid-template-columns:repeat(4,1fr)}
-  .casilla{background:var(--casilla-b);color:var(--casilla-b-tinta)}
-  .casilla:nth-child(4n+1),.casilla:nth-child(4n){background:var(--casilla-b);color:var(--casilla-b-tinta)}
-  .casilla:nth-child(8n+1),.casilla:nth-child(8n+3),.casilla:nth-child(8n+6),.casilla:nth-child(8n+8){background:var(--casilla-a);color:var(--casilla-a-tinta)}
-  .lateral,main{max-width:760px;margin-inline:auto}
-  .lateral{padding-inline:24px}
-  main{padding-inline:24px}
-  .pegajosa{padding-inline:max(24px,calc((100% - 760px) / 2 + 24px))}
+/* tablet */
+@media (min-width:700px){
+  main{padding:24px 24px 56px}
+  .cabeza-top,.pestanas{padding-inline:24px}
+  .logo{width:176px}
+  .portada{aspect-ratio:16/9}
+  .portada-texto{padding:28px}
+  .carrusel{grid-auto-columns:calc((100% - 24px) / 3);margin-inline:0;padding-inline:0}
+  .filtros{margin:0;padding:0;flex-wrap:wrap}
+  .cat-foto{width:112px;height:112px}
+  .lista{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+  .promos-lista{grid-template-columns:1fr 1fr}
 }
-/* ---- compu: el damero queda fijo a la izquierda como índice ---- */
-@media (min-width:1024px){
-  :root{--alto-nav:0px}
-  .casilla{min-height:76px}
-  .marco{display:grid;grid-template-columns:360px minmax(0,700px);justify-content:center;gap:48px;padding:0 32px}
-  .lateral{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;padding:24px 0;margin:0;max-width:none}
-  .tablero{grid-template-columns:1fr 1fr}
-  .casilla,.casilla:nth-child(8n+1),.casilla:nth-child(8n+3),.casilla:nth-child(8n+6),.casilla:nth-child(8n+8){background:var(--casilla-b);color:var(--casilla-b-tinta)}
-  .casilla:nth-child(4n+1),.casilla:nth-child(4n){background:var(--casilla-a);color:var(--casilla-a-tinta)}
-  .pegajosa{display:none}
-  main{padding:8px 0 64px;margin:0;max-width:none}
+/* compu */
+@media (min-width:1100px){
+  .carrusel{grid-auto-columns:calc((100% - 36px) / 4)}
+  .portada{aspect-ratio:21/9}
+  .promos-lista{grid-template-columns:repeat(4,1fr)}
 }
-
-.precio,.matriz td{font-variant-numeric:tabular-nums}
-.buscador+.seccion{padding-top:20px}
-.resultado:not(:has(:not(:empty):not([hidden]))){min-height:0}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
 <script>
-/* Vista de CaféClub: carnet de socio + damero de categorías + grilla de precios. */
+/* Vista de CaféClub: carta tipo app, con el logo, los colores, las tipografías y las fotos de su web. */
 const VISTA = {
+  fichaCabeza(p) { return p.img ? `<img class="ficha-foto" src="${p.img}" alt="" width="560" height="420">` : ''; },
   pagina(c) {
-    const { D, esc, plata, miles, horariosTexto, links, ICON } = c;
+    const { D, esc, plata, variantes, horariosTexto, links, ICON } = c;
     const agrupar = ps => { const m = new Map(); for (const p of ps) { const g = p.grupo || ''; if (!m.has(g)) m.set(g, []); m.get(g).push(p); } return [...m]; };
-    const agot = p => p.disponible === false;
-    const casillas = [...D.categorias.map(k => ({ id: k.id, nombre: k.nombre, n: k.productos.length, u: ['opción', 'opciones'] })), { id: 'promos', nombre: 'Promos', n: D.promos.length, u: ['promo', 'promos'] }];
-
-    const fila = (p, vs) => `<tr data-p="${p.id}" data-abrir="${p.id}"${agot(p) ? ' data-agotado' : ''}>
-      <th scope="row"><button type="button" data-abrir="${p.id}"><span>${esc(p.nombre)}</span>${agot(p) ? '<small class="agotado">Hoy no hay</small>' : ''}${p.desc ? `<small>${esc(p.desc)}</small>` : ''}</button></th>
-      ${p.precios
-        ? vs.map(v => p.precios[v.id] != null ? `<td class="precio">${miles(p.precios[v.id])}</td>` : '<td class="nada"><span class="sr">no hay</span></td>').join('')
-        : `<td class="precio unico" colspan="${vs.length}">${miles(p.precio)} <small>precio único</small></td>`}
-    </tr>`;
-    const matriz = k => `<table class="matriz"><caption class="sr">Precios de ${esc(k.nombre)} en pesos</caption>
-      <thead><tr><th scope="col"><span class="sr">Producto</span><span aria-hidden="true">En $</span></th>${k.variantes.map(v => `<th scope="col">${esc(v.nombre)}</th>`).join('')}</tr></thead>
-      ${agrupar(k.productos).map(([g, ps]) => `<tbody${g ? ' data-grupo' : ''}>${g ? `<tr class="grupo"><th colspan="${k.variantes.length + 1}" scope="rowgroup">${esc(g)}</th></tr>` : ''}${ps.map(p => fila(p, k.variantes)).join('')}</tbody>`).join('')}
-    </table>`;
-    const lista = k => agrupar(k.productos).map(([g, ps]) => `<div class="bloque"${g ? ' data-grupo' : ''}>${g ? `<h3>${esc(g)}</h3>` : ''}
-      <ul class="lista">${ps.map(p => `<li data-p="${p.id}"${agot(p) ? ' data-agotado' : ''}><button type="button" class="item" data-abrir="${p.id}">
-        <span class="item-nombre">${esc(p.nombre)}${agot(p) ? ' <small class="agotado">Hoy no hay</small>' : ''}</span>
-        ${p.desc ? `<span class="item-desc">${esc(p.desc)}</span>` : ''}
-        <b class="precio">${plata(c.desde(p))}</b></button></li>`).join('')}</ul></div>`).join('');
-    const extrasNota = `<p class="nota">Sumale leche de almendra o de coco, o un shot de syrup: +${plata(D.extras.syrup.precio)} cada uno.</p>`;
+    const precios = p => {
+      const vs = variantes(p);
+      if (vs.length === 1 && !vs[0].nombre) return `<span class="precios"><b class="precio">${plata(vs[0].precio)}</b></span>`;
+      return `<span class="precios">${vs.map(v => `<span class="var"><small>${esc(v.nombre)}</small> <b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>`;
+    };
+    const fila = p => `<li data-p="${p.id}"${p.disponible === false ? ' data-agotado' : ''}>
+      <button type="button" class="fila" data-abrir="${p.id}">
+        <span class="fila-texto">
+          <span class="fila-nombre">${esc(p.nombre)}${p.disponible === false ? ' <span class="agotado">Hoy no hay</span>' : ''}</span>
+          ${p.desc ? `<span class="fila-desc">${esc(p.desc)}</span>` : ''}
+          ${precios(p)}
+        </span>
+        ${p.img ? `<img class="fila-foto" src="${p.img}" alt="" loading="lazy" width="88" height="88">` : ''}
+        <span class="mas" aria-hidden="true">${ICON.mas}</span>
+      </button></li>`;
+    const tabs = [...D.categorias.map(k => ({ id: k.id, nombre: k.nombre })), { id: 'promos', nombre: 'Promos' }];
+    const enlaces = links().concat(D.local.web ? [{ nombre: 'Web de CaféClub', url: D.local.web, icono: ICON.tienda }] : []);
+    const N = D.novedades;
 
     return `<a class="saltar" href="#carta">Ir a la carta</a>
-    <div class="marco">
-      <aside class="lateral">
-        <header class="carnet">
-          <div class="carnet-fila">
-            <div><h1>CaféClub</h1><p class="lema">${esc(D.textos.lema)}</p></div>
-            <button type="button" class="icono" data-tema-boton></button>
-          </div>
-          <p class="titular">${esc(D.textos.titular)}</p>
-          <dl class="carnet-datos">
-            <div><dt>Sede</dt><dd>${esc(D.local.calle)}</dd></div>
-            <div><dt>Hoy</dt><dd class="estado" data-estado></dd></div>
-          </dl>
-          <div class="carnet-links">${links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${l.nombre}</span></a>`).join('')}</div>
-        </header>
-        <nav class="tablero" aria-label="Categorías de la carta">${casillas.map((k, i) => `<a class="casilla" href="#cat-${k.id}" data-nav="${k.id}" style="--i:${i}"><b>${esc(k.nombre)}</b><span>${k.n} ${k.u[k.n === 1 ? 0 : 1]}</span></a>`).join('')}</nav>
-      </aside>
-
-      <div class="pegajosa">
+    <div class="cabeza">
+      <div class="cabeza-top">
+        <img class="iso" src="/demos/menu/cafeclub/img/iso.png" alt="" width="40" height="40">
+        <h1 class="logo"><span class="sr">CaféClub, directo al grano</span></h1>
+        <button type="button" class="icono" data-tema-boton></button>
+      </div>
+      <div class="pestanas">
         <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
-        <nav class="chips" data-scroller aria-label="Ir a una categoría">${casillas.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</nav>
+        <nav class="tabs" data-scroller aria-label="Categorías">${tabs.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</nav>
+      </div>
+    </div>
+
+    <main id="carta" tabindex="-1">
+      <section class="portada" aria-label="CaféClub">
+        <img class="portada-foto" src="/demos/menu/cafeclub/img/portada.jpg" alt="Café con latte art, tostado, cookie y scon sobre una mesa de CaféClub" width="960" height="768" fetchpriority="high">
+        <div class="portada-texto">
+          <p class="titular">${esc(D.textos.titular)}</p>
+          <p class="estado" data-estado></p>
+          <p class="dire">${esc(D.local.calle)}, ${esc(D.local.barrio)}</p>
+        </div>
+      </section>
+
+      <section class="novedades" aria-labelledby="t-nov">
+        <h2 id="t-nov" class="titulo-2">${esc(N.titulo)}</h2>
+        <ul class="carrusel">${N.items.map(n => {
+          const p = n.producto && c.D.categorias.flatMap(k => k.productos).find(x => x.id === n.producto);
+          const cuerpo = `<img src="${n.img}" alt="${esc(n.titulo)}" loading="lazy" width="800" height="1000"><span class="nov-texto"><b>${esc(n.titulo)}</b><span>${esc(n.desc)}</span>${p ? `<span class="nov-precio precio">${plata(c.desde(p))}</span>` : '<span class="nov-precio">Preguntá en la barra</span>'}</span>`;
+          return `<li>${p ? `<button type="button" class="nov" data-abrir="${p.id}">${cuerpo}<span class="mas" aria-hidden="true">${ICON.mas}</span></button>` : `<div class="nov">${cuerpo}</div>`}</li>`;
+        }).join('')}</ul>
+      </section>
+
+      <form class="buscador" data-buscador role="search">
+        <label for="buscar" class="sr">Buscar en la carta</label>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá un latte, una cookie…" autocomplete="off" enterkeyhint="search"></div>
+        <div class="filtros" role="group" aria-label="Filtrar la carta">${D.filtros.map(f => `<button type="button" class="filtro" data-filtro="${f}" aria-pressed="false">${esc(D.etiquetas[f].nombre)}</button>`).join('')}</div>
+        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
+      </form>
+
+      ${D.categorias.map(k => `<section class="cat" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <header class="cat-cabeza">
+          <div><h2 id="t-${k.id}" class="titulo-2">${esc(k.nombre)}</h2>${k.desc ? `<p class="cat-desc">${esc(k.desc)}</p>` : ''}</div>
+          ${k.img ? `<img class="cat-foto" src="${k.img}" alt="" loading="lazy" width="96" height="96">` : ''}
+        </header>
+        ${k.id === 'tomar' ? `<p class="nota">${esc(D.textos.leches)} Leche vegetal o shot de syrup: +${plata(D.extras.vegetal.precio)}.</p>` : ''}
+        ${k.id === 'acompanar' ? `<p class="nota">${esc(D.textos.aviso)}</p>` : ''}
+        ${agrupar(k.productos).map(([g, ps]) => `<div class="grupo"${g ? ' data-grupo' : ''}>${g ? `<h3>${esc(g)}</h3>` : ''}<ul class="lista">${ps.map(fila).join('')}</ul></div>`).join('')}
+      </section>`).join('')}
+
+      <div class="vacio" data-vacio hidden>
+        <p class="titulo-2">No lo encontramos.</p>
+        <p>Probá con otra palabra o mirá la carta completa.</p>
+        <button type="button" class="boton-sec" data-limpiar>Ver toda la carta</button>
       </div>
 
-      <main id="carta" tabindex="-1">
-        <form class="buscador" data-buscador role="search">
-          <label for="buscar" class="sr">Buscar en la carta</label>
-          <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Latte, chipa, cold brew…" autocomplete="off" enterkeyhint="search"></div>
-          <div class="filtros" role="group" aria-label="Filtrar la carta">${D.filtros.map(f => `<button type="button" class="filtro" data-filtro="${f}" aria-pressed="false"><i aria-hidden="true"></i>${esc(D.etiquetas[f].nombre)}</button>`).join('')}</div>
-          <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Sacar filtros</button></p>
-        </form>
+      <section class="cat promos" id="cat-promos" data-seccion="promos" aria-labelledby="t-promos">
+        <h2 id="t-promos" class="titulo-2">Promos</h2>
+        <ul class="promos-lista">${D.promos.map(p => `<li class="promo"><span class="promo-fuente">${esc(p.fuente)}</span><b>${esc(p.titulo)}</b><span>${esc(p.detalle)}</span>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver la promo en Tuki</a>` : ''}</li>`).join('')}</ul>
+        <p class="nota">${esc(D.promosNota)}</p>
+      </section>
 
-        ${D.categorias.map(k => `<section class="seccion" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
-          <h2 id="t-${k.id}">${esc(k.nombre)}</h2>
-          ${k.nota ? `<p class="nota">${esc(k.nota)}</p>` : ''}
-          ${k.variantes ? matriz(k) : lista(k)}
-          ${k.id === 'cafe' ? extrasNota : ''}
-        </section>`).join('')}
-
-        <div class="vacio" data-vacio hidden>
-          <p class="vacio-titulo">Ni el barista encontró eso.</p>
-          <p>Probá con otra palabra o sacá un filtro.</p>
-          <button type="button" class="boton-sec" data-limpiar>Sacar filtros</button>
-        </div>
-
-        <section class="seccion" id="cat-promos" data-seccion="promos" aria-labelledby="t-promos">
-          <h2 id="t-promos">Promos</h2>
-          <p class="nota">${esc(D.promosNota)}</p>
-          <ul class="promos">${D.promos.map(p => `<li><b>${esc(p.titulo)}</b><span>${esc(p.detalle)}</span></li>`).join('')}</ul>
+      <footer class="pie">
+        <img class="pie-iso" src="/demos/menu/cafeclub/img/iso.png" alt="" width="72" height="72" loading="lazy">
+        <section aria-labelledby="t-horarios">
+          <h2 id="t-horarios" class="titulo-2">Horarios</h2>
+          <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
+          <p class="estado" data-estado></p>
         </section>
-
-        <footer class="pie">
-          <section aria-labelledby="t-horarios">
-            <h2 id="t-horarios">Horarios</h2>
-            <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
-            <p class="estado" data-estado></p>
-          </section>
-          <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}, Córdoba.</p>
-          <div class="pie-links">${links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${l.nombre}</span></a>`).join('')}</div>
-          <p class="actualizado">Precios actualizados al ${esc(D.actualizado)}.</p>
-          ${D.pendientes.length ? `<section class="pendientes" aria-labelledby="t-pend"><h2 id="t-pend">Para confirmar con CaféClub</h2><ul>${D.pendientes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
-        </footer>
-      </main>
-    </div>`;
+        <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}, Córdoba.</p>
+        <div class="enlaces">${enlaces.map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${esc(l.nombre)}</span></a>`).join('')}</div>
+        <p class="actualizado">Precios actualizados al ${esc(D.actualizado)}.</p>
+      </footer>
+    </main>`;
   }
 };
 </script>
