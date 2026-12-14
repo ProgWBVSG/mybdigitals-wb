@@ -1462,7 +1462,8 @@ body{background:var(--fondo);font-size:17px}
 .portada-foto>img{width:100%;height:min(58vw,440px);object-fit:cover;display:block}
 .estampa{position:absolute;right:14px;top:-34px;width:104px;height:104px;border-radius:50%;background:var(--dorado);color:#262626;display:grid;place-content:center;text-align:center;font:600 .72rem/1.15 var(--f-texto);text-transform:uppercase;letter-spacing:.04em;padding:12px;transform:rotate(-9deg);box-shadow:-4px 4px 0 var(--marron)}
 .estampa b{font:800 2.2rem/.9 var(--f-titulo);letter-spacing:0}
-.horno{display:none}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px -16px 0;padding:0 0 6px}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 
 main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
 .buscador{display:grid;gap:8px;margin-top:18px}
@@ -1473,17 +1474,15 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
 .resultado:not(:has(:not(:empty):not([hidden]))){display:none}
 .resultado .boton-texto{min-height:44px;color:var(--tinta)}
 
-/* secciones: dibujo + título con contorno corrido */
+/* secciones: foto + título con contorno corrido */
 .cat{margin-top:44px;scroll-margin-top:var(--alto-nav)}
-.cat header{display:grid;grid-template-columns:1fr minmax(96px,34%);align-items:end;gap:6px 12px;padding-bottom:12px;border-bottom:3px solid var(--titulo)}
-.cab-dibujo{grid-column:2;grid-row:1;width:100%;height:auto;align-self:end;margin-bottom:-4px}
+.cat header{display:grid;grid-template-columns:1fr;align-items:end;gap:6px 14px;padding-bottom:12px;border-bottom:3px solid var(--titulo)}
+.con-foto header{grid-template-columns:1fr minmax(104px,36%)}
+.cab-foto{grid-column:2;grid-row:1;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radio);box-shadow:-4px 4px 0 var(--dorado)}
 .cat header>div{grid-column:1;grid-row:1}
 .cat h2,.vacio h2{position:relative;z-index:0;font:900 clamp(2.5rem,11vw,3.6rem)/.86 var(--f-titulo);text-transform:uppercase;color:var(--titulo);margin:0;letter-spacing:.01em}
 .cat h2::before,.vacio h2::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;transform:translate(-3px,3px);color:transparent;-webkit-text-stroke:1.6px var(--sombra-t)}
 .cat header p{margin-top:10px;color:var(--tenue);font-size:.93rem;line-height:1.45}
-.salsas{display:flex;gap:14px;margin-top:10px}
-.salsas span{display:grid;justify-items:center;gap:2px;font-size:.8rem;font-weight:500;color:var(--tenue)}
-.salsas img{width:40px;height:40px}
 
 .lista{list-style:none;margin:0;padding:0}
 .lista>li+li{border-top:1px dashed var(--linea)}
@@ -1491,9 +1490,6 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
 [data-tema="oscuro"] .subtitulo{color:var(--dorado)}
 .fila{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 0;text-align:left;min-height:52px}
 .cuerpo{flex:1;min-width:0;display:grid;gap:5px}
-.mini{flex:none;width:84px;height:auto;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.hb .mini{width:66px}
-@media (hover:hover){.fila:hover .mini{transform:rotate(-8deg) scale(1.05)}.hb .fila:hover .mini{transform:translateY(-3px)}}
 .renglon{display:flex;align-items:baseline;gap:8px;min-width:0}
 .nombre{font-weight:600;font-size:1.06rem;min-width:0}
 .sello{justify-self:start;font-style:normal;font-size:.72rem;font-weight:600;padding:3px 8px;background:var(--dorado);color:#262626;border-radius:3px;letter-spacing:.02em}
@@ -1505,24 +1501,8 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
 .vars{display:grid;gap:4px;padding-right:38px;font-size:.95rem}
 .vars>span{display:flex;gap:8px;align-items:center}
 .vars i{font-style:normal;color:var(--tenue)}
-.vars.milas{grid-template-columns:1fr 1fr;gap:12px 14px;padding-right:0;margin-top:6px}
-.vars.milas>span{display:grid;grid-template-columns:1fr auto;gap:2px 6px}
-.vars.milas img{grid-column:1/-1;width:100%;max-width:132px;height:auto}
-.vars.milas u{display:none}
-.vars.milas i{color:var(--tinta);font-weight:500}
 [data-agotado] .fila{opacity:.5}
 
-/* ficha: el dibujo grande y la hamburguesa por capas */
-.ficha-dibujo{margin:0 auto;width:min(250px,70vw)}
-.ficha-dibujo img{width:100%;height:auto;animation:gira 1s cubic-bezier(.2,.8,.2,1)}
-@keyframes gira{from{transform:rotate(-40deg) scale(.85);opacity:0}}
-.despiece{position:relative;margin:0;display:grid;grid-template-columns:minmax(170px,46%) 1fr;gap:14px}
-.despiece img{width:100%;height:auto}
-.despiece ul{position:relative;list-style:none;margin:0;padding:0}
-.despiece li{position:absolute;left:0;transform:translateY(-50%);font-size:.78rem;line-height:1.1;color:var(--tenue);padding-left:16px;white-space:nowrap;animation:entra .5s both}
-.despiece li::before{content:"";position:absolute;left:-14px;top:50%;width:24px;border-top:1.5px solid var(--linea)}
-.despiece li:nth-child(n){animation-delay:calc(var(--i,0) * 40ms)}
-@keyframes entra{from{opacity:0;transform:translate(-6px,-50%)}}
 .ficha-titulo{font:900 2rem/1 var(--f-titulo);text-transform:uppercase}
 .dialogo .boton,.barra-pedido .boton{background:var(--acento);color:var(--acento-tinta)}
 
@@ -1534,18 +1514,16 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
 .pie-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .pie p{font-size:.85rem;opacity:.85;max-width:44ch}
 .enlace{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid rgb(243 235 226 / .5);border-radius:var(--radio);text-decoration:none;color:inherit}
-@media (prefers-reduced-motion:reduce){.ficha-dibujo img,.despiece li{animation:none}.mini{transition:none}}
 
 /* tablet */
 @media (min-width:640px){
-  .cat header{grid-template-columns:1fr 210px}
-  .vars.milas{grid-template-columns:repeat(4,1fr)}
+  .con-foto header{grid-template-columns:1fr 200px}
   .lista.dos,.cat-tragos .lista,.cat-tintos .lista,.cat-blancos .lista,.cat-pizzas .lista,.cat-sorrentinos .lista{columns:2;column-gap:36px}
   .lista>li{break-inside:avoid}
   .cat-tragos .lista>li+li,.cat-tintos .lista>li+li,.cat-blancos .lista>li+li,.cat-pizzas .lista>li+li,.cat-sorrentinos .lista>li+li{border-top:0}
   .cat-tintos .subtitulo,.cat-blancos .subtitulo{break-after:avoid}
 }
-/* compu: portada partida y dibujo de la sección fijo a la izquierda */
+/* compu: portada partida y foto de la sección fija a la izquierda */
 @media (min-width:960px){
   .banda{height:70px}.marca b{font-size:1.9rem}.marca img{width:22px}
   .tabs a:first-child{margin-left:auto}.tabs a:last-child{margin-right:auto}
@@ -1557,11 +1535,12 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
   main{padding:0 32px 56px}
   .buscador{max-width:560px;margin:28px auto 0}
   .cat{display:grid;grid-template-columns:280px 1fr;gap:0 48px;margin-top:64px}
-  .cat header{position:sticky;top:calc(var(--alto-nav) + 16px);display:flex;flex-direction:column-reverse;align-items:flex-start;border-bottom:0;padding:0;gap:14px}
-  .cab-dibujo{width:250px;margin:0}
+  .cat header{position:sticky;top:calc(var(--alto-nav) + 16px);display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;border-bottom:0;padding:0;gap:14px}
+  .cab-foto{width:240px;order:2}
+  .galeria{grid-column:1/-1;margin:0}
+  .galeria img{border-radius:var(--radio)}
   .cat h2{font-size:clamp(2.3rem,3.3vw,3rem);overflow-wrap:anywhere}
   .cat .lista{border-top:3px solid var(--titulo)}
-  .mini{width:96px}.hb .mini{width:80px}
 }
 </style>
 </head>
@@ -1570,37 +1549,22 @@ main{max-width:1180px;margin:0 auto;padding:0 16px 40px;outline:none}
 <noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
 <script>
 /* Vista de Luco Gourmet: oliva y vainilla de su marca, títulos con el contorno corrido de su logo
-   y dibujos de estampa que muestran qué lleva cada pizza, hamburguesa y milanesa. */
-const CAPAS = {"clasica":[["Pan de papa",8.9],["Aderezo",22.4],["Lechuguín",29.7],["Tomate",38.2],["Cebolla morada",45.5],["Huevo frito",53.9],["Jamón",62.4],["Queso tybo",69.2],["Medallón 150 g",79.7],["Pan de papa",94.2]],"oklahoma":[["Pan de papa",8.3],["Aderezo",20.7],["Lechuguín",27.6],["Tomate",35.4],["Aros de cebolla",43.9],["Pepinillos",52.2],["Bacon",59.3],["Cheddar",66.1],["Medallón 150 g",75.9],["Salsa barbacoa",85.1],["Pan de papa",94.6]],"americana":[["Pan de papa",11],["Aderezo",27.6],["Cebolla caramelizada",36],["Bacon",45.8],["Cheddar",54.9],["Medallón 150 g",67.9],["Salsa barbacoa",80.2],["Pan de papa",92.9]]};
-const ILUS = {
-  pz: ['estilo-italiano', 'muzzarella', 'margherita', 'especial', 'cuatro-quesos', 'napolitana', 'rucula', 'provo-vacio', 'otona'],
-  hb: ['clasica', 'oklahoma', 'americana'],
-  ml: ['simple', 'a-caballo', 'napolitana', 'cuatro-quesos'],
-  salsa: ['pastas', 'sorrentinos'],
-};
-const dibujo = p => p.cat.id === 'pizzas' && ILUS.pz.includes(p.id) ? 'pz-' + p.id : p.cat.id === 'hamburguesas' && ILUS.hb.includes(p.id) ? 'hb-' + p.id : null;
+   y las fotos reales de su web. */
+/* Fotos reales: las de su web oficial (lucogourmet.com.ar). */
+const FOTOS = { pizzas: ['pizza', 'Una pizza de Luco recién salida del horno de barro'], hamburguesas: ['hamburguesa', 'Una hamburguesa de Luco'], pastas: ['noquis', 'Ñoquis de Luco'] };
 const VISTA = {
-  fichaCabeza(p, c) {
-    const n = dibujo(p);
-    if (!n) return '';
-    if (n.startsWith('hb')) return `<figure class="despiece"><img src="/demos/menu/luco/img/${n}.webp" alt="Dibujo de la hamburguesa ${c.esc(p.nombre)} por capas" width="360" height="420"><ul>${CAPAS[p.id].map(([t, y]) => `<li style="top:${y}%">${c.esc(t)}</li>`).join('')}</ul></figure>`;
-    return `<figure class="ficha-dibujo"><img src="/demos/menu/luco/img/${n}.webp" alt="Dibujo de la pizza ${c.esc(p.nombre)} vista de arriba" width="360" height="360"></figure>`;
-  },
   pagina(c) {
     const { D, esc, plata, variantes, horariosTexto, ICON } = c;
     const precio = p => { const vs = variantes(p); return vs.length === 1 ? `<b class="precio">${plata(vs[0].precio)}</b>` : ''; };
     const vars = p => { const vs = variantes(p); if (vs.length < 2) return '';
-      const mila = p.cat.id === 'minutas';
-      return `<span class="vars${mila ? ' milas' : ''}">${vs.map(v => `<span>${mila && ILUS.ml.includes(v.id) ? `<img src="/demos/menu/luco/img/ml-${v.id}.webp" alt="" width="110" height="74" loading="lazy">` : ''}<i>${esc(v.nombre)}</i><u></u><b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>`; };
-    const fila = p => { const n = dibujo(p);
-      return `<li data-p="${p.id}" class="${n ? 'con-dibujo ' + n.slice(0, 2) : ''}"><button type="button" class="fila" data-abrir="${p.id}">
-        ${n ? `<img class="mini" src="/demos/menu/luco/img/${n}.webp" alt="" width="360" height="${n.startsWith('hb') ? 420 : 360}" loading="lazy">` : ''}
+      return `<span class="vars">${vs.map(v => `<span><i>${esc(v.nombre)}</i><u></u><b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>`; };
+    const fila = p => {
+      return `<li data-p="${p.id}"><button type="button" class="fila" data-abrir="${p.id}">
         <span class="cuerpo">${p.destacado ? `<em class="sello">${esc(p.destacado)}</em>` : ''}
         <span class="renglon"><span class="nombre">${esc(p.nombre)}</span><u></u>${precio(p)}<span class="mas" aria-hidden="true">${ICON.mas}</span></span>
         ${p.desc ? `<span class="desc">${esc(p.desc)}</span>` : ''}${vars(p)}</span>
       </button></li>`; };
     const lista = k => { let g = null; return k.productos.map(p => { const t = p.grupo && p.grupo !== g ? `<li class="subtitulo">${esc(g = p.grupo)}</li>` : ''; return t + fila(p); }).join(''); };
-    const salsas = `<div class="salsas">${['fileto', 'mixta', 'crema'].map(s => `<span><img src="/demos/menu/luco/img/sa-${s}.webp" alt="" width="110" height="110" loading="lazy">${s[0].toUpperCase() + s.slice(1)}</span>`).join('')}</div>`;
     const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Luco Gourmet Estrada 54 Córdoba')}`;
     return `<a class="saltar" href="#carta">Ir a la carta</a>
     <div class="cabeza">
@@ -1620,7 +1584,7 @@ const VISTA = {
       </div>
       <div class="portada-foto"><img src="/demos/menu/luco/img/salon.webp" alt="El salón de Luco: pared de ladrillo verde y un olivo en el centro" width="1100" height="825">
         <span class="estampa"><b>10%</b>pagando en efectivo</span></div>
-      <img class="horno" src="/demos/menu/luco/img/cab-pizzas.webp" alt="" width="360" height="240">
+      <div class="galeria">${[['salon-patio', 'El patio'], ['salon-arbol', 'El olivo del salón'], ['salon-mesas', 'Las mesas']].map(([f, t]) => `<img src="/demos/menu/luco/img/${f}.webp" alt="${t}" width="560" height="420" loading="lazy">`).join('')}</div>
     </section>
 
     <main id="carta" tabindex="-1">
@@ -1630,10 +1594,10 @@ const VISTA = {
         <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
       </form>
 
-      ${D.categorias.map(k => `<section class="cat cat-${k.id}" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+      ${D.categorias.map(k => `<section class="cat cat-${k.id}${FOTOS[k.id] ? ' con-foto' : ''}" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
         <header>
-          <img class="cab-dibujo" src="/demos/menu/luco/img/cab-${k.id}.webp" alt="" loading="lazy" width="360" height="240">
-          <div><h2 id="t-${k.id}" data-t="${esc(k.nombre)}">${esc(k.nombre)}</h2>${k.desc ? `<p>${esc(k.desc)}</p>` : ''}${ILUS.salsa.includes(k.id) ? salsas : ''}</div>
+          ${FOTOS[k.id] ? `<img class="cab-foto" src="/demos/menu/luco/img/${FOTOS[k.id][0]}.webp" alt="${FOTOS[k.id][1]}" loading="lazy" width="332" height="500">` : ''}
+          <div><h2 id="t-${k.id}" data-t="${esc(k.nombre)}">${esc(k.nombre)}</h2>${k.desc ? `<p>${esc(k.desc)}</p>` : ''}</div>
         </header>
         <ul class="lista">${lista(k)}</ul>
       </section>`).join('')}
