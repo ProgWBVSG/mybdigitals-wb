@@ -138,8 +138,6 @@
     $("#vista").hidden = !c;
     $("#saludo").textContent = c ? "Hola, " + c.nombre.split(" ")[0] : "";
     if (!c) return;
-    // Link NFC universal (/qr/cafes): la última tarjeta abierta en este celular.
-    if (document.visibilityState === "visible") try { localStorage.setItem("myb.ultimoCafe", K.id); } catch (e) {}
 
     const n = T.sellosDe(c).length, total = K.sellos;
     let html = "";
@@ -391,6 +389,13 @@
   // Llegó por la invitación de un amigo: se recuerda hasta que saque la tarjeta.
   const ref = new URLSearchParams(location.search).get("ref");
   if (ref && /^\d{4}$/.test(ref) && !codigo) T.guardado.poner("invitadoPor", ref);
+  /* Link NFC universal (/qr/cafes): el sello va al café que está en pantalla, tenga o no tarjeta todavía. */
+  const enPantalla = () => { if (document.visibilityState === "visible") try { localStorage.setItem("myb.ultimoCafe", K.id); } catch (e) {} };
+  enPantalla();
+  document.addEventListener("visibilitychange", enPantalla);
+  document.addEventListener("pointerdown", enPantalla, { passive: true });
+  window.addEventListener("pageshow", enPantalla);
+  window.addEventListener("focus", enPantalla);
   window.addEventListener("tarjeta:cambio", pintar);
   document.addEventListener("visibilitychange", pintar);
   if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo);
