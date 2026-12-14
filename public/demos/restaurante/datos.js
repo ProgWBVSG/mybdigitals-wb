@@ -6,21 +6,21 @@ export const CATS = [['entradas', 'Entradas'], ['principales', 'Principales'], [
 
 const PARA_MESA = true;
 export const CARTA = [
-  { id: 'empanadas', cat: 'entradas', nombre: 'Empanadas de carne', desc: 'Cortada a cuchillo, al horno de barro. Van de a dos.', precio: 4800, foto: 'empanadas', modelo: 'empanadas', r3d: .13, medida: 'Plato de 26 cm · 2 empanadas', vaBien: 'pinta' },
-  { id: 'provoleta', cat: 'entradas', nombre: 'Provoleta a la parrilla', desc: 'Con orégano, ají molido y un hilo de oliva. Sale en la sartén.', precio: 7900, foto: 'provoleta', modelo: 'provoleta', r3d: .078, medida: 'Sartén de 16 cm · para compartir', tags: ['SIN TACC'], vaBien: 'malbec-copa' },
+  { id: 'empanadas', cat: 'entradas', nombre: 'Empanadas de carne', desc: 'Cortada a cuchillo, al horno de barro. Van de a dos.', precio: 4800, foto: 'empanadas', vaBien: 'pinta' },
+  { id: 'provoleta', cat: 'entradas', nombre: 'Provoleta a la parrilla', desc: 'Con orégano, ají molido y un hilo de oliva. Sale en la sartén.', precio: 7900, foto: 'provoleta', tags: ['SIN TACC'], vaBien: 'malbec-copa' },
   { id: 'rabas', cat: 'entradas', nombre: 'Rabas', desc: 'Calamar rebozado, limón y alioli de la casa.', precio: 12400, sacar: ['Alioli'] },
   { id: 'picada', cat: 'entradas', nombre: 'Picada de la casa', desc: 'Salame, jamón crudo, queso de campo, aceitunas y pan tostado. Para dos.', precio: 16500 },
 
-  { id: 'milanesa', cat: 'principales', nombre: 'Milanesa napolitana', desc: 'Nalga de ternera, salsa de tomate, jamón y muzzarella. Con papas fritas.', corta: 'La de la casa, con papas fritas', precio: 14900, foto: 'milanesa', modelo: 'milanesa', r3d: .14, medida: '28 cm · para 1 o 2 personas', sacar: ['Cebolla', 'Jamón', 'Orégano'], paraMesa: PARA_MESA, vaBien: 'malbec-copa' },
-  { id: 'bife', cat: 'principales', nombre: 'Bife de chorizo', desc: '400 g a la parrilla, papas rústicas y chimichurri.', corta: '400 g a la parrilla, con papas rústicas', precio: 19800, foto: 'bife', modelo: 'bife', r3d: .14, medida: '400 g · plato de 28 cm', elegir: { titulo: '¿Cómo te gusta la carne?', opciones: ['Jugoso', 'A punto', 'Cocido'], def: 1 }, sacar: ['Chimichurri'], paraMesa: PARA_MESA, vaBien: 'malbec-copa' },
+  { id: 'milanesa', cat: 'principales', nombre: 'Milanesa napolitana', desc: 'Nalga de ternera, salsa de tomate, jamón y muzzarella. Con papas fritas.', corta: 'La de la casa, con papas fritas', precio: 14900, foto: 'milanesa', sacar: ['Cebolla', 'Jamón', 'Orégano'], paraMesa: PARA_MESA, vaBien: 'malbec-copa' },
+  { id: 'bife', cat: 'principales', nombre: 'Bife de chorizo', desc: '400 g a la parrilla, papas rústicas y chimichurri.', corta: '400 g a la parrilla, con papas rústicas', precio: 19800, foto: 'bife', elegir: { titulo: '¿Cómo te gusta la carne?', opciones: ['Jugoso', 'A punto', 'Cocido'], def: 1 }, sacar: ['Chimichurri'], paraMesa: PARA_MESA, vaBien: 'malbec-copa' },
   { id: 'bondiola', cat: 'principales', nombre: 'Bondiola braseada', desc: 'Ocho horas al horno, puré de calabaza y cebollas glaseadas.', precio: 15600, sacar: ['Cebolla'], paraMesa: PARA_MESA, vaBien: 'malbec-copa' },
   { id: 'pollo', cat: 'principales', nombre: 'Pollo al verdeo', desc: 'Suprema en salsa de crema y verdeo, con arroz blanco.', precio: 13900, tags: ['SIN TACC'], paraMesa: PARA_MESA, vaBien: 'torrontes' },
 
-  { id: 'noquis', cat: 'pastas', nombre: 'Ñoquis de papa', desc: 'Con fileto de tomates asados y albahaca.', corta: 'Fileto de tomates asados y albahaca', precio: 11500, foto: 'noquis', modelo: 'noquis', r3d: .14, medida: 'Plato de 28 cm · porción abundante', tags: ['SIN TACC'], sacar: ['Queso rallado'], paraMesa: PARA_MESA, vaBien: 'torrontes' },
+  { id: 'noquis', cat: 'pastas', nombre: 'Ñoquis de papa', desc: 'Con fileto de tomates asados y albahaca.', corta: 'Fileto de tomates asados y albahaca', precio: 11500, foto: 'noquis', tags: ['SIN TACC'], sacar: ['Queso rallado'], paraMesa: PARA_MESA, vaBien: 'torrontes' },
   { id: 'sorrentinos', cat: 'pastas', nombre: 'Sorrentinos de jamón y queso', desc: 'Masa casera. Elegí la salsa.', precio: 12800, elegir: { titulo: 'Elegí la salsa', opciones: ['Fileto', 'Crema', 'Mixta'], def: 2 }, paraMesa: PARA_MESA, vaBien: 'torrontes' },
   { id: 'tallarines', cat: 'pastas', nombre: 'Tallarines caseros', desc: 'Al huevo, cortados a mano. Elegí la salsa.', precio: 10900, elegir: { titulo: 'Elegí la salsa', opciones: ['Fileto', 'Bolognesa', 'Pesto'], def: 1 }, paraMesa: PARA_MESA, vaBien: 'malbec-copa' },
 
-  { id: 'malbec-copa', cat: 'bebidas', nombre: 'Malbec Reserva', desc: 'Copa · Valle de Uco, Mendoza.', precio: 5900, foto: 'vino', modelo: 'vino', d3d: .8, y3d: .1, medida: 'Copa de 250 ml' },
+  { id: 'malbec-copa', cat: 'bebidas', nombre: 'Malbec Reserva', desc: 'Copa · Valle de Uco, Mendoza.', precio: 5900, foto: 'vino', d3d: .8, y3d: .1, medida: 'Copa de 250 ml' },
   { id: 'malbec-bot', cat: 'bebidas', nombre: 'Malbec Reserva, botella', desc: '750 ml · Valle de Uco, Mendoza.', precio: 24000 },
   { id: 'torrontes', cat: 'bebidas', nombre: 'Torrontés', desc: 'Copa · Cafayate, Salta. Fresco y aromático.', precio: 5400 },
   { id: 'pinta', cat: 'bebidas', nombre: 'Cerveza tirada', desc: 'Pinta de rubia artesanal.', precio: 4500 },
@@ -28,7 +28,7 @@ export const CARTA = [
   { id: 'gaseosa', cat: 'bebidas', nombre: 'Gaseosa 500 ml', desc: 'Línea Coca-Cola.', precio: 2900 },
   { id: 'panera', cat: 'bebidas', nombre: 'Panera de la casa', desc: 'Pan de campo y grisines.', precio: 0, foto: 'panera', oculto: true },
 
-  { id: 'flan', cat: 'postres', nombre: 'Flan casero', desc: 'Con dulce de leche y crema. Como el de la abuela.', precio: 5400, foto: 'flan', modelo: 'flan', r3d: .1, medida: 'Plato de 20 cm', sacar: ['Crema'], vaBien: 'cafe' },
+  { id: 'flan', cat: 'postres', nombre: 'Flan casero', desc: 'Con dulce de leche y crema. Como el de la abuela.', precio: 5400, foto: 'flan', sacar: ['Crema'], vaBien: 'cafe' },
   { id: 'panqueque', cat: 'postres', nombre: 'Panqueque con dulce de leche', desc: 'Caramelizado al momento.', precio: 5200, vaBien: 'cafe' },
   { id: 'helado', cat: 'postres', nombre: 'Helado, dos bochas', desc: 'Dulce de leche, chocolate o crema americana.', precio: 4900, vaBien: 'cafe' },
   { id: 'cafe', cat: 'postres', nombre: 'Café', desc: 'Espresso, cortado o lágrima.', precio: 2800 },
