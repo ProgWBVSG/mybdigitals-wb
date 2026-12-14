@@ -1,0 +1,54 @@
+/* Nevora Café: el verde salvia y la letra de @nevora.cafe, en José Manuel Estrada 23. */
+:root{--sans:"Instrument Sans",system-ui,sans-serif;--deco:"Instrument Sans",system-ui,sans-serif}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--carbon)}
+h1,h2,h3,.btn,.numero,.hito-caja b,.notif i,.hueco{font-family:var(--deco)}
+.estado h1{text-shadow:none}
+.estado em{color:var(--premio);font-style:normal}
+.btn{background:var(--acento);color:var(--sobre-acento);box-shadow:none}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta);background:none}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:var(--carbon)}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{font-family:var(--sans);background:var(--panel);color:var(--tinta);border-color:var(--linea)}
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.logo>span{border:0;padding:0;font-size:1rem;letter-spacing:0;text-indent:0}
+.saludo{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-top:14px}
+.papel::before{content:"cada café suma un sello";display:block;margin:-6px 0 14px;font:600 .66rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;text-align:center}
+.hueco{border:1.5px dashed currentColor;font-weight:600;font-size:1rem}
+.hueco.premio{border:1.5px solid var(--premio);color:var(--premio);font-size:.86rem}
+.hueco.premio.gratis{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.sello.hito{color:var(--premio)}
+.hito-caja{background:var(--panel);border:1px solid var(--linea)}
+.hito-caja b{font-size:1.5rem;color:var(--tinta)}
+.hito-caja.sigue{border:1.5px solid var(--premio)}
+.notif{background:var(--panel)}
+.notif i{border-radius:50%;background:var(--acento);color:var(--sobre-acento)}
+.hoja{background:var(--panel)}
+.aviso{background:var(--tinta);color:var(--carbon)}
+.sucursales a{background:var(--panel)}
+.firma a{color:var(--premio)}
+
+/* Panel del dueño: la barra con el color de la marca y el logo sobre su fondo */
+body.pnl{--p-lateral:#2D4A3C;--p-accion:#2D4A3C;--p-atencion:#3F6453;--p-atencion-fondo:#E8F0EB}
+.lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}
+.cel-top .logo{padding:4px 8px}
+.lateral .logo>*{zoom:0.58;margin:0}
+.cel-top .logo>*{zoom:0.4;margin:0}
+
+/* Logo: la palabra "nevora" con su letra original y "café" en cursiva fina, crema sobre salvia */
+.logo .nv{display:block;width:250px;margin:30px auto 0;color:var(--tinta);text-align:right}
+.nv-palabra{display:block;width:250px;aspect-ratio:536/98;background:currentColor;-webkit-mask:url(propias/nevora.png) center/contain no-repeat;mask:url(propias/nevora.png) center/contain no-repeat}
+.nv em{display:inline-block;font:400 2.1rem/1 "Parisienne",cursive;font-style:normal;margin:2px 26px 0 0;transform:rotate(-4deg)}
+h1,h2,h3{font-weight:600;letter-spacing:.01em}
+.estado h1{font-weight:600}
+.estado em{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.btn{border-radius:4px;font-weight:600;letter-spacing:.06em}
+/* La tarjeta: papel crema con el borde de una hoja, sobre un estante de madera clara */
+.escena::after{background:linear-gradient(#C9B08C,#B39672);border-top:2px solid #DCC6A2}
+.papel{border-radius:4px;background:#F3EEE4;color:#2D4A3C;box-shadow:0 18px 32px -12px rgba(20,35,28,.55)}
+.papel::before{color:#3F6453}
+.hueco{color:rgba(45,74,60,.5)}
+.hueco.premio{color:#2D4A3C;border-color:#2D4A3C;background:rgba(63,100,83,.1)}
+.sello{color:#3F6453}
+.sello.hito{color:#2D4A3C}
+.hito-caja{border-radius:4px}
+.hito-caja.sigue{border-color:var(--tinta)}
+.hoja,.notif,.sucursales a{border-radius:6px}

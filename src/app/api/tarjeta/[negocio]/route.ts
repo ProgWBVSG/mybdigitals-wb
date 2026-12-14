@@ -4,7 +4,7 @@ import { Choque, guardar, listar, motor, sembrar, vaciar } from "@/lib/tarjeta-a
 export const dynamic = "force-dynamic";
 
 /* Demos de cafetería y restaurante (la barbería tiene su propio sistema). */
-const NEGOCIOS = new Set(["tucafeteria", "turestaurante", "cafedebarrio", "chez", "bruncheria", "pauza", "laexcusa"]);
+const NEGOCIOS = new Set(["tucafeteria", "turestaurante", "cafedebarrio", "chez", "bruncheria", "pauza", "laexcusa", "lattertulia", "nevoracafe", "cafeclub"]);
 const CODIGO = /^\d{4}$/;
 
 type Ctx = { params: Promise<{ negocio: string }> };

@@ -1,0 +1,59 @@
+/* Lattertulia: el azul noche y la tulipa crema de latte art de su perfil (@lattertulia.cafe), frente a Plaza España. */
+:root{--sans:"Schibsted Grotesk",system-ui,sans-serif;--deco:"Schibsted Grotesk",system-ui,sans-serif}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--carbon)}
+h1,h2,h3,.btn,.numero,.hito-caja b,.notif i,.hueco{font-family:var(--deco)}
+.estado h1{text-shadow:none}
+.estado em{color:var(--premio);font-style:normal}
+.btn{background:var(--acento);color:var(--sobre-acento);box-shadow:none}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta);background:none}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:var(--carbon)}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{font-family:var(--sans);background:var(--panel);color:var(--tinta);border-color:var(--linea)}
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.logo>span{border:0;padding:0;font-size:1rem;letter-spacing:0;text-indent:0}
+.saludo{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-top:14px}
+.papel::before{content:"10 cafés · el último, de la casa";display:block;margin:-6px 0 14px;font:600 .66rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;text-align:center}
+.hueco{border:1.5px dashed currentColor;font-weight:600;font-size:1rem}
+.hueco.premio{border:1.5px solid var(--premio);color:var(--premio);font-size:.86rem}
+.hueco.premio.gratis{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.sello.hito{color:var(--premio)}
+.hito-caja{background:var(--panel);border:1px solid var(--linea)}
+.hito-caja b{font-size:1.5rem;color:var(--tinta)}
+.hito-caja.sigue{border:1.5px solid var(--premio)}
+.notif{background:var(--panel)}
+.notif i{border-radius:50%;background:var(--acento);color:var(--sobre-acento)}
+.hoja{background:var(--panel)}
+.aviso{background:var(--tinta);color:var(--carbon)}
+.sucursales a{background:var(--panel)}
+.firma a{color:var(--premio)}
+
+/* Panel del dueño: la barra con el color de la marca y el logo sobre su fondo */
+body.pnl{--p-lateral:#0B1D3F;--p-accion:#0B1D3F;--p-atencion:#A0602E;--p-atencion-fondo:#F6ECE3}
+.lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}
+.cel-top .logo{padding:4px 8px}
+.lateral .logo>*{zoom:0.62;margin:0}
+.cel-top .logo>*{zoom:0.42;margin:0}
+
+/* Logo: la tulipa de latte art de su perfil y el nombre en grotesca, como su Instagram */
+.logo .lt{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 0;color:var(--tinta)}
+.lt-iso{display:block;width:92px;height:72px;background:currentColor;-webkit-mask:url(propias/tulipa.png) center/contain no-repeat;mask:url(propias/tulipa.png) center/contain no-repeat}
+.lt b{font:800 2.2rem/1 var(--deco);letter-spacing:.14em;text-transform:uppercase}
+.lt small{font:500 .78rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gris)}
+.lt-iso{animation:lt-sirve 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lt-sirve{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.estado p{font-weight:500}
+.btn{border-radius:999px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
+/* La tarjeta: un platito crema sobre las baldosas de la plaza */
+.escena::after{background:repeating-linear-gradient(90deg,#1A3263 0 38px,#142A55 38px 40px),#142A55;border-top:2px solid #2A4170}
+.papel{border-radius:14px;background:#ECE5DD;color:#0B1D3F;box-shadow:0 18px 34px -12px rgba(0,0,0,.6)}
+.papel::before{color:#0B1D3F}
+.hueco{color:rgba(11,29,63,.5)}
+.hueco.premio{color:#A0602E;border-color:#A0602E;--premio:#A0602E}
+.sello{color:#0B1D3F}
+.sello.hito{color:#A0602E}
+.hito-caja{border-radius:14px}
+.hito-caja.usado b{color:var(--gris)}
+.club,.extra .btn.linea,.cerca{border-radius:999px}
+.sucursales a,.hoja,.notif{border-radius:14px}
+#mis-cafes li{border-color:var(--linea)}
+@media (prefers-reduced-motion:reduce){.lt-iso{animation:none}}

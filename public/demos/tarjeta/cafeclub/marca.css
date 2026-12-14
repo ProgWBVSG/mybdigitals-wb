@@ -1,0 +1,50 @@
+/* CaféClub: el verde y el sello "Directo al grano" de cafeclubcba.com.ar, con la guarda a cuadros de su vidriera. */
+:root{--sans:"DM Sans",system-ui,sans-serif;--deco:"DM Sans",system-ui,sans-serif}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--carbon)}
+h1,h2,h3,.btn,.numero,.hito-caja b,.notif i,.hueco{font-family:var(--deco)}
+.estado h1{text-shadow:none}
+.estado em{color:var(--premio);font-style:normal}
+.btn{background:var(--acento);color:var(--sobre-acento);box-shadow:none}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta);background:none}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:var(--carbon)}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{font-family:var(--sans);background:var(--panel);color:var(--tinta);border-color:var(--linea)}
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.logo>span{border:0;padding:0;font-size:1rem;letter-spacing:0;text-indent:0}
+.saludo{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);margin-top:14px}
+.papel::before{content:"directo al grano · 10 cafés";display:block;margin:-6px 0 14px;font:600 .66rem/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;text-align:center}
+.hueco{border:1.5px dashed currentColor;font-weight:600;font-size:1rem}
+.hueco.premio{border:1.5px solid var(--premio);color:var(--premio);font-size:.86rem}
+.hueco.premio.gratis{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.sello.hito{color:var(--premio)}
+.hito-caja{background:var(--panel);border:1px solid var(--linea)}
+.hito-caja b{font-size:1.5rem;color:var(--tinta)}
+.hito-caja.sigue{border:1.5px solid var(--premio)}
+.notif{background:var(--panel)}
+.notif i{border-radius:50%;background:var(--acento);color:var(--sobre-acento)}
+.hoja{background:var(--panel)}
+.aviso{background:var(--tinta);color:var(--carbon)}
+.sucursales a{background:var(--panel)}
+.firma a{color:var(--premio)}
+
+/* Panel del dueño: la barra con el color de la marca y el logo sobre su fondo */
+body.pnl{--p-lateral:#1A4F22;--p-accion:#1A4F22;--p-atencion:#BD5722;--p-atencion-fondo:#FBEEE6}
+.lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}
+.cel-top .logo{padding:4px 8px}
+.lateral .logo>*{zoom:0.42;margin:0}
+.cel-top .logo>*{zoom:0.22;margin:0}
+
+/* Logo: su sello redondo "Directo al grano", que gira despacio como el cartel de la vereda */
+.logo .cc{display:block;width:170px;margin:14px auto 0}
+.cc img{display:block;width:100%;height:auto;animation:cc-gira 40s linear infinite}
+@keyframes cc-gira{to{transform:rotate(360deg)}}
+h1,h2,h3{font-weight:900;letter-spacing:-.01em}
+.estado h1{font-weight:900}
+.btn{border-radius:10px;font-weight:700}
+/* La tarjeta sobre la guarda a cuadros blanca y negra de su vidriera */
+.escena::after{background:repeating-conic-gradient(#1C1C1C 0 25%,#F6F8EC 0 50%) 0 0/22px 22px;border-top:3px solid #1A4F22}
+.papel{border-radius:12px;background:#fff;color:#1A4F22;border:2px solid #1A4F22;box-shadow:0 16px 30px -14px rgba(26,79,34,.5)}
+.papel::before{color:#1A4F22}
+.hueco{color:rgba(26,79,34,.5)}
+.sello{color:#1A4F22}
+.hito-caja,.hoja,.notif,.sucursales a{border-radius:12px}
+@media (prefers-reduced-motion:reduce){.cc img{animation:none}}

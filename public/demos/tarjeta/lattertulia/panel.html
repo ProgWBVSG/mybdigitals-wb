@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Panel | {marca}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="../cadena.css">
+<link rel="stylesheet" href="../panel-cadena.css">
+<link rel="stylesheet" href="marca.css">
+</head>
+<body class="pnl">
+<!-- Ingreso -->
+<section class="col" id="pin" style="padding-top:12vh">
+  <div class="logo" data-logo></div>
+  <form id="form-pin" style="margin-top:38px">
+    <div class="campo">
+      <label for="pin-valor">PIN del local</label>
+      <input id="pin-valor" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required style="font-size:1.7rem;letter-spacing:.5em;padding-left:.5em">
+    </div>
+    <button class="accion" type="submit" style="width:100%">Entrar</button>
+    <p class="nota" style="margin-top:16px">PIN de esta demo: <span id="pin-pista"></span></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="lateral">
+    <div class="logo" data-logo></div>
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <button type="button" data-vista="hoy" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg><span class="txt">Hoy</span></button>
+      <button type="button" data-vista="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.6c1.7.9 2.8 2.9 3 5.4"/></svg><span class="txt">Clientes</span></button>
+      <button type="button" data-vista="volver"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg><span class="txt">Volver a traer</span><b class="cuenta" id="n-volver"></b></button>
+      <button type="button" data-vista="club"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span class="txt">Club</span><b class="cuenta" id="n-club"></b></button>
+      <button type="button" data-vista="locales"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="txt">Locales</span></button>
+    </nav>
+    <div class="donde">
+      <label for="local">Estás en</label>
+      <select id="local"></select>
+    </div>
+    <button class="lat-link" type="button" data-abrir="nfc">Enlaces de las tarjetas NFC</button>
+    <button class="lat-link" type="button" id="exportar">Descargar clientes (CSV)</button>
+  </aside>
+
+  <main class="contenido">
+    <div class="cel-top solo-cel"><div class="logo" data-logo></div><select id="local-cel" aria-label="Local"></select></div>
+    <header class="cabeza">
+      <div><h1 id="titulo">Hoy</h1><p id="bajada"></p></div>
+      <button class="accion" type="button" data-abrir="nuevo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Nuevo cliente</span></button>
+    </header>
+
+    <div class="buscador" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="buscar" type="search" placeholder="Buscar por nombre, celular o n.º" autocomplete="off" aria-label="Buscar cliente" aria-controls="resultados">
+      <kbd>/</kbd>
+      <div class="resultados" id="resultados" hidden></div>
+    </div>
+
+    <!-- Hoy -->
+    <section data-panel="hoy">
+      <div class="sup cifras" id="cifras-hoy"></div>
+      <div class="grilla dos">
+        <section class="sup"><h2>Sellos de hoy <small id="hoy-local"></small></h2><div id="lista-hoy"></div></section>
+        <div class="grilla">
+          <section class="sup"><h2>Le toca premio <small>en su próximo café</small></h2><div id="lista-premio"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clientes -->
+    <section data-panel="clientes" hidden>
+      <div class="pestanas-p" role="tablist" id="segmentos"></div>
+      <p class="ayuda" id="seg-ayuda"></p>
+      <div class="herramientas">
+        <span class="ayuda" id="seg-cuenta" style="margin:0"></span>
+        <label>Ordenar por <select id="orden">
+          <option value="ultimo">Último café</option>
+          <option value="visitas">Más visitas</option>
+          <option value="nombre">Nombre</option>
+          <option value="alta">Más nuevos</option>
+        </select></label>
+      </div>
+      <div class="sup"><table class="tabla"><thead><tr><th>Cliente</th><th>Tarjeta</th><th>Visitas</th><th>Último café</th><th></th></tr></thead><tbody id="tabla-clientes"></tbody></table></div>
+    </section>
+
+    <!-- Volver a traer -->
+    <section data-panel="volver" hidden>
+      <div class="herramientas">
+        <div><span class="ayuda" style="margin:0 10px 0 0">No vienen hace más de</span>
+          <div class="segmentos" id="dias" role="group" aria-label="Días sin venir"></div></div>
+      </div>
+      <p class="ayuda" id="volver-resumen"></p>
+      <div class="grilla dos">
+        <section class="sup"><div id="lista-volver"></div></section>
+        <div class="grilla">
+          <section class="sup plantilla">
+            <label for="mensaje">Mensaje de WhatsApp</label>
+            <textarea id="mensaje"></textarea>
+            <p>{nombre} y {premio} se completan solos con los datos de cada cliente. Para no cansar, el panel avisa si ya le escribiste en los últimos 28 días.</p>
+          </section>
+          <section class="sup"><h2>Cómo viene</h2><div class="resultado-campana" id="campana" style="border-top:0"></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Club -->
+    <section data-panel="club" hidden>
+      <div class="sup cifras" id="cifras-club"></div>
+      <section class="sup"><h2>Socios <small id="club-detalle"></small></h2><div id="lista-club"></div></section>
+    </section>
+
+    <!-- Locales -->
+    <section data-panel="locales" hidden>
+      <div class="locales-g" id="locales-g"></div>
+      <div class="grilla dos" style="margin-top:18px">
+        <section class="sup"><h2>Horas con más sellos <small id="horas-de"></small></h2><div class="horas" id="horas"></div><div class="horas-ejes" id="horas-ejes"></div></section>
+        <section class="sup"><h2>Retorno <small>últimos 30 días</small></h2><div class="barras" id="retorno"></div></section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Ficha del cliente -->
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre"><div class="ficha-in" id="ficha-in"></div></dialog>
+
+<dialog id="hoja-nuevo" aria-labelledby="titulo-nuevo">
+  <div class="hoja">
+    <h2 id="titulo-nuevo">Nuevo cliente</h2>
+    <form id="form-nuevo" style="margin-top:16px">
+      <div class="campo-p"><label for="n-nombre">Nombre</label><input id="n-nombre" type="text" maxlength="60" required></div>
+      <div class="campo-p"><label for="n-tel">Celular (para escribirle)</label><input id="n-tel" type="tel" inputmode="tel" maxlength="20"></div>
+      <label style="display:flex;gap:10px;align-items:center;margin:4px 0 18px">
+        <input type="checkbox" id="n-sello" checked style="width:20px;height:20px"> Sumar el sello de este café
+      </label>
+      <div class="pila">
+        <button class="accion" type="submit">Crear tarjeta</button>
+        <button class="accion sec" type="button" data-cerrar>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="hoja-nfc" aria-labelledby="titulo-nfc">
+  <div class="hoja">
+    <h2 id="titulo-nfc">Tarjetas NFC del mostrador</h2>
+    <p style="margin-top:8px">Grabá este enlace en la tarjeta NFC del mostrador. El cliente acerca el celular y el sello se suma solo.</p>
+    <ul class="nfc-locales" id="nfc-locales"></ul>
+    <button class="accion sec" type="button" data-cerrar style="width:100%">Cerrar</button>
+  </div>
+</dialog>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script src="marca.js"></script>
+<script src="datos.js"></script>
+<script>
+(function () {
+  "use strict";
+  const T = window.TARJETA, K = T.CONFIG, $ = (s) => document.querySelector(s), e = T.esc;
+  const DIA = 864e5, SUCS = K.sucursales || [];
+  const url = new URLSearchParams(location.search);
+  const guardar = (k, v) => T.guardado.poner(k, v), leer = (k) => T.guardado.leer(k);
+  const sesion = { get: () => { try { return sessionStorage.getItem(K.id + ".pin") === "1"; } catch (x) { return false; } },
+                   set: () => { try { sessionStorage.setItem(K.id + ".pin", "1"); } catch (x) {} } };
+  T.vestir();
+
+  /* Estado de la pantalla */
+  let vista = "hoy", segmento = "todos", dias = Number(leer("diasVolver")) || 14, elegido = "", texto = "";
+  let local = T.sucursal(leer("miLocal")) ? leer("miLocal") : "";
+  const nombreLocal = (id) => { const x = T.sucursal(id); return x ? x.nombre : ""; };
+  const primerNombre = (c) => c.nombre.split(" ")[0];
+
+  /* ── Cuentas sobre un cliente ───────────────────────── */
+  const dt = (iso) => new Date(iso).getTime();
+  // Cafés de verdad: el sello de regalo por traer a un amigo no es una visita.
+  const reales = (c) => c.visitas.filter((v) => v.origen !== "regalo");
+  const visitasEn = (c, desde) => reales(c).filter((v) => dt(v.fecha) >= desde);
+  // Cada cuántos días viene (promedio de los últimos 10 cafés).
+  function frecuencia(c) {
+    const v = reales(c).slice(-10);
+    if (v.length < 3) return null;
+    return Math.max(1, Math.round((dt(v[v.length - 1].fecha) - dt(v[0].fecha)) / DIA / (v.length - 1)));
+  }
+  function habitual(c) {
+    const n = {};
+    reales(c).forEach((v) => { if (v.suc) n[v.suc] = (n[v.suc] || 0) + 1; });
+    const k = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    return k ? nombreLocal(k) : "";
+  }
+  const canjes = (c) => c.visitas.filter((v) => v.descuento > 0).length;
+  const sinVenir = (c) => (reales(c).length ? T.diasSin(c) : Math.floor((Date.now() - dt(c.alta)) / DIA));
+  // Segmentos, como los usan Square y Toast: por cuánto hace que no viene.
+  const SEG = {
+    todos: { nombre: "Todos", ayuda: "Todos los que tienen tarjeta.", fn: () => true },
+    nuevos: { nombre: "Nuevos", ayuda: "Sacaron la tarjeta en los últimos 30 días. La meta es que lleguen a la 3.ª visita.", fn: (c) => Date.now() - dt(c.alta) <= 30 * DIA },
+    frecuentes: { nombre: "Frecuentes", ayuda: "4 cafés o más en los últimos 30 días.", fn: (c) => visitasEn(c, Date.now() - 30 * DIA).length >= 4 },
+    riesgo: { nombre: "En riesgo", ayuda: "Ya vinieron 2 veces o más y hace entre 14 y 45 días que no vuelven.", fn: (c) => reales(c).length >= 2 && sinVenir(c) >= 14 && sinVenir(c) < 45 },
+    perdidos: { nombre: "Perdidos", ayuda: "Vinieron 3 veces o más y hace 45 días o más que no vuelven.", fn: (c) => reales(c).length >= 3 && sinVenir(c) >= 45 },
+    socios: { nombre: "Socios del club", ayuda: "Pagan la cuota mensual.", fn: (c) => !!c.socio },
+  };
+  // Sin club configurado, no aparece nada del club.
+  if (!K.membresia) { delete SEG.socios; const b = $('#menu [data-vista="club"]'); if (b) b.remove(); }
+  function estadoDe(c) {
+    const d = T.descuentoAhora(c);
+    if (d) return '<span class="marca atiende">Le toca ' + T.corto(d) + "</span>";
+    if (K.membresia && c.socio && !T.alDia(c)) return '<span class="marca atiende">Cuota vencida</span>';
+    if (SEG.perdidos.fn(c)) return '<span class="marca">Perdido</span>';
+    if (SEG.riesgo.fn(c)) return '<span class="marca atiende">En riesgo</span>';
+    if (reales(c).length <= 2 && SEG.nuevos.fn(c)) return '<span class="marca bien">Nuevo</span>';
+    return "";
+  }
+  function puntitos(c) {
+    const n = T.sellosDe(c).length;
+    let h = '<span class="puntitos" role="img" aria-label="' + n + " de " + K.sellos + ' sellos">';
+    for (let i = 0; i < K.sellos; i++) h += '<i class="' + (T.hitoEn(i + 1) ? "meta " : "") + (i < n ? "on" : "") + '"></i>';
+    return h + "</span>";
+  }
+  const ultimoTexto = (c) => !reales(c).length ? "Sin cafés todavía"
+    : T.haceCuanto(T.diasSin(c)) + (reales(c).slice(-1)[0].suc ? " · " + nombreLocal(reales(c).slice(-1)[0].suc) : "");
+  function fila(c, derecha, abajo) {
+    return '<button class="fila" type="button" data-codigo="' + c.codigo + '"><span class="quien"><b>' + e(c.nombre) + "</b><span>" +
+      (abajo || "N.º " + c.codigo + " · " + ultimoTexto(c)) + '</span></span><span class="lado-der">' + (derecha || "") + "</span></button>";
+  }
+  const vacio = (t) => '<p class="lista-vacia">' + t + "</p>";
+
+  /* ── Mensaje para que vuelva ────────────────────────── */
+  const MENSAJE = "Hola {nombre}! Hace rato que no te vemos por " + K.nombre + ". {premio} ¿Pasás esta semana?";
+  const plantilla = () => leer("mensaje") || MENSAJE;
+  function premioTexto(c) {
+    const d = T.descuentoAhora(c), p = T.proximo(c);
+    if (d) return d >= 100 ? "Tu próximo café es gratis." : "Tu próximo café tiene " + d + "% de descuento.";
+    return "Te faltan " + p.faltan + " cafés para tu " + T.premio(p.pct) + ".";
+  }
+  const mensajePara = (c) => plantilla().replace(/\{nombre\}/g, primerNombre(c)).replace(/\{premio\}/g, premioTexto(c));
+  const whatsapp = (c, msj) => "https://wa.me/" + (c.tel.length <= 10 ? "549" + c.tel : c.tel) + "?text=" + encodeURIComponent(msj);
+  const contactadoHace = (c) => (c.contactado ? Math.floor((Date.now() - dt(c.contactado)) / DIA) : null);
+  // Volvió por el mensaje: tomó un café después de que le escribieron.
+  const volvio = (c) => c.contactado && reales(c).some((v) => dt(v.fecha) > dt(c.contactado));
+
+  /* ── Pintar ─────────────────────────────────────────── */
+  const TITULOS = { hoy: "Hoy", clientes: "Clientes", volver: "Volver a traer", club: "Club", locales: "Locales" };
+  function pintar() {
+    if ($("#app").hidden) return;
+    document.querySelectorAll("[data-panel]").forEach((s) => { s.hidden = s.dataset.panel !== vista; });
+    document.querySelectorAll("#menu [data-vista]").forEach((b) => b.toggleAttribute("aria-current", b.dataset.vista === vista));
+    document.querySelectorAll("#menu [aria-current]").forEach((b) => b.setAttribute("aria-current", "page"));
+    $("#titulo").textContent = TITULOS[vista];
+    const fecha = new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+    $("#bajada").textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1) + " · " + (local ? nombreLocal(local) : "Todos los locales");
+    pintarLocales();
+    const todos = T.clientes();
+    $("#n-volver").textContent = String(todos.filter((c) => reales(c).length && sinVenir(c) >= dias && !(contactadoHace(c) !== null && contactadoHace(c) < 28)).length || "");
+    if (K.membresia) $("#n-club").textContent = String(todos.filter((c) => c.socio && !T.alDia(c)).length || "");
+    ({ hoy: pintarHoy, clientes: pintarClientes, volver: pintarVolver, club: pintarClub, locales: pintarLocalesVista })[vista](todos);
+    pintarResultados();
+    pintarFicha();
+  }
+
+  function pintarLocales() {
+    const html = SUCS.map((s) => '<option value="' + s.id + '">' + e(s.nombre) + "</option>").join("") + '<option value="">Todos los locales</option>';
+    ["#local", "#local-cel"].forEach((sel) => {
+      const el = $(sel);
+      if (el.dataset.v !== html) { el.dataset.v = html; el.innerHTML = html; }
+      el.value = local;
+    });
+  }
+
+  function pintarHoy(todos) {
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const desde = hoy.getTime(), semana = Date.now() - 7 * DIA, mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1).getTime();
+    const deLocal = (v) => !local || v.suc === local;
+    let sellosHoy = [], nuevosSem = 0, volvieronSem = 0, premiosMes = 0;
+    todos.forEach((c) => {
+      c.visitas.forEach((v, i) => {
+        if (v.origen === "regalo") return;
+        const t = dt(v.fecha);
+        if (t >= desde && deLocal(v)) sellosHoy.push({ c, v, n: (i % K.sellos) + 1 });
+        if (t >= mes && v.descuento > 0 && deLocal(v)) premiosMes++;
+      });
+      if (dt(c.alta) >= semana) nuevosSem++;
+      if (reales(c).length >= 2 && dt(T.ultima(c)) >= semana && reales(c).some((v) => dt(v.fecha) < semana)) volvieronSem++;
+    });
+    sellosHoy.sort((a, b) => dt(b.v.fecha) - dt(a.v.fecha));
+    const conPremio = todos.filter((c) => T.descuentoAhora(c) > 0).sort((a, b) => sinVenir(a) - sinVenir(b));
+    $("#cifras-hoy").innerHTML =
+      "<div><b>" + sellosHoy.length + "</b><span>sellos hoy" + (local ? " en " + e(nombreLocal(local)) : "") + "</span></div>" +
+      "<div><b>" + volvieronSem + "</b><span>clientes que volvieron esta semana</span></div>" +
+      "<div><b>" + nuevosSem + "</b><span>tarjetas nuevas esta semana</span></div>" +
+      "<div><b>" + premiosMes + "</b><span>premios entregados este mes</span></div>";
+    $("#hoy-local").textContent = local ? nombreLocal(local) : "todos los locales";
+    $("#lista-hoy").innerHTML = sellosHoy.length ? sellosHoy.slice(0, 40).map(({ c, v, n }) => {
+      const h = new Date(v.fecha);
+      return fila(c, (v.descuento ? '<span class="marca atiende">' + T.corto(v.descuento) + "</span>" : "") +
+        '<span class="hora">' + String(h.getHours()).padStart(2, "0") + ":" + String(h.getMinutes()).padStart(2, "0") + "</span>",
+        "Sello " + n + " de " + K.sellos + " · " + (v.origen === "nfc" ? "por NFC" : "en caja") + (!local && v.suc ? " · " + e(nombreLocal(v.suc)) : ""));
+    }).join("") : vacio("Todavía no hay sellos hoy. Aparecen acá apenas un cliente acerca el celular al NFC o los sumás desde la caja.");
+    $("#lista-premio").innerHTML = conPremio.length ? conPremio.slice(0, 8).map((c) => fila(c, '<span class="marca atiende">' + T.corto(T.descuentoAhora(c)) + "</span>")).join("")
+      : vacio("Nadie por ahora. Cuando a alguien le toque descuento o café gratis, aparece acá para que lo reconozcan en la caja.");
+  }
+
+  function pintarClientes(todos) {
+    const lista0 = T.buscar(texto);
+    $("#segmentos").innerHTML = Object.keys(SEG).map((k) => '<button type="button" role="tab" data-seg="' + k + '" aria-selected="' + (k === segmento) + '">' +
+      SEG[k].nombre + "<small>" + lista0.filter(SEG[k].fn).length + "</small></button>").join("");
+    $("#seg-ayuda").textContent = SEG[segmento].ayuda;
+    const orden = $("#orden").value;
+    const lista = lista0.filter(SEG[segmento].fn).sort((a, b) =>
+      orden === "visitas" ? b.visitas.length - a.visitas.length : orden === "nombre" ? a.nombre.localeCompare(b.nombre, "es")
+        : orden === "alta" ? dt(b.alta) - dt(a.alta) : dt(T.ultima(b)) - dt(T.ultima(a)));
+    $("#seg-cuenta").textContent = lista.length + (lista.length === 1 ? " cliente" : " clientes");
+    $("#tabla-clientes").innerHTML = lista.length ? lista.map((c) =>
+      '<tr data-codigo="' + c.codigo + '" tabindex="0"><td class="quien"><b>' + e(c.nombre) + "</b><span>N.º " + c.codigo + (K.membresia && c.socio ? " · socio" : "") + "</span></td>" +
+      '<td class="c-prog">' + puntitos(c) + '</td><td class="num c-vis">' + reales(c).length + '</td><td class="c-ult">' + e(ultimoTexto(c)) + '</td><td class="c-est">' + estadoDe(c) + "</td></tr>").join("")
+      : '<tr><td colspan="5">' + vacio(T.clientes().length ? "No hay clientes en este grupo." : "Todavía no hay clientes. Se suman solos cuando sacan la tarjeta con el QR o el NFC, o desde «Nuevo cliente».") + "</td></tr>";
+  }
+
+  function pintarVolver(todos) {
+    $("#dias").innerHTML = [7, 14, 30, 60].map((d) => '<button type="button" data-dias="' + d + '" aria-pressed="' + (d === dias) + '">' + d + " días</button>").join("");
+    const lista = todos.filter((c) => reales(c).length && sinVenir(c) >= dias)
+      .sort((a, b) => b.visitas.length - a.visitas.length || sinVenir(a) - sinVenir(b));
+    const conPremio = lista.filter((c) => T.descuentoAhora(c) > 0).length, sinCel = lista.filter((c) => !c.tel).length;
+    $("#volver-resumen").textContent = lista.length
+      ? lista.length + (lista.length === 1 ? " cliente no viene" : " clientes no vienen") + " hace más de " + dias + " días" +
+        (conPremio ? ". " + conPremio + " tienen un premio esperando, es la mejor excusa para escribirles" : "") + (sinCel ? ". " + sinCel + " no dejaron celular" : "") + "."
+      : "";
+    $("#lista-volver").innerHTML = lista.length ? lista.map((c) => {
+      const f = frecuencia(c), ch = contactadoHace(c), reciente = ch !== null && ch < 28;
+      const abajo = "Hace " + sinVenir(c) + " días" + (f ? " · venía cada " + f + (f === 1 ? " día" : " días") : "") + " · " + reales(c).length + " cafés" +
+        (ch !== null ? " · le escribiste " + T.haceCuanto(ch) + (volvio(c) ? " y volvió" : "") : "");
+      const boton = !c.tel ? '<span class="marca">Sin celular</span>'
+        : '<a class="accion chica' + (reciente ? " sec" : "") + '" href="' + whatsapp(c, mensajePara(c)) + '" target="_blank" rel="noopener" data-contactar="' + c.codigo + '">' + (reciente ? "Escribir de nuevo" : "Escribirle") + "</a>";
+      return '<div class="fila" data-codigo="' + c.codigo + '"><span class="quien"><b>' + e(c.nombre) + "</b><span>" + e(abajo) + '</span></span><span class="lado-der">' + boton + "</span></div>";
+    }).join("") : vacio(todos.length ? "Nadie lleva más de " + dias + " días sin venir. Bien ahí." : "Cuando haya clientes, acá aparecen los que dejaron de venir.");
+    const msj = $("#mensaje");
+    if (document.activeElement !== msj) msj.value = plantilla();
+    const mes = Date.now() - 30 * DIA, escritos = todos.filter((c) => c.contactado && dt(c.contactado) >= mes), vueltos = escritos.filter(volvio);
+    $("#campana").innerHTML = escritos.length
+      ? "<span>Les escribiste a <b>" + escritos.length + "</b> en 30 días</span><span>Volvieron <b>" + vueltos.length + "</b> (" + Math.round((vueltos.length / escritos.length) * 100) + " %)</span>"
+      : "<span>Cuando les escribas desde acá, el panel cuenta cuántos volvieron después del mensaje.</span>";
+  }
+
+  function pintarClub(todos) {
+    const M = K.membresia;
+    const socios = todos.filter((c) => c.socio).sort((a, b) => (T.alDia(a) - T.alDia(b)) || dt(a.socio.pagoHasta) - dt(b.socio.pagoHasta));
+    const alDia = socios.filter(T.alDia), vencidos = socios.length - alDia.length;
+    const mes = Date.now() - 30 * DIA;
+    const prom = (l) => l.length ? (l.reduce((n, c) => n + visitasEn(c, mes).length, 0) / l.length).toFixed(1).replace(".", ",") : "–";
+    $("#cifras-club").innerHTML = "<div><b>" + T.pesos(alDia.length * M.precio) + "</b><span>fijos por mes</span></div>" +
+      "<div><b>" + alDia.length + "</b><span>socios al día</span></div>" +
+      '<div class="' + (vencidos ? "atiende" : "") + '"><b>' + vencidos + "</b><span>cuotas vencidas</span></div>" +
+      "<div><b>" + prom(alDia) + " / " + prom(todos.filter((c) => !c.socio && reales(c).length)) + "</b><span>cafés por mes: socios / resto</span></div>";
+    $("#club-detalle").textContent = M.nombre + " · " + T.pesos(M.precio) + " por mes";
+    $("#lista-club").innerHTML = socios.length ? socios.map((c) => fila(c,
+      T.alDia(c) ? '<span class="marca">Cobro ' + T.cuando(c.socio.pagoHasta) + "</span>" : '<button class="accion chica" type="button" data-cobrar="' + c.codigo + '">Registrar pago</button>',
+      T.alDia(c) ? "Socio desde " + T.cuando(c.socio.desde) + " · " + visitasEn(c, mes).length + " cafés en 30 días" : "Cuota vencida " + T.haceCuanto(Math.floor((Date.now() - dt(c.socio.pagoHasta)) / DIA)))).join("")
+      : vacio("Todavía no hay socios. Se suman desde su tarjeta o desde la ficha de cada cliente.");
+  }
+
+  function pintarLocalesVista(todos) {
+    const ahora = Date.now(), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    $("#locales-g").innerHTML = (SUCS.length ? SUCS : [{ id: "", nombre: K.nombre }]).map((s) => {
+      const v = []; const unicos = new Set();
+      todos.forEach((c) => reales(c).forEach((x) => { if (!s.id || x.suc === s.id) { v.push(x); if (ahora - dt(x.fecha) < 30 * DIA) unicos.add(c.codigo); } }));
+      const cuenta = (d) => v.filter((x) => ahora - dt(x.fecha) < d * DIA).length;
+      return '<section class="sup local-c"><h3>' + e(s.nombre) + "</h3><dl>" +
+        "<div><dt>Hoy</dt><dd>" + v.filter((x) => dt(x.fecha) >= hoy.getTime()).length + "</dd></div>" +
+        "<div><dt>Últimos 7 días</dt><dd>" + cuenta(7) + "</dd></div>" +
+        "<div><dt>Últimos 30 días</dt><dd>" + cuenta(30) + "</dd></div>" +
+        "<div><dt>Clientes distintos (30 días)</dt><dd>" + unicos.size + "</dd></div></dl></section>";
+    }).join("");
+    // Horas pico: de 7 a 22, en el local elegido.
+    const horas = new Array(16).fill(0);
+    todos.forEach((c) => reales(c).forEach((x) => {
+      if (local && x.suc !== local) return;
+      const h = new Date(x.fecha).getHours();
+      if (h >= 7 && h <= 22) horas[h - 7]++;
+    }));
+    const max = Math.max(1, ...horas), pico = horas.indexOf(Math.max(...horas));
+    $("#horas-de").textContent = local ? nombreLocal(local) : "todos los locales";
+    $("#horas").innerHTML = horas.map((n, i) => '<i style="--p:' + (n / max).toFixed(3) + '" class="' + (n && i === pico ? "pico" : "") + '" title="' + (i + 7) + " h: " + n + ' sellos"></i>').join("");
+    $("#horas-ejes").innerHTML = horas.map((_, i) => "<span>" + (i % 3 === 0 ? i + 7 : "") + "</span>").join("");
+    // Retorno: de los que tomaron café en 30 días, cuántos volvieron.
+    const mes = ahora - 30 * DIA, activos = todos.filter((c) => visitasEn(c, mes).length);
+    const dos = activos.filter((c) => reales(c).length >= 2).length, cuatro = activos.filter((c) => visitasEn(c, mes).length >= 4).length;
+    const pct = (n) => (activos.length ? n / activos.length : 0);
+    $("#retorno").innerHTML = activos.length ? [
+      ["Volvieron", dos, pct(dos)], ["4 cafés o más", cuatro, pct(cuatro)], ["Un solo café", activos.length - dos, pct(activos.length - dos)]].map(([t, n, p]) =>
+      '<div class="barra-f"><span>' + t + '</span><i style="--p:' + p.toFixed(3) + '"></i><b>' + Math.round(p * 100) + " %</b></div>").join("") +
+      '<p class="ayuda" style="margin:2px 0 0">' + activos.length + " clientes tomaron café en los últimos 30 días.</p>"
+      : vacio("Con los primeros sellos aparece cuántos clientes vuelven.");
+  }
+
+  /* ── Buscador ───────────────────────────────────────── */
+  function pintarResultados() {
+    const caja = $("#resultados");
+    if (!texto.trim() || vista === "clientes") { caja.hidden = true; return; }
+    const lista = T.buscar(texto).slice(0, 7);
+    caja.hidden = false;
+    caja.innerHTML = lista.length ? lista.map((c) => fila(c, (estadoDe(c) || "") + puntitos(c))).join("")
+      : '<p class="vacio">Nadie con «' + e(texto) + '». <button class="enlace-p" type="button" data-abrir="nuevo">Crear tarjeta nueva</button></p>';
+  }
+  $("#buscar").addEventListener("input", (ev) => { texto = ev.target.value; vista === "clientes" ? pintar() : pintarResultados(); });
+  $("#buscar").addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") { texto = ""; ev.target.value = ""; pintarResultados(); }
+    if (ev.key === "Enter") { const l = T.buscar(texto); if (l.length) abrirFicha(l[0].codigo); }
+  });
+  document.addEventListener("click", (ev) => { if (!ev.target.closest(".buscador")) $("#resultados").hidden = true; });
+  $("#buscar").addEventListener("focus", pintarResultados);
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { ev.preventDefault(); $("#buscar").focus(); }
+  });
+
+  /* ── Ficha del cliente ──────────────────────────────── */
+  const ficha = $("#ficha");
+  function abrirFicha(codigo) { elegido = codigo; $("#resultados").hidden = true; pintarFicha(); }
+  function pintarFicha() {
+    const c = elegido ? T.porCodigo(elegido) : null;
+    if (!c) { if (ficha.open) ficha.close(); return; }
+    // Si está escribiendo una nota o un dato, no se repinta encima.
+    if (ficha.open && ficha.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    const n = T.sellosDe(c).length, d = T.descuentoAhora(c), p = T.proximo(c), f = frecuencia(c);
+    let prog = "";
+    for (let i = 0; i < K.sellos; i++) { const h = T.hitoEn(i + 1); prog += '<i class="' + (h ? "meta " : "") + (i < n ? "on" : "") + '">' + (i < n ? "" : h ? (h.pct >= 100 ? "✓" : "%") : "") + "</i>"; }
+    const ult = c.visitas.slice().reverse().slice(0, 15);
+    const M = K.membresia;
+    const html =
+      '<header class="ficha-cab"><div><h2 id="ficha-nombre">' + e(c.nombre) + "</h2><p>Tarjeta n.º " + c.codigo + " · desde " + new Date(c.alta).toLocaleDateString("es-AR", { month: "long", year: "numeric" }) + "</p></div>" +
+      '<button class="cerrar" type="button" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>' +
+      '<section class="ficha-sec"><div class="progreso" role="img" aria-label="' + n + " de " + K.sellos + ' sellos">' + prog + "</div>" +
+      (d ? '<p class="premio-aviso">' + (d >= 100 ? "Este café es gratis" : "Este café tiene " + d + "% de descuento") + "</p>"
+         : '<p class="ayuda" style="margin:0 0 12px">' + n + " de " + K.sellos + " · le faltan " + p.faltan + " para su " + T.premio(p.pct) + "</p>") +
+      (c.regalo > 0 ? '<p class="ayuda" style="margin:0 0 12px">Tiene ' + c.regalo + (c.regalo === 1 ? " sello" : " sellos") + " de regalo que se suma con su próximo café.</p>" : "") +
+      '<div class="ficha-acciones"><button class="accion" type="button" data-f="sumar">Sumar sello' + (local ? " en " + e(nombreLocal(local)) : "") + "</button>" +
+      (c.tel ? '<a class="accion sec" href="' + whatsapp(c, "Hola " + primerNombre(c) + "! ") + '" target="_blank" rel="noopener">WhatsApp</a>' : '<button class="accion sec" type="button" data-f="editar-tel">Cargar celular</button>') +
+      '<button class="accion sec" type="button" data-f="deshacer"' + (reales(c).length ? "" : " disabled") + ">Deshacer último</button></div></section>" +
+      '<section class="ficha-sec"><h3>Cómo viene</h3><dl class="datos-g">' +
+      "<div><dt>Cafés en total</dt><dd>" + reales(c).length + "</dd></div>" +
+      "<div><dt>Viene cada</dt><dd>" + (f ? f + (f === 1 ? " día" : " días") : "–") + "</dd></div>" +
+      "<div><dt>Último café</dt><dd>" + (reales(c).length ? T.haceCuanto(T.diasSin(c)) : "–") + "</dd></div>" +
+      "<div><dt>Local habitual</dt><dd>" + (e(habitual(c)) || "–") + "</dd></div>" +
+      "<div><dt>Premios usados</dt><dd>" + canjes(c) + "</dd></div>" +
+      "<div><dt>Tarjetas completas</dt><dd>" + Math.floor(c.visitas.length / K.sellos) + "</dd></div>" +
+      "<div><dt>Amigos que trajo</dt><dd>" + T.invitados(c.codigo) + "</dd></div>" +
+      "<div><dt>Lo invitó</dt><dd>" + (c.ref && T.porCodigo(c.ref) ? e(T.porCodigo(c.ref).nombre) : "–") + "</dd></div></dl></section>" +
+      '<section class="ficha-sec"><h3>Datos</h3>' +
+      '<div class="campo-p"><label for="f-tel">Celular</label><input id="f-tel" type="tel" inputmode="tel" value="' + e(c.tel || "") + '" data-campo="tel"></div>' +
+      '<div class="campo-p"><label for="f-notas">Notas</label><textarea id="f-notas" maxlength="280" placeholder="Qué toma, alergias, cómo le gusta" data-campo="notas">' + e(c.notas || "") + "</textarea></div>" +
+      '<div class="campo-p"><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" maxlength="60" value="' + e(c.nombre) + '" data-campo="nombre"></div></section>' +
+      (M ? '<section class="ficha-sec"><h3>' + e(M.nombre) + "</h3>" + (!c.socio ? '<p class="ayuda" style="margin:0 0 10px">No es socio.</p><button class="accion sec chica" type="button" data-f="socio">Hacerlo socio</button>'
+        : T.alDia(c) ? '<p class="ayuda" style="margin:0 0 10px">Socio desde ' + T.cuando(c.socio.desde) + " · próximo cobro " + T.cuando(c.socio.pagoHasta) + '</p><button class="enlace-p" type="button" data-f="baja">Darlo de baja</button>'
+        : '<p class="premio-aviso">Cuota vencida</p><button class="accion chica" type="button" data-f="cobrar">Registrar pago</button>') + "</section>" : "") +
+      '<section class="ficha-sec" style="border-bottom:0"><h3>Últimos cafés</h3>' + (ult.length ? '<ul class="historial">' + ult.map((v) => {
+        const t = new Date(v.fecha);
+        return "<li><time>" + t.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" }) + " " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + "</time><span>" +
+          (v.suc ? e(nombreLocal(v.suc)) : "") + " · " + (v.origen === "nfc" ? "NFC" : v.origen === "regalo" ? "regalo" : "caja") + "</span><span>" + (v.descuento ? '<span class="marca atiende">' + T.corto(v.descuento) + "</span>" : "") + "</span></li>";
+      }).join("") + "</ul>" : '<p class="ayuda" style="margin:0">Todavía sin cafés.</p>') + "</section>";
+    const caja = $("#ficha-in");
+    if (caja.dataset.v !== html) { const y = caja.scrollTop; caja.dataset.v = html; caja.innerHTML = html; caja.scrollTop = y; }
+    if (!ficha.open) ficha.showModal();
+  }
+  ficha.addEventListener("close", () => { elegido = ""; $("#ficha-in").dataset.v = ""; });
+  ficha.addEventListener("click", (ev) => { if (ev.target === ficha) ficha.close(); });
+  // Los datos se guardan al salir del campo.
+  ficha.addEventListener("change", (ev) => {
+    const campo = ev.target.dataset && ev.target.dataset.campo;
+    if (!campo || !elegido) return;
+    T.editar(elegido, { [campo]: ev.target.value });
+    avisar("Guardado.");
+  });
+  ficha.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-f]");
+    if (!b || !elegido) return;
+    const c = T.porCodigo(elegido), nom = primerNombre(c), a = b.dataset.f;
+    if (a === "sumar") {
+      const r = T.sumar(c.codigo, "panel", local);
+      avisar(r.descuento ? "Sello " + r.numero + " para " + nom + ": " + (r.descuento >= 100 ? "café gratis." : r.descuento + "% de descuento.") : "Sello " + r.numero + " de " + K.sellos + " para " + nom + ".");
+    } else if (a === "deshacer") {
+      if (T.deshacer(c.codigo).ok) avisar("Se quitó el último sello de " + nom + ".");
+    } else if (a === "editar-tel") {
+      $("#f-tel").focus();
+    } else if (a === "socio") {
+      if (T.altaSocio(c.codigo).ok) avisar(nom + " ya es socio.");
+    } else if (a === "baja") {
+      if (confirm("¿Dar de baja a " + c.nombre + " del club?") && T.bajaSocio(c.codigo).ok) avisar(nom + " dejó de ser socio.");
+    } else if (a === "cobrar") {
+      if (T.cobrarCuota(c.codigo).ok) avisar("Cuota de " + nom + " registrada.");
+    }
+  });
+
+  /* ── Navegación y acciones ──────────────────────────── */
+  $("#menu").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-vista]");
+    if (!b) return;
+    vista = b.dataset.vista; guardar("vista", vista);
+    pintar(); window.scrollTo({ top: 0 });
+  });
+  const cambiarLocal = (ev) => { local = ev.target.value; guardar("miLocal", local || "todos"); pintar(); };
+  $("#local").addEventListener("change", cambiarLocal);
+  $("#local-cel").addEventListener("change", cambiarLocal);
+  $("#segmentos").addEventListener("click", (ev) => { const b = ev.target.closest("[data-seg]"); if (b) { segmento = b.dataset.seg; pintar(); } });
+  $("#orden").addEventListener("change", pintar);
+  $("#dias").addEventListener("click", (ev) => { const b = ev.target.closest("[data-dias]"); if (b) { dias = Number(b.dataset.dias); guardar("diasVolver", String(dias)); pintar(); } });
+  $("#mensaje").addEventListener("change", (ev) => { guardar("mensaje", ev.target.value.trim() === MENSAJE ? "" : ev.target.value.trim()); pintar(); });
+  document.addEventListener("click", (ev) => {
+    const w = ev.target.closest("[data-contactar]");
+    if (w) { T.contactar(w.dataset.contactar); return; }
+    const cob = ev.target.closest("[data-cobrar]");
+    if (cob) { if (T.cobrarCuota(cob.dataset.cobrar).ok) avisar("Cuota registrada."); return; }
+    const f = ev.target.closest("[data-codigo]");
+    if (f && !ev.target.closest("a, [data-cobrar], [data-contactar], [data-abrir]")) { abrirFicha(f.dataset.codigo); return; }
+    const ab = ev.target.closest("[data-abrir]");
+    if (ab) abrir(ab.dataset.abrir);
+    const ce = ev.target.closest("[data-cerrar]");
+    if (ce) ce.closest("dialog").close();
+  });
+  $("#tabla-clientes").addEventListener("keydown", (ev) => { const f = ev.target.closest("tr[data-codigo]"); if (f && ev.key === "Enter") abrirFicha(f.dataset.codigo); });
+
+  function abrir(cual) {
+    if (cual === "nuevo") {
+      $("#form-nuevo").reset();
+      if (/^\d{6,}$/.test(texto.replace(/\D/g, "")) && !/[a-z]/i.test(texto)) $("#n-tel").value = texto; else if (texto) $("#n-nombre").value = texto;
+      $("#hoja-nuevo").showModal(); $("#n-nombre").focus();
+    } else if (cual === "nfc") {
+      const lista = [{ id: "", nombre: K.nombre }]; // un solo enlace por café; por local, más adelante
+      $("#nfc-locales").innerHTML = lista.map((x) => "<li><b>" + e(x.nombre) + '</b><span class="enlace-nfc">' + e(enlaceNfc(x.id)) +
+        '</span><button class="enlace-p" type="button" data-copiar="' + x.id + '">Copiar</button></li>').join("");
+      $("#hoja-nfc").showModal();
+    }
+  }
+  const enlaceNfc = (id) => new URL("sello.html" + (id ? "?s=" + id : ""), location.href).href;
+  $("#nfc-locales").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-copiar]");
+    if (!b) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(enlaceNfc(b.dataset.copiar)).then(() => avisar("Enlace copiado."), () => avisar("No se pudo copiar: seleccionalo a mano."));
+  });
+  $("#form-nuevo").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const nombre = $("#n-nombre").value.trim();
+    if (!nombre) return;
+    const c = T.crear({ nombre, tel: $("#n-tel").value });
+    if ($("#n-sello").checked) T.sumar(c.codigo, "panel", local);
+    $("#hoja-nuevo").close();
+    texto = ""; $("#buscar").value = "";
+    abrirFicha(c.codigo);
+    avisar("Tarjeta n.º " + c.codigo + " creada para " + primerNombre(c) + ".");
+  });
+
+  // Exportar clientes a una planilla.
+  $("#exportar").addEventListener("click", () => {
+    const col = ["Número", "Nombre", "Celular", "Alta", "Cafés", "Sellos en la tarjeta", "Último café", "Local habitual", "Socio", "Notas"];
+    const filas = T.clientes().map((c) => [c.codigo, c.nombre, c.tel || "", c.alta.slice(0, 10), reales(c).length, T.sellosDe(c).length,
+      reales(c).length ? T.ultima(c).slice(0, 10) : "", habitual(c), c.socio ? (T.alDia(c) ? "al día" : "vencida") : "", c.notas || ""]);
+    if (!K.membresia) { col.splice(8, 1); filas.forEach((f) => f.splice(8, 1)); }
+    const csv = [col].concat(filas).map((f) => f.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = K.id + "-clientes.csv"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  let reloj;
+  function avisar(m) { const a = $("#aviso"); a.textContent = m; a.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => a.classList.remove("ver"), 3000); }
+
+  /* Ingreso */
+  $("#pin-pista").textContent = K.pinDemo;
+  function entrar() {
+    $("#pin").hidden = true; $("#app").hidden = false;
+    vista = ({ hoy: 1, clientes: 1, volver: 1, club: K.membresia ? 1 : 0, locales: 1 })[leer("vista")] ? leer("vista") : "hoy";
+    if (url.get("c")) elegido = url.get("c");
+    pintar();
+  }
+  $("#form-pin").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const campo = $("#pin-valor");
+    if (campo.value === K.pinDemo) { sesion.set(); entrar(); return; }
+    campo.value = ""; const f = $("#form-pin"); f.classList.remove("mal"); void f.offsetWidth; f.classList.add("mal"); campo.focus();
+  });
+  window.addEventListener("tarjeta:cambio", pintar);
+  if (sesion.get() || url.get("demo") === "1") entrar();
+})();
+</script>
+</body>
+</html>
