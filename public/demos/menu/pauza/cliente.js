@@ -70,7 +70,7 @@ function pintarEstado() { const ps = misPedidos().filter(p => p.estado !== 'entr
   for (const q of misPedidos()) { const et = etapa(q); if (vistos.etapa[q.id] != null && et === 2 && vistos.etapa[q.id] < 2) aviso(q.rapido ? `Ya te llevan ${q.items[0].id === 'panera' ? 'el pan' : 'el agua'}` : `${q.items[0].nombre} ya sale para tu mesa`, 'olla'); vistos.etapa[q.id] = et; }
   for (const l of misLlamados()) { if (vistos.llamado[l.id] === false && l.atendido) aviso(l.tipo === 'cuenta' ? 'El mozo ya va con la cuenta' : l.tipo === 'mozo' ? 'El mozo ya va a tu mesa' : `Ya te llevan ${l.tipo === 'azucar' ? 'el azúcar' : 'las servilletas'}`, 'mozo'); vistos.llamado[l.id] = !!l.atendido; } }
 // sin la pantalla de cocina abierta, la demo avanza sola: el pedido sale al minuto y el mozo "va" a los 20 s
-setInterval(() => { const ahora = Date.now(), ps = misPedidos().filter(p => p.estado === 'cocina' && ahora - p.creado > (p.rapido ? 25000 : 60000)), ll = misLlamados().filter(l => !l.atendido && ahora - l.ts > 20000);
+setInterval(() => { const ahora = Date.now(), ps = misPedidos().filter(p => p.estado === 'cocina' && ahora - p.creado > Infinity), ll = misLlamados().filter(l => !l.atendido && ahora - l.ts > Infinity);
   if (ps.length || ll.length) guardar(s => { s.pedidos.forEach(p => { if (ps.some(v => v.id === p.id)) { p.estado = 'listo'; p.listoEn = ahora; } }); s.llamados.forEach(l => { if (ll.some(v => v.id === l.id)) l.atendido = true; }); });
   pintarEstado(); if (hojaAbierta('seguir')) hojaSeguimiento(true); if (hojaAbierta('rapidos')) hojaRapidos(true); }, 2000);
 
