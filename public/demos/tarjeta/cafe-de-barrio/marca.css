@@ -1,0 +1,80 @@
+/* Café de Barrio: cemento oscuro, el cartel celeste con forma de vaso y la serif gorda del logo, en minúscula. */
+:root{
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Montserrat",system-ui,sans-serif;
+  --cemento:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body{font-family:var(--sans);font-size:17px;background:var(--carbon) var(--cemento)}
+
+/* Títulos: la serif blanda del logo, en minúscula */
+h1,h2,h3,.btn,.renglon b,.numero,.ticket b,.hito-caja b,.notif i,.timbre,.hueco,.socio b,.cuota .monto b,.club-precio b,.movs b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72}
+h1,h2,h3{font-weight:900;text-transform:lowercase;letter-spacing:-.012em;line-height:1}
+.estado h1{font-size:clamp(2.3rem,11vw,3.1rem);text-shadow:none}
+.estado p{font-size:1.08rem}
+.estado em{color:var(--caramelo);font-weight:700}
+.rotulo,.ticket span,.hito-caja small,.barra p,.planilla .fecha,.cuota .rotulo{font-family:var(--sans);font-weight:600;letter-spacing:.12em}
+
+/* Botones: celeste del cartel, rectos y con la letra del logo */
+.btn{border-radius:12px;background:var(--acento);font-weight:800;font-size:1.32rem;text-transform:lowercase;letter-spacing:0;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 26px -10px rgba(168,232,250,.55)}
+.btn.linea{border:1.5px solid rgba(245,242,236,.55);font-size:1.12rem;font-weight:800;box-shadow:none}
+.btn.chico{font-size:1.05rem}
+input[type=text],input[type=tel],input[type=search],input[type=password]{border-radius:10px;font-family:var(--sans)}
+
+/* El logo: sólo blanco y negro, como en su perfil */
+.logo{font:inherit;transform:none;line-height:1;display:block}
+.logo .cartel{position:relative;display:block;width:var(--ancho,250px);aspect-ratio:25/17;margin:0 auto}
+.cartel-vaso{position:absolute;right:0;top:0;width:66%;height:100%;overflow:visible}
+.cartel-vaso .luz{fill:none;stroke:#fff;stroke-width:2.6;stroke-linejoin:round}
+.cartel-vaso .trazo{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.logo span.cartel{border:0;padding:0;margin-top:0}
+.cartel img{position:absolute;height:auto}
+/* La placa, en el color del fondo, corta la línea del vaso detrás de las letras */
+.cartel .placa{position:absolute;left:-4%;top:33%;width:94%;aspect-ratio:348/167;background:var(--carbon);
+  -webkit-mask:url(cartel-placa.png) center/100% 100% no-repeat;mask:url(cartel-placa.png) center/100% 100% no-repeat}
+.cartel .letras{left:2.5%;top:42.5%;width:81%}
+.cartel{animation:aparece .7s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.barra .logo .cartel{--ancho:132px}
+.saludo{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 30;font-weight:700;font-size:1.2rem;color:var(--crema-2);text-transform:lowercase}
+
+/* La tarjeta: papel blanco de vaso, tinta negra y los premios en caramelo */
+.escena::after{opacity:.6}
+.papel{border-radius:16px;background:#F7F4EE;padding:26px 18px 22px;box-shadow:0 1px 0 #CFC8BC,0 22px 40px -8px rgba(0,0,0,.7)}
+.papel::before{content:"10 cafés · el último, gratis";display:block;margin:-6px 0 16px;font:700 .66rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#8A817A}
+.hueco{border:2px dashed rgba(18,16,17,.28);color:rgba(18,16,17,.45);font-weight:800;font-size:1.05rem}
+.hueco.premio{border:2px solid #C98A4E;background:rgba(232,177,123,.18);color:#8E5320;font-size:.98rem;letter-spacing:-.02em}
+.hueco.premio.gratis{font-size:.8rem}
+.sello{color:#121011}
+.sello.hito{color:var(--caramelo)}
+
+.hito-caja{border-radius:12px}
+.hito-caja b{font-weight:900;font-size:1.9rem}
+.hito-caja.sigue{border-color:var(--caramelo)}
+.hito-caja.sigue b{color:var(--caramelo)}
+.club{border-radius:14px;border-color:#4a4647}
+.club h2{font-size:1.7rem}
+.club-precio b{color:var(--caramelo)}
+.notif i{border-radius:12px;font-weight:900}
+.hoja{border-radius:18px;background:#F7F4EE}
+.hoja h2{font-size:1.9rem}
+.sucursales h2{font-size:1.35rem}
+.sucursales a{border-radius:12px;background:rgba(255,255,255,.03)}
+
+/* Panel */
+.planilla,.ticket{background:#F7F4EE;border-radius:14px}
+.planilla h2{font-size:1.9rem}
+.renglon b{font-weight:800;font-size:1.2rem;text-transform:none;letter-spacing:0}
+.marcas i.meta{border-color:#C98A4E}
+.marcas i.meta.on,.puntos i.meta.on{background:#C98A4E;border-color:#C98A4E}
+.timbre{color:#8E5320;border-radius:6px;text-transform:lowercase;letter-spacing:0;font-weight:800}
+.planilla .pestana[aria-selected=true],.local[aria-pressed=true]{font-weight:700}
+.por-local{background:var(--panel)}
+.por-local h2{font-size:1.4rem}
+.por-local .rotulo{margin:6px 0 14px}
+.ticket div:last-child b{color:#B9733A}
+.socio b,.movs b{font-weight:800;font-size:1.15rem;text-transform:none;letter-spacing:0}
+.cuota .monto b{font-weight:900;color:var(--caramelo)}
+.cuota{border-radius:14px}
+.firma a{color:var(--acento)}
+
+@media (prefers-reduced-motion:reduce){.cartel{animation:none}}

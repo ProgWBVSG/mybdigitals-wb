@@ -1,0 +1,90 @@
+/* CHEZ: la chapa blanca acanalada de la fachada, oliva, madera clara en listones y baldosa calcárea gris.
+   "Chez" es "en casa": tarjeta clara, tranquila, con el vapor del logo vivo. */
+:root{
+  --sans:"Montserrat",system-ui,sans-serif;
+  --script:"Sacramento",cursive;
+  --chapa:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 7px,rgba(0,0,0,.028) 9px 13px,rgba(255,255,255,.75) 15px 22px);
+  --calcarea:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23A9A493' stroke-width='1.2'%3E%3Cpath d='M24 4 44 24 24 44 4 24z'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3Cpath d='M0 0h12a12 12 0 0 1-12 12zM48 0H36a12 12 0 0 0 12 12zM0 48h12a12 12 0 0 0-12-12zM48 48H36a12 12 0 0 1 12-12z'/%3E%3C/g%3E%3C/svg%3E");
+}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--chapa),var(--carbon)}
+
+/* Títulos: la sans geométrica ancha del cartel */
+h1,h2,h3,.btn,.renglon b,.numero,.ticket b,.hito-caja b,.notif i,.timbre,.hueco,.socio b,.cuota .monto b,.club-precio b,.movs b{font-family:var(--sans)}
+h1,h2,h3{font-weight:600;text-transform:uppercase;letter-spacing:.08em;line-height:1.08}
+.estado h1{font-size:clamp(1.7rem,8vw,2.2rem);text-shadow:none;letter-spacing:.06em}
+.estado p{font-size:1.05rem}
+.estado em{color:var(--acento);font-weight:700}
+.rotulo,.ticket span,.hito-caja small,.barra p,.planilla .fecha,.cuota .rotulo{font-family:var(--sans);font-weight:600;letter-spacing:.16em}
+
+.btn{border-radius:4px;background:var(--acento);font-weight:600;font-size:1.02rem;letter-spacing:.16em;box-shadow:0 10px 22px -12px rgba(94,89,38,.7)}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta);font-size:.95rem;font-weight:600}
+.btn.chico{font-size:.9rem}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:#fff}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{border-radius:4px;font-family:var(--sans);background:#fff;color:var(--tinta);border-color:var(--linea)}
+
+/* Logo */
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.chez{position:relative;display:block;width:300px;height:150px;margin:24px auto 0;text-align:left}
+.chez b{position:absolute;left:30px;top:40px;font:600 74px/1 var(--sans);letter-spacing:.07em;color:var(--tinta)}
+.chez i{position:absolute;left:112px;top:112px;font:400 36px/1 var(--script);font-style:normal;color:var(--tinta);white-space:nowrap}
+.chez-vapor{position:absolute;left:14px;top:-10px;width:28px;height:60px;overflow:visible}
+.chez-vapor path{fill:none;stroke:var(--tinta);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:110;animation:vapor 3.6s ease-in-out infinite}
+@keyframes vapor{0%{stroke-dashoffset:110;opacity:0}15%{opacity:1}55%{stroke-dashoffset:0;opacity:1}85%,100%{stroke-dashoffset:-110;opacity:0}}
+.chez-arco{position:absolute;left:192px;top:-22px;width:126px;height:126px;overflow:visible}
+.chez-arco .banda{fill:none;stroke:var(--oliva);stroke-width:15;stroke-linecap:butt}
+.chez-arco text{font:600 8.2px var(--sans);fill:#fff;letter-spacing:.06em}
+.logo span.chez{border:0;padding:0;margin-top:0}
+.barra .logo .chez{zoom:.5}
+.saludo{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-top:18px}
+
+/* La estantería: listones de madera clara como la barra */
+.escena::after{background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 2px,transparent 2px 16px),linear-gradient(rgba(255,255,255,.25),rgba(0,0,0,.06));
+  background-color:var(--madera);border-top:2px solid rgba(255,255,255,.6);box-shadow:0 12px 20px -6px rgba(60,50,30,.28)}
+
+/* La tarjeta: blanca con guarda de baldosa calcárea */
+.papel{border-radius:6px;background:#fff;padding:20px 16px 20px;border:12px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,var(--calcarea) border-box;background-color:#E7E3D8;
+  box-shadow:0 0 0 1px #D2CDBE,0 18px 30px -10px rgba(60,50,30,.4)}
+.papel::before{content:"10 cafés · el último, de la casa";display:block;margin:-4px 0 14px;font:600 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.hueco{border:1.5px dashed rgba(51,49,42,.32);color:rgba(51,49,42,.45);font-weight:600;font-size:.95rem}
+.hueco.premio{border:1.5px solid var(--oliva);background:rgba(163,154,90,.12);color:var(--acento-2);font-weight:700;font-size:.9rem}
+.hueco.premio.gratis{font-size:.74rem}
+.sello{color:var(--tinta);mix-blend-mode:multiply}
+.sello.hito{color:var(--oliva)}
+.sello.nuevo .vaporcito{stroke-dasharray:40;animation:vaporcito 1.4s .35s ease-out both}
+@keyframes vaporcito{from{stroke-dashoffset:40;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+
+.hito-caja{background:#fff;border:1px solid var(--linea);border-radius:6px}
+.hito-caja b{font-weight:600;font-size:1.6rem;color:var(--tinta)}
+.hito-caja.sigue{border:1.5px solid var(--acento)}
+.club{background:#fff;border:1px solid var(--linea);border-radius:6px}
+.club h2{font-size:1.25rem}
+.club-precio b{color:var(--acento);font-weight:600}
+.notif{background:#fff;box-shadow:0 14px 34px rgba(60,50,30,.3)}
+.notif i{border-radius:6px;font-weight:600}
+.hoja{border-radius:8px;background:#fff}
+.hoja h2{font-size:1.4rem}
+.numero{font-weight:600}
+dialog::backdrop{background:rgba(51,49,42,.55)}
+.aviso{background:var(--tinta);color:#fff}
+.sucursales a{border-radius:6px;background:rgba(255,255,255,.85)}
+.sucursales h2{font-size:1rem}
+.foco::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,0px),rgba(163,154,90,.12),transparent 70%)}
+
+/* Panel */
+.planilla,.ticket{background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--linea),0 16px 28px -14px rgba(60,50,30,.35)}
+.planilla h2{font-size:1.4rem}
+.renglon b{font-weight:600;font-size:1.05rem;text-transform:none;letter-spacing:.01em}
+.ticket b{font-weight:600}
+.marcas i.meta,.puntos i.meta{border-color:var(--oliva)}
+.marcas i.meta.on,.puntos i.meta.on{background:var(--oliva);border-color:var(--oliva)}
+.timbre{border-radius:3px;font-weight:600;font-size:.72rem;letter-spacing:.12em}
+.cuota,.por-local{background:#fff;border:1px solid var(--linea);border-radius:6px}
+.cuota .monto b{font-weight:600;color:var(--acento)}
+.socio b,.movs b{font-weight:600;font-size:1rem;text-transform:none;letter-spacing:0}
+.por-local h2{font-size:1rem}
+.local{color:var(--tinta);background:rgba(255,255,255,.8)}
+.firma a{color:var(--acento)}
+
+@media (max-width:380px){.chez{zoom:.86}}
+@media (prefers-reduced-motion:reduce){.chez-vapor path,.sello.nuevo .vaporcito{animation:none;stroke-dasharray:none}}
