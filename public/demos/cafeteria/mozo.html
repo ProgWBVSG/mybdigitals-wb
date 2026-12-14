@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17191D">
+<title>Café Barrio · Mozo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#17191D;--panel:#22262C;--linea:#333841;--txt:#F2EFE9;--gris:#A2A8B0;--ambar:#E0A93B;--verde:#7FB069}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:var(--fondo);color:var(--txt);font:400 16px/1.4 "Geist",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+.ic{display:block;flex:none}
+header{position:sticky;top:0;z-index:5;background:var(--fondo);border-bottom:1px solid var(--linea);padding:calc(12px + env(safe-area-inset-top)) 16px 0}
+header h1{font-size:18px;font-weight:700}
+header h1 small{display:block;font-size:13px;font-weight:500;color:var(--gris)}
+.tabs,.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{min-height:48px;padding:0 14px;font-weight:600;color:var(--gris);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--txt);border-color:var(--txt)}
+main{max-width:720px;margin:0 auto;padding:4px 16px}
+h2{font-size:15px;font-weight:700;margin:22px 0 10px}
+.card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;background:var(--panel);border:1px solid var(--linea);border-radius:12px}
+.card.llama{border-color:var(--ambar)}
+.card.listo{border-color:var(--verde)}
+.card .tx{flex:1;min-width:0}
+.card b{display:block;font-size:17px}
+.card span{display:block;font-size:14px;color:var(--gris)}
+.accion{flex:none;min-height:48px;padding:0 16px;border-radius:10px;font-weight:700;background:var(--ambar);color:#1A1408}
+.listo .accion{background:var(--verde);color:#0F1A0A}
+.vacio{padding:14px 0;color:var(--gris)}
+.mesa{display:flex;align-items:center;gap:12px;margin-top:16px}
+.mesa label{font-weight:600}
+.mesa input{width:96px;min-height:48px;text-align:center;font-size:20px;font-weight:700;background:var(--panel);border:1px solid var(--linea);border-radius:10px}
+.cats{margin-top:14px;padding-bottom:4px}
+.cats button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--linea);white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--txt);color:var(--fondo);font-weight:700}
+.prod{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--linea)}
+.prod .tx{flex:1;min-width:0}
+.prod span{display:block;font-size:13px;color:var(--gris)}
+.paso{width:44px;height:44px;border-radius:10px;border:1px solid var(--linea);font-size:22px;line-height:1}
+.prod output{min-width:24px;text-align:center;font-weight:800}
+.enviar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:688px;margin:0 auto;min-height:58px;border-radius:14px;background:var(--verde);color:#0F1A0A;font-weight:800;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.aviso{position:fixed;z-index:9;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translate(-50%,-160%);width:max-content;max-width:calc(100% - 24px);padding:12px 18px;border-radius:12px;background:var(--verde);color:#0F1A0A;font-weight:700;transition:transform .25s}
+.aviso.ve{transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1 id="titulo"></h1><div class="tabs" id="tabs" role="tablist"></div></header>
+<main id="vista"></main>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<script type="module">
+import { MARCA, CATS, CARTA, porId, pesos, esc, leer, guardar, alCambiar, hace, nuevoId, TXT_LLAMADO } from './datos.js';
+const $ = s => document.querySelector(s);
+let vista = 'salon', cat = CATS[0][0], mesa = '1';
+const pedido = {};
+let vistos = null;
+$('#titulo').innerHTML = `${esc(MARCA.nombre)}<small>Panel del mozo · <a href="./" target="_blank" style="color:inherit">ver la carta</a></small>`;
+function aviso(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('ve'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ve'), 2800); }
+const detalle = p => p.items.map(i => `${i.cant} ${esc(i.nombre)}${i.mods && i.mods.length ? ` (${esc(i.mods.join(', '))})` : ''}`).join(' · ');
+const cuantos = () => Object.values(pedido).reduce((a, n) => a + n, 0);
+
+function salon(s) {
+  const ll = s.llamados.filter(l => !l.atendido), listos = s.pedidos.filter(p => p.estado === 'listo'), coc = s.pedidos.filter(p => p.estado === 'cocina');
+  return `<h2>Te están llamando</h2>${ll.map(l => `<div class="card llama"><div class="tx"><b>Mesa ${esc(l.mesa)}</b><span>${TXT_LLAMADO[l.tipo] || 'Llama al mozo'}${l.total ? ' · ' + pesos(l.total) : ''} · ${hace(l.ts)}</span></div><button class="accion" data-voy="${l.id}">Ya fui</button></div>`).join('') || '<p class="vacio">Ninguna mesa te está llamando.</p>'}
+  <h2>Listo para llevar</h2>${listos.map(p => `<div class="card listo"><div class="tx"><b>Mesa ${esc(p.mesa)}</b><span>${detalle(p)}</span></div><button class="accion" data-entregado="${p.id}">Entregado</button></div>`).join('') || '<p class="vacio">Nada para retirar.</p>'}
+  <h2>En la cocina</h2>${coc.map(p => `<div class="card"><div class="tx"><b>Mesa ${esc(p.mesa)}</b><span>${detalle(p)} · ${hace(p.creado)}</span></div></div>`).join('') || '<p class="vacio">La cocina no tiene pedidos.</p>'}`;
+}
+function tomar(s) {
+  const n = cuantos();
+  return `<div class="mesa"><label for="mesa">Mesa</label><input id="mesa" inputmode="numeric" maxlength="3" value="${mesa}"></div>
+  <div class="cats">${CATS.map(([id, nom]) => `<button data-cat="${id}" aria-pressed="${id === cat}">${esc(nom)}</button>`).join('')}</div>
+  ${CARTA.filter(p => p.cat === cat && !p.oculto).map(p => { const ag = s.agotados[p.id]; return `<div class="prod"><div class="tx">${esc(p.nombre)}<span>${ag ? 'Hoy no hay' : p.precio == null ? 'Precio en el local' : pesos(p.precio)}</span></div>${ag ? '' : `${pedido[p.id] ? `<button class="paso" data-menos="${p.id}" aria-label="Sacar uno">−</button><output>${pedido[p.id]}</output>` : ''}<button class="paso" data-mas="${p.id}" aria-label="Sumar ${esc(p.nombre)}">+</button>`}</div>`; }).join('')}
+  ${n ? `<button class="enviar" data-enviar>Enviar ${n} a la cocina · mesa ${esc(mesa || '?')}</button>` : ''}`;
+}
+function pintar() {
+  if (document.activeElement && document.activeElement.id === 'mesa') return;
+  const s = leer(), pend = s.llamados.filter(l => !l.atendido).length + s.pedidos.filter(p => p.estado === 'listo').length;
+  const claves = [...s.llamados.filter(l => !l.atendido).map(l => ['l' + l.id, `Mesa ${l.mesa} ${(TXT_LLAMADO[l.tipo] || 'Llama al mozo').toLowerCase()}`]), ...s.pedidos.filter(p => p.estado === 'listo').map(p => ['p' + p.id, `Mesa ${p.mesa}: listo para llevar`])];
+  if (vistos) for (const [k, t] of claves) if (!vistos.has(k)) { aviso(t); navigator.vibrate?.(200); }
+  vistos = new Set(claves.map(c => c[0]));
+  $('#tabs').innerHTML = [['salon', `Salón${pend ? ` (${pend})` : ''}`], ['tomar', 'Tomar pedido']].map(([id, t]) => `<button role="tab" data-v="${id}" aria-selected="${vista === id}">${t}</button>`).join('');
+  $('#vista').innerHTML = vista === 'salon' ? salon(s) : tomar(s);
+}
+document.body.addEventListener('input', e => { if (e.target.id === 'mesa') { mesa = e.target.value.replace(/\D/g, ''); e.target.value = mesa; const b = $('[data-enviar]'); if (b) b.textContent = `Enviar ${cuantos()} a la cocina · mesa ${mesa || '?'}`; } });
+document.body.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.v) vista = d.v;
+  else if (d.cat) cat = d.cat;
+  else if (d.mas) pedido[d.mas] = (pedido[d.mas] || 0) + 1;
+  else if (d.menos) { if (--pedido[d.menos] <= 0) delete pedido[d.menos]; }
+  else if (d.voy) guardar(s => { const l = s.llamados.find(x => x.id === d.voy); if (l) l.atendido = true; });
+  else if (d.entregado) guardar(s => { const p = s.pedidos.find(x => x.id === d.entregado); if (p) p.estado = 'entregado'; });
+  else if (d.enviar !== undefined) {
+    if (!mesa) { aviso('Poné el número de mesa'); $('#mesa').focus(); return; }
+    const items = Object.entries(pedido).map(([id, cant]) => ({ id, cant, nombre: porId(id).nombre, mods: [], nota: '', precio: porId(id).precio || 0 }));
+    guardar(s => s.pedidos.push({ id: nuevoId(), sesion: 'mozo', mesa, items, total: items.reduce((a, i) => a + i.precio * i.cant, 0), estado: 'cocina', creado: Date.now() }));
+    for (const k in pedido) delete pedido[k];
+    vista = 'salon'; aviso(`Pedido de la mesa ${mesa} enviado`); scrollTo(0, 0);
+  }
+  document.activeElement?.blur();
+  pintar();
+});
+alCambiar(pintar); pintar(); setInterval(pintar, 15000);
+</script>
+</body>
+</html>

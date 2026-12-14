@@ -162,6 +162,8 @@ body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+.pedido-mesa{display:flex;align-items:center;gap:12px;font-weight:700;margin:4px 0 12px}
+.pedido-mesa input{width:96px;min-height:48px;text-align:center;font:inherit;font-size:1.2rem;background:transparent;color:inherit;border:2px solid currentColor;border-radius:var(--radio)}
 /* ---- Café de Barrio: cemento oscuro, blanco y negro, Fraunces gorda en minúscula + Montserrat ---- */
 :root{
   --f-titulo:"Fraunces",Georgia,serif; --f-texto:"Montserrat",system-ui,sans-serif;
@@ -552,9 +554,13 @@ function pintarDialogoPedido() {
         <b class="precio">${pl == null ? 'a confirmar' : plata(pl * l.n)}</b></li>`;
     }).join('')}</ul>
     <p class="pedido-total"><span>Total sin promos</span><b class="precio">${plata(t)}${faltan ? ' + a confirmar' : ''}</b></p>
-    <p class="pedido-nota">Las promos las aplica la caja. Este pedido queda sólo en tu celular.</p>
+    <p class="pedido-nota">Las promos las aplica la caja.</p>
+    <label class="pedido-mesa">Tu mesa <input id="mesa" inputmode="numeric" maxlength="3" value="${mesa}"></label>
     <div class="pedido-acciones">
-      <button type="button" class="boton" data-mostrar>Mostrar en la caja</button>
+      <button type="button" class="boton" data-enviar>Enviar a la cocina</button>
+      <button type="button" class="boton-sec" data-mostrar>Mostrar en la caja</button>
+      <button type="button" class="boton-texto" data-llamar="mozo">Llamar al mozo</button>
+      <button type="button" class="boton-texto" data-llamar="cuenta">Pedir la cuenta</button>
       ${wa ? `<a class="boton-sec" href="https://wa.me/${wa}?text=${encodeURIComponent(textoPedido())}" target="_blank" rel="noopener">${ICON.wa}<span>Enviar por WhatsApp</span></a>` : ''}
       <button type="button" class="boton-texto" data-vaciar>Vaciar pedido</button>
     </div>
@@ -569,6 +575,50 @@ function pintarDialogoPedido() {
   else $('.hoja-cerrar', dlg).focus();
 }
 function abrirPedido() { const dlg = $('#pedido'); dlg.classList.remove('mostrando'); pintarDialogoPedido(); abrirDialogo(dlg); $('.hoja-cerrar', dlg).focus(); }
+
+/* ---------- paneles del local (mozo, cocina, dueño) ---------- */
+// Demo: viajan por localStorage, así que sólo se ven en los paneles abiertos en este mismo navegador.
+const CLAVE_PANEL = D.local.slug.replace(/-/g, '') + '-demo-v1';
+let mesa = (new URLSearchParams(location.search).get('mesa') || '').replace(/\D/g, '').slice(0, 3);
+function leerPanel() {
+  let s; try { s = JSON.parse(localStorage.getItem(CLAVE_PANEL)); } catch {}
+  return { pedidos: [], llamados: [], agotados: {}, recomendado: '', clientes: [], resenas: [], promos: [], ...(s || {}) };
+}
+function guardarPanel(fn) {
+  const s = leerPanel(); fn(s);
+  try { localStorage.setItem(CLAVE_PANEL, JSON.stringify(s)); new BroadcastChannel(CLAVE_PANEL).postMessage(1); } catch {}
+}
+const nuevoId = () => Math.random().toString(36).slice(2, 9);
+function nombreCorto(p) {
+  const k = String(p.alias || '').split(' ')[0], pre = { alfajor: 'Alfajor', budin: 'Budín', cookie: 'Cookie' }[k];
+  return pre && !plegar(p.nombre).includes(k) ? `${pre} ${p.nombre}` : p.nombre;
+}
+function faltaMesa() {
+  if (mesa) return false;
+  avisar('Poné el número de tu mesa'); $('#mesa')?.focus(); return true;
+}
+function enviarACocina() {
+  if (faltaMesa()) return;
+  const items = pedido.map(l => ({ id: l.id, cant: l.n, nombre: nombreCorto(PROD.get(l.id)), mods: detalleLinea(l) ? [detalleLinea(l)] : [], nota: '', precio: precioLinea(l) || 0 }));
+  guardarPanel(s => s.pedidos.push({ id: nuevoId(), sesion: 'carta', mesa, items, total: totales().t, estado: 'cocina', creado: Date.now() }));
+  pedido = []; guardar(); cerrarDialogo($('#pedido')); pintarPedido();
+  avisar(`Pedido de la mesa ${mesa} enviado a la cocina`);
+}
+function llamar(tipo) {
+  if (faltaMesa()) return;
+  guardarPanel(s => s.llamados.push({ id: nuevoId(), sesion: 'carta', mesa, tipo, ts: Date.now(), atendido: false }));
+  avisar(tipo === 'cuenta' ? 'Pediste la cuenta' : 'El mozo ya fue avisado');
+}
+// lo que el dueño marca como agotado se ve en la carta
+function aplicarAgotados() {
+  const ag = leerPanel().agotados;
+  for (const li of $$('[data-p]')) {
+    const p = PROD.get(li.dataset.p); if (!p) continue;
+    if (p.fijo === undefined) p.fijo = p.disponible;
+    p.disponible = ag[p.id] ? false : p.fijo;
+    li.toggleAttribute('data-agotado', p.disponible === false);
+  }
+}
 
 /* ---------- avisos para lectores de pantalla ---------- */
 let tAviso;
@@ -590,11 +640,13 @@ document.getElementById('app').innerHTML = V.pagina(ctx) + (PEDIDO ? `
 
 tema(document.documentElement.dataset.tema || 'claro');
 pintarEstado(); setInterval(pintarEstado, 60000);
-jsonld(); aplicar(); espia(); pintarPedido();
+jsonld(); aplicar(); espia(); pintarPedido(); aplicarAgotados();
+addEventListener('storage', e => { if (e.key === CLAVE_PANEL) aplicarAgotados(); });
 V.despues?.(ctx);
 
 let tBusca;
 document.addEventListener('input', e => {
+  if (e.target.id === 'mesa') { mesa = e.target.value.replace(/\D/g, ''); e.target.value = mesa; }
   if (e.target.id === 'buscar') { clearTimeout(tBusca); tBusca = setTimeout(() => { st.q = e.target.value; aplicar(); }, 120); }
 });
 document.addEventListener('submit', e => { if (e.target.matches('[data-buscador]')) { e.preventDefault(); $('#buscar')?.blur(); } });
@@ -615,6 +667,8 @@ document.addEventListener('click', e => {
   else if (d.pedidoAbrir !== undefined) abrirPedido();
   else if (d.mas || d.menos) { const l = pedido.find(l => l.k === (d.mas || d.menos)); if (l) { l.n += d.mas ? 1 : -1; if (l.n <= 0) pedido.splice(pedido.indexOf(l), 1); } guardar(); pintarPedido(); }
   else if (d.vaciar !== undefined) { pedido = []; guardar(); pintarPedido(); avisar('Vaciaste el pedido'); }
+  else if (d.enviar !== undefined) enviarACocina();
+  else if (d.llamar) llamar(d.llamar);
   else if (d.mostrar !== undefined) { $('#pedido').classList.add('mostrando'); $('#pedido [data-volver]').focus(); }
   else if (d.volver !== undefined) { $('#pedido').classList.remove('mostrando'); $('#pedido [data-mostrar]').focus(); }
 });
