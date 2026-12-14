@@ -158,7 +158,8 @@
   const clientes = () => leer().clientes;
   const porCodigo = (codigo) => clientes().find((c) => c.codigo === String(codigo).padStart(4, "0")) || null;
   const sellosDe = (c) => c.visitas.slice(c.desde);
-  const ultima = (c) => (c.visitas.length ? c.visitas[c.visitas.length - 1].fecha : c.alta);
+  // Último café de verdad: un sello de regalo no es una visita.
+  const ultima = (c) => { const r = c.visitas.filter((v) => v.origen !== "regalo"); return r.length ? r[r.length - 1].fecha : c.alta; };
   const diasSin = (c) => Math.floor((Date.now() - new Date(ultima(c)).getTime()) / DIA);
 
   // Con la tarjeta completa, el próximo corte abre una tarjeta nueva.
@@ -187,7 +188,7 @@
     return Object.assign({ ok: true, cliente: c }, r);
   }
 
-  function crear({ nombre, tel, conSello }) {
+  function crear({ nombre, tel, conSello, ref }) {
     const estado = leer();
     const c = {
       codigo: codigoNuevo(),
@@ -195,6 +196,8 @@
       tel: String(tel || "").replace(/\D/g, "").slice(0, 15),
       alta: new Date().toISOString(), ciclo: 1, desde: 0, visitas: [],
     };
+    // Lo invitó un amigo: cuando tome su primer café, el amigo recibe un sello de regalo.
+    if (ref && estado.clientes.some((x) => x.codigo === String(ref))) c.ref = String(ref);
     if (conSello) c.visitas.push({ fecha: c.alta, descuento: 0, origen: "panel" });
     estado.sig += 1;
     estado.clientes.push(c);
@@ -205,7 +208,7 @@
 
   // origen: "panel" (lo suma el dueño) o "nfc" (el cliente acercó su celular a la tarjeta NFC).
   // suc: id del local donde se selló (cada local tiene su NFC y su caja).
-  const sumar = (codigo, origen, suc) => cambiar(codigo, (c) => {
+  const sumar0 = (codigo, origen, suc) => cambiar(codigo, (c) => {
     if (origen === "nfc" && c.visitas.length) {
       // Un solo sello por visita: evita que alguien sume varios acercando el celular de nuevo.
       const horas = (Date.now() - new Date(ultima(c)).getTime()) / 36e5;
@@ -217,11 +220,48 @@
     const v = { fecha: new Date().toISOString(), descuento: h ? h.pct : 0, origen: origen || "panel" };
     if (sucursal(suc)) v.suc = suc;
     c.visitas.push(v);
+    // Un sello de regalo guardado entra ahora, si no le pisa un premio.
+    if (c.regalo > 0 && origen !== "regalo" && regaloEntra(c)) { c.visitas.push({ fecha: v.fecha, descuento: 0, origen: "regalo" }); c.regalo -= 1; }
+    // Primer café del que vino invitado.
+    if (c.ref && !c.refPago && c.visitas.some((x) => x.origen !== "regalo")) { c.refPago = v.fecha; pagarRef = c.ref; }
     return { numero, descuento: h ? h.pct : 0 };
   });
+  let pagarRef = "";
+  const regaloEntra = (c) => sellosDe(c).length < CONFIG.sellos && !hitoEn(sellosDe(c).length + 1);
+  // El sello de regalo nunca cae en el lugar de un premio: si toca, espera al próximo café.
+  const regalar = (codigo) => cambiar(codigo, (c) => {
+    if (regaloEntra(c)) c.visitas.push({ fecha: new Date().toISOString(), descuento: 0, origen: "regalo" });
+    else c.regalo = (c.regalo || 0) + 1;
+  });
+  function sumar(codigo, origen, suc) {
+    pagarRef = "";
+    const r = sumar0(codigo, origen, suc);
+    if (r.ok && pagarRef) { const quien = pagarRef; pagarRef = ""; regalar(quien); }
+    return r;
+  }
+  // Cuántos amigos trajo (que ya tomaron su primer café).
+  const invitados = (codigo) => clientes().filter((x) => x.ref === codigo && x.refPago).length;
+
+  // Datos que carga el dueño: nombre, celular, notas ("flat white con leche de almendras") y cumpleaños ("MM-DD").
+  const CAMPOS = { nombre: 60, tel: 15, notas: 280, cumple: 5 };
+  const editar = (codigo, campos) => cambiar(codigo, (c) => {
+    Object.keys(CAMPOS).forEach((k) => {
+      if (campos[k] === undefined) return;
+      let v = String(campos[k]).trim().slice(0, CAMPOS[k]);
+      if (k === "tel") v = v.replace(/\D/g, "");
+      if (k === "cumple" && v && !/^\d{2}-\d{2}$/.test(v)) return;
+      if (k === "nombre" && !v) return;
+      c[k] = v;
+    });
+  });
+  // Anota que se le escribió para que vuelva: así se sabe si volvió por el mensaje.
+  const contactar = (codigo) => cambiar(codigo, (c) => { c.contactado = new Date().toISOString(); });
 
   const deshacer = (codigo) => cambiar(codigo, (c) => {
     if (!c.visitas.length) return { ok: false, motivo: "vacia" };
+    // Si el último café trajo un sello de regalo pegado, vuelve a quedar guardado.
+    const ult = c.visitas[c.visitas.length - 1], prev = c.visitas[c.visitas.length - 2];
+    if (ult.origen === "regalo" && prev && prev.origen !== "regalo" && prev.fecha === ult.fecha) { c.visitas.pop(); c.regalo = (c.regalo || 0) + 1; }
     c.visitas.pop();
     // Si el sello quitado había abierto una tarjeta nueva, volvemos a la anterior.
     if (c.ciclo > 1 && c.visitas.length === c.desde) { c.desde -= CONFIG.sellos; c.ciclo -= 1; }
@@ -355,6 +395,6 @@
 
   window.TARJETA = {
     CONFIG, guardado, listo, sucursal, localCercano, premio, corto, enLinea: () => enLinea, clientes, porCodigo, buscar, sellosDe, sellosVigentes, descuentoAhora, proximo, hitoEn, ultima, diasSin,
-    crear, sumar, deshacer, alDia, altaSocio, bajaSocio, cobrarCuota, pesos, resumen, movimientos, reiniciar, distanciaAlLocal, textoCerca, haceCuanto, cuando, esc, vestir, sello,
+    crear, sumar, invitados, deshacer, editar, contactar, alDia, altaSocio, bajaSocio, cobrarCuota, pesos, resumen, movimientos, reiniciar, distanciaAlLocal, textoCerca, haceCuanto, cuando, esc, vestir, sello,
   };
 })();

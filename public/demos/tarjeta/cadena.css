@@ -47,3 +47,23 @@
   .panel>.lado{grid-column:2;grid-row:1/4}
   .panel>div:last-child{grid-column:1!important;grid-row:2;align-self:start}
 }
+
+/* Tarjeta: los premios centrados, sin importar cuántos sean */
+.hitos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hitos .hito-caja{flex:0 1 150px}
+
+/* Tarjeta: invitar, cumpleaños y últimos cafés */
+.aviso-regalo{margin:16px 0 0;padding:12px 14px;border:1px solid var(--acento);border-radius:10px;font-weight:600;text-align:center;line-height:1.4}
+.extra{margin-top:26px;text-align:center}
+.extra h2{font-size:1.15rem;margin-bottom:4px}
+.extra>p{color:var(--gris);font-size:.92rem;margin:0 0 12px}
+.extra .nota{margin-top:10px}
+.fila-cumple{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px}
+.fila-cumple select{min-height:48px;border:1px solid var(--linea);border-radius:10px;background:transparent;color:inherit;font:inherit;padding:0 10px}
+.fila-cumple select option{color:#1C1B19}
+.fila-cumple .btn{margin:0;min-height:48px;padding:0 16px;width:auto}
+#mis-cafes ul{list-style:none;margin:8px 0 0;padding:0;text-align:left}
+#mis-cafes li{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:10px 2px;border-bottom:1px solid var(--linea);font-size:.92rem}
+#mis-cafes li:last-child{border-bottom:0}
+#mis-cafes li span:first-child{color:var(--gris)}
+#mis-cafes b{font-weight:600}

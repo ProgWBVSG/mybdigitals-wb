@@ -1,4 +1,4 @@
-/* Café de Barrio: cemento oscuro, el cartel celeste con forma de vaso y la serif gorda del logo, en minúscula. */
+/* Café de Barrio: cemento oscuro, blanco y negro, el vaso en línea y la serif gorda del logo, en minúscula. */
 :root{
   --serif:"Fraunces",Georgia,serif;
   --sans:"Montserrat",system-ui,sans-serif;
@@ -14,8 +14,8 @@ h1,h2,h3{font-weight:900;text-transform:lowercase;letter-spacing:-.012em;line-he
 .estado em{color:var(--caramelo);font-weight:700}
 .rotulo,.ticket span,.hito-caja small,.barra p,.planilla .fecha,.cuota .rotulo{font-family:var(--sans);font-weight:600;letter-spacing:.12em}
 
-/* Botones: celeste del cartel, rectos y con la letra del logo */
-.btn{border-radius:12px;background:var(--acento);font-weight:800;font-size:1.32rem;text-transform:lowercase;letter-spacing:0;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 26px -10px rgba(168,232,250,.55)}
+/* Botones: blanco y negro como el logo, rectos y con su letra */
+.btn{border-radius:12px;background:var(--acento);font-weight:800;font-size:1.32rem;text-transform:lowercase;letter-spacing:0;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 26px -12px rgba(0,0,0,.6)}
 .btn.linea{border:1.5px solid rgba(245,242,236,.55);font-size:1.12rem;font-weight:800;box-shadow:none}
 .btn.chico{font-size:1.05rem}
 input[type=text],input[type=tel],input[type=search],input[type=password]{border-radius:10px;font-family:var(--sans)}
@@ -78,3 +78,11 @@ input[type=text],input[type=tel],input[type=search],input[type=password]{border-
 .firma a{color:var(--acento)}
 
 @media (prefers-reduced-motion:reduce){.cartel{animation:none}}
+
+/* Panel del dueño: negro y blanco de la marca; caramelo sólo para lo que hay que atender */
+body.pnl{--p-lateral:#121011;--p-accion:#121011;--p-atencion:#A35A22;--p-atencion-fondo:#F8EDE2;background:#F4F3F0}
+.pnl .cabeza h1{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72;font-weight:900;text-transform:lowercase;font-size:2rem;letter-spacing:-.01em}
+.lateral .logo .cartel{--ancho:168px;animation:none}
+.cel-top .logo .cartel{--ancho:104px;animation:none}
+.pnl #pin{color:var(--crema)}
+body.pnl:has(#pin:not([hidden])){background:var(--carbon) var(--cemento)}

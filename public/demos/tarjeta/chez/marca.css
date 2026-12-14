@@ -88,3 +88,11 @@ dialog::backdrop{background:rgba(51,49,42,.55)}
 
 @media (max-width:380px){.chez{zoom:.86}}
 @media (prefers-reduced-motion:reduce){.chez-vapor path,.sello.nuevo .vaporcito{animation:none;stroke-dasharray:none}}
+
+/* Panel del dueño: carbón cálido y oliva; el oliva sólo para lo que hay que atender */
+body.pnl{--p-lateral:#33312A;--p-accion:#33312A;--p-atencion:#6E6830;--p-atencion-fondo:#F1EFE2;--p-fondo:#F4F3EF;background:#F4F3EF}
+.pnl .cabeza h1{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:1.45rem}
+.lateral .logo,.cel-top .logo{--tinta:#F2F0EC}
+.lateral .chez{zoom:.6;margin-top:16px}
+.cel-top .chez{zoom:.4;margin:14px 0 0 6px}
+.lateral .chez-arco text{fill:#33312A}

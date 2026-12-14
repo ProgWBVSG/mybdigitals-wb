@@ -11,7 +11,9 @@ window.MARCA = {
   pinDemo: "1234",
   diasInactivo: 14,
   horasEntreSellosNfc: 3,
-  membresia: { nombre: "Club Chez", precio: 45000, detalle: "Un café de autor por día y 10 % en pastelería, en cualquier local" },
+  // El club (cuota mensual) queda oculto: depende de cada cafetería. Para activarlo, poner acá:
+  // membresia: { nombre: "Club Chez", precio: 45000, detalle: "Un café de autor por día y 10 % en pastelería, en cualquier local" },
+  membresia: null,
   local: { lat: -31.4237, lng: -64.1852, radio: 120 },
   sucursales: [
     { id: "sanlorenzo", nombre: "San Lorenzo 135", zona: "Nueva Córdoba", direccion: "San Lorenzo 135, Córdoba", lat: -31.42372, lng: -64.18521 },

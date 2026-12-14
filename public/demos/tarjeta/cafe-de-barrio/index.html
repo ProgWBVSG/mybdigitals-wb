@@ -62,9 +62,13 @@
     <a class="btn linea" id="turno" target="_blank" rel="noopener" hidden style="margin-top:12px">Escribirnos</a>
 
     <div class="hitos entra" style="--i:5" id="hitos"></div>
+    <p class="aviso-regalo" id="aviso-regalo" hidden></p>
     <section class="club foco entra" style="--i:6" id="club" aria-live="polite"></section>
     <button class="btn linea cerca entra" style="--i:7" id="cerca" type="button" aria-pressed="false">Avisarme cuando pase cerca</button>
-    <section class="sucursales entra" style="--i:8" id="sucursales" hidden></section>
+    <section class="extra entra" style="--i:8" id="amigo"></section>
+    <section class="extra entra" style="--i:9" id="cumple"></section>
+    <section class="extra entra" style="--i:10" id="mis-cafes" hidden></section>
+    <section class="sucursales entra" style="--i:11" id="sucursales" hidden></section>
 
   </section>
 </main>
@@ -174,6 +178,7 @@
     }).join("");
 
     pintarClub(c);
+    pintarExtras(c);
 
     const turno = $("#turno");
     if (K.whatsapp) {
@@ -181,6 +186,66 @@
       turno.href = "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent("Hola, soy " + c.nombre + " (tarjeta " + c.codigo + "). Quiero hacer una consulta.");
     }
   }
+
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const enlaceAmigo = (c) => new URL("index.html?ref=" + c.codigo, location.href).href;
+  function diasAlCumple(c) {
+    if (!c.cumple) return null;
+    const [m, d] = c.cumple.split("-").map(Number), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    let f = new Date(hoy.getFullYear(), m - 1, d);
+    if (f < hoy - 6 * 864e5) f = new Date(hoy.getFullYear() + 1, m - 1, d);
+    return Math.round((f - hoy) / 864e5);
+  }
+  function caja(sel, html) { const el = $(sel); if (el.dataset.v !== html) { el.dataset.v = html; el.innerHTML = html; } }
+  function pintarExtras(c) {
+    // Sello de regalo que espera, o semana del cumple.
+    const dc = diasAlCumple(c), semanaCumple = dc !== null && dc <= 0 && dc > -7;
+    const aviso = semanaCumple ? "Feliz cumple, " + T.esc(c.nombre.split(" ")[0]) + ". Esta semana tu café es de regalo: mostrá la tarjeta en la caja."
+      : c.regalo > 0 ? "Tenés " + (c.regalo === 1 ? "un sello de regalo" : c.regalo + " sellos de regalo") + " esperando: se suma con tu próximo café." : "";
+    $("#aviso-regalo").hidden = !aviso;
+    $("#aviso-regalo").textContent = aviso;
+    // Invitar a un amigo.
+    const n = T.invitados(c.codigo);
+    caja("#amigo", "<h2>Invitá a un amigo</h2><p>Cuando tome su primer café, sumás un sello de regalo.</p>" +
+      '<button class="btn linea" type="button" id="invitar">Mandarle la invitación</button>' +
+      (n ? '<p class="nota">Ya ' + (n === 1 ? "vino 1 amigo" : "vinieron " + n + " amigos") + " por vos.</p>" : ""));
+    // Cumpleaños.
+    if (c.cumple) {
+      const [mm, dd] = c.cumple.split("-").map(Number);
+      caja("#cumple", "<h2>Tu cumple</h2><p>" + dd + " de " + MESES[mm - 1] + ". Esa semana el café va por nuestra cuenta.</p>");
+    } else {
+      let dias = "", meses = "";
+      for (let i = 1; i <= 31; i++) dias += "<option>" + i + "</option>";
+      MESES.forEach((x, i) => { meses += '<option value="' + (i + 1) + '">' + x + "</option>"; });
+      caja("#cumple", "<h2>¿Cuándo es tu cumple?</h2><p>Te invitamos el café esa semana.</p>" +
+        '<form class="fila-cumple" id="form-cumple"><select id="c-dia" aria-label="Día" required><option value="">Día</option>' + dias +
+        '</select><select id="c-mes" aria-label="Mes" required><option value="">Mes</option>' + meses + '</select><button class="btn linea" type="submit">Guardar</button></form>');
+    }
+    // Mis cafés.
+    const v = c.visitas.slice().reverse().slice(0, 6);
+    $("#mis-cafes").hidden = !v.length;
+    if (v.length) caja("#mis-cafes", "<h2>Tus últimos cafés</h2><ul>" + v.map((x) => {
+      const s = T.sucursal(x.suc);
+      return "<li><span>" + new Date(x.fecha).toLocaleDateString("es-AR", { day: "numeric", month: "short" }) + "</span><b>" +
+        (x.origen === "regalo" ? "Sello de regalo" : s ? T.esc(s.nombre) : "Café") + "</b><span>" + (x.descuento ? T.corto(x.descuento) : "") + "</span></li>";
+    }).join("") + "</ul>" + (c.visitas.length > 6 ? '<p class="nota">' + c.visitas.filter((x) => x.origen !== "regalo").length + " cafés en total.</p>" : ""));
+  }
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest("#invitar")) return;
+    const c = T.porCodigo(codigo);
+    if (!c) return;
+    const url = enlaceAmigo(c), texto = "Sacate la tarjeta de " + K.nombre + ": cada 10 cafés, uno gratis.";
+    if (navigator.share) navigator.share({ title: K.nombre, text: texto, url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(texto + " " + url).then(() => notificar("Enlace copiado", "Pegáselo a tu amigo por WhatsApp."));
+  });
+  document.addEventListener("submit", (ev) => {
+    if (ev.target.id !== "form-cumple") return;
+    ev.preventDefault();
+    const d = $("#c-dia").value, m = $("#c-mes").value;
+    if (!d || !m) return;
+    T.editar(codigo, { cumple: String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0") });
+    notificar("Listo", "Te esperamos en tu cumple.");
+  });
 
   /* Aviso con forma de notificación */
   let reloj;
@@ -305,7 +370,7 @@
     e.preventDefault();
     const nombre = $("#a-nombre").value.trim();
     if (!nombre) return;
-    const c = T.crear({ nombre, tel: $("#a-tel").value });
+    const c = T.crear({ nombre, tel: $("#a-tel").value, ref: T.guardado.leer("invitadoPor") || "" });
     codigo = c.codigo;
     T.guardado.poner("miTarjeta", codigo);
     history.replaceState(null, "", "?c=" + codigo);
@@ -352,6 +417,9 @@
     pintar();
   });
 
+  // Llegó por la invitación de un amigo: se recuerda hasta que saque la tarjeta.
+  const ref = new URLSearchParams(location.search).get("ref");
+  if (ref && /^\d{4}$/.test(ref) && !codigo) T.guardado.poner("invitadoPor", ref);
   window.addEventListener("tarjeta:cambio", pintar);
   if (codigo && T.porCodigo(codigo)) T.guardado.poner("miTarjeta", codigo);
   // Viene de tocar el NFC: el último sello se estampa al abrir la tarjeta.

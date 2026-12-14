@@ -10,7 +10,9 @@ window.MARCA = {
   pinDemo: "1234",
   diasInactivo: 14,
   horasEntreSellosNfc: 3,
-  membresia: { nombre: "Club de Barrio", precio: 39000, detalle: "Un café de especialidad por día, de lunes a viernes, en cualquier local" },
+  // El club (cuota mensual) queda oculto: depende de cada cafetería. Para activarlo, poner acá:
+  // membresia: { nombre: "Club de Barrio", precio: 39000, detalle: "Un café de especialidad por día, de lunes a viernes, en cualquier local" },
+  membresia: null,
   // Para el aviso por cercanía se usa el local más próximo.
   local: { lat: -31.4246, lng: -64.1856, radio: 120 },
   sucursales: [
@@ -21,7 +23,7 @@ window.MARCA = {
   tema: {
     "--carbon": "#121011", "--panel": "#1E1C1D", "--linea": "#353233", "--gris": "#A29C98",
     "--crema": "#F5F2EC", "--crema-2": "#D9D3CA", "--tinta": "#121011", "--tinta-suave": "#5F5853",
-    "--acento": "#A8E8FA", "--acento-2": "#5FC3DF", "--sobre-acento": "#0E1A1F", "--sobre-sello": "#121011",
+    "--acento": "#F2EFEA", "--acento-2": "#8C8780", "--sobre-acento": "#121011", "--sobre-sello": "#121011",
     "--caramelo": "#E8B17B", "--madera": "#7E340F",
   },
   semilla: [], // arranca vacía: los clientes reales se suman solos
