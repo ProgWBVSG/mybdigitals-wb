@@ -1,0 +1,28 @@
+/* PAUZA: colores, letra y gestos propios sobre la base de la carta */
+:root{--crema:#F9F0E9;--papel:#FFFCF8;--tinta:#2B2E22;--gris:#7A7466;--gris2:#BDB4A6;--linea:#E6DBCF;--terra:#2B2E22;--terra-osc:#16180F;--terra-suave:#ECE6DA;--oro:#A65A3C;--verde:#5B6B3A;--serif:"Josefin Sans",system-ui,sans-serif;--sans:"Jost",system-ui,sans-serif}
+.sellos{grid-template-columns:repeat(5,1fr)}
+.ir-tarjeta{margin-top:14px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+
+/* PAUZA: crema y tinta oliva del sello, ladrillo y madera del local. Letra geométrica fina y espaciada, como el logo. */
+body{background:#EFE5DB}
+@media (min-width:600px){body{background:#A65A3C repeating-linear-gradient(0deg,transparent 0 30px,rgba(255,255,255,.12) 30px 32px),repeating-linear-gradient(90deg,transparent 0 62px,rgba(255,255,255,.08) 62px 64px)}}
+.pz-h{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tinta)}
+.pz-h svg{width:108px;height:auto;display:block;transition:width .3s var(--ease)}
+.pz-h small{font:500 8.5px/1.35 var(--sans);letter-spacing:.2em;max-width:150px;text-transform:uppercase;color:var(--tinta);transition:opacity .3s}
+.encab.chico .pz-h svg{width:92px}
+.encab.chico .pz-h small{opacity:0;height:0;margin-top:-6px}
+.cab .mesa{font-family:var(--serif);border-radius:0;letter-spacing:.2em}
+.sec>h2{font:400 21px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.14em}
+.fila .top b{font:500 18px/1.25 var(--sans)}
+.hero .tx b{font:400 23px/1.15 var(--serif);text-transform:uppercase;letter-spacing:.08em}
+.tabs{background:rgba(249,240,233,.96)}
+.tabs button{font-family:var(--serif);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.tabs button.on{border-color:var(--oro);color:var(--tinta)}
+.btn{border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:15px}
+.barra .btn{letter-spacing:.04em;font-size:14px;padding:0 12px}
+.tarjeta-casa{background:#C9B79F;color:#2B2E22}
+.tarjeta-casa::before{border-color:rgba(43,46,34,.35)}
+.tarjeta-casa header b{font:400 17px var(--serif);text-transform:uppercase;letter-spacing:.14em}
+.tarjeta-casa header span,.tarjeta-casa p{color:#2B2E22}
+.sello.on{color:#2B2E22;border-color:#2B2E22;font:600 15px var(--serif)}
+.estado .pt{background:var(--oro)}

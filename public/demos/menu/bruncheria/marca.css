@@ -1,0 +1,37 @@
+/* Bruncheria: colores, letra y gestos propios sobre la base de la carta */
+:root{--crema:#F6F4F0;--papel:#FFFFFF;--tinta:#263068;--gris:#6B6F8A;--gris2:#B5B7C8;--linea:#E3E0D8;--terra:#263068;--terra-osc:#1A2150;--terra-suave:#E4E6F1;--oro:#EC6A39;--verde:#2F7D5B;--serif:"Fredoka",system-ui,sans-serif;--sans:"Roboto",system-ui,sans-serif}
+.sellos{grid-template-columns:repeat(5,1fr)}
+.ir-tarjeta{margin-top:14px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+
+/* Bruncheria: crema, marino de la mancha y naranja del lema. Títulos redondos como la mancha, lema a mano. */
+body{background:#E9E6DE}
+@media (min-width:600px){body{background:#263068 radial-gradient(circle at 25% 15%,#323d80,#1d2554)}}
+.cab{padding-bottom:16px}
+.bru{display:flex;align-items:center;justify-content:center;gap:10px}
+.bru .mancha{width:40px;height:44px;flex:none;overflow:visible}
+.bru-txt{display:flex;flex-direction:column;align-items:center;gap:5px}
+.bru-nombre{width:min(150px,38vw);height:auto}
+.bru-lema{width:min(122px,31vw);height:auto}
+.encab.chico .bru .mancha{width:32px;height:35px}
+.encab.chico .bru-nombre{width:124px}
+.encab.chico .bru-lema{opacity:0;height:0;margin-top:-5px}
+.bru-lema,.bru .mancha,.bru-nombre{transition:all .3s var(--ease)}
+/* la mancha pestañea y mira para donde bajás */
+.mancha .ojos{transform-box:fill-box;transform-origin:center;animation:pestanea 5.2s infinite}
+.mancha .pupilas{transition:transform .35s var(--ease)}
+.encab.chico .mancha .pupilas{transform:translate(9px,12px)}
+@keyframes pestanea{0%,46%,50%,93%,97%,100%{transform:scaleY(1)}48%,95%{transform:scaleY(.08)}}
+.marca b{font-family:var(--serif)}
+.sec>h2{font:600 23px/1.2 var(--serif);text-transform:uppercase;letter-spacing:.02em;color:var(--tinta)}
+.fila .top b{font:500 18px/1.25 var(--serif)}
+.fila .top .p,.hero .tx .p{font-variant-numeric:tabular-nums}
+.tabs{background:rgba(246,244,240,.96)}
+.tabs button.on{color:var(--tinta);border-color:var(--oro)}
+.hero{background:#fff}
+.hero::before{content:"a toda hora";position:absolute;top:12px;right:14px;z-index:2;font:400 24px/1 "Reenie Beanie",cursive;color:#EC6A39;background:#F6F4F0;padding:3px 9px 1px;border-radius:4px;transform:rotate(3deg)}
+.tag{color:#EC6A39}
+.btn{border-radius:14px}
+.tarjeta-casa{background:#fff}
+.tarjeta-casa header b{font:600 19px var(--serif);text-transform:uppercase}
+.sello.on{font:600 clamp(13px,4vw,17px) var(--serif);color:#EC6A39;border-color:#EC6A39}
+@media (prefers-reduced-motion:reduce){.mancha .ojos{animation:none}}

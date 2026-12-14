@@ -1,0 +1,73 @@
+/* PAUZA: crema del sello, tinta oliva, el vaso de papel madera y las varillas de madera clara de su pared.
+   Titulos en Josefin Sans (la A de travesaño bajo del logo), texto en Jost. */
+:root{--sans:"Jost",system-ui,sans-serif;--deco:"Josefin Sans",system-ui,sans-serif}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--carbon)}
+h1,h2,h3,.btn,.renglon b,.numero,.ticket b,.hito-caja b,.notif i,.timbre,.hueco,.socio b,.cuota .monto b,.club-precio b,.movs b{font-family:var(--deco)}
+h1,h2,h3{font-weight:400;text-transform:uppercase;letter-spacing:.12em;line-height:1.15}
+.estado h1{font-size:clamp(1.6rem,7.4vw,2.1rem);text-shadow:none;font-weight:400}
+.estado p{font-family:var(--deco);font-weight:400;letter-spacing:.08em}
+.estado em{color:var(--ladrillo);font-style:normal;font-weight:600}
+.rotulo,.ticket span,.hito-caja small,.barra p,.planilla .fecha,.cuota .rotulo{font-family:var(--deco);font-weight:600;letter-spacing:.2em}
+.btn{border-radius:2px;background:var(--acento);color:var(--sobre-acento);font-weight:600;font-size:.98rem;letter-spacing:.2em;box-shadow:none}
+.btn.linea{border:1.5px solid var(--tinta);color:var(--tinta);background:none}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:var(--carbon)}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{border-radius:2px;font-family:var(--sans);background:#fff;color:var(--tinta);border-color:var(--linea)}
+
+/* Logo: el sello, con el texto del aro girando muy despacio (una pausa) */
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.pz-sello{display:block;width:190px;height:190px;margin:10px auto 0;color:var(--tinta);overflow:visible}
+.pz-sello text{font:600 13.5px var(--deco);letter-spacing:.2em;fill:currentColor}
+.pz-giro{transform-origin:100px 100px;animation:pz-gira 60s linear infinite}
+@keyframes pz-gira{to{transform:rotate(360deg)}}
+.barra .logo .pz-sello{width:64px;height:64px;margin:0}
+.saludo{font-family:var(--deco);font-size:.8rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin-top:14px}
+
+/* Pared de varillas de madera clara detrás de la tarjeta */
+.escena::after{background:repeating-linear-gradient(90deg,#D9BE98 0 9px,#C8A77C 9px 11px);border-top:2px solid #E9D6BA;box-shadow:0 12px 20px -6px rgba(60,40,20,.3)}
+
+/* La tarjeta: papel madera como el vaso, tinta oliva */
+.papel{border-radius:3px;background:#C9B79F;color:var(--tinta);padding:22px 16px 20px;
+  background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.2px),radial-gradient(rgba(60,40,20,.1) 1px,transparent 1.2px);background-size:7px 7px,11px 11px;
+  box-shadow:0 1px 0 #A8957B,0 18px 30px -10px rgba(60,40,20,.45)}
+.papel::before{content:"una pausa · un sello";display:block;margin:-6px 0 14px;font:600 .66rem/1 var(--deco);letter-spacing:.3em;text-transform:uppercase;text-align:center;color:var(--tinta)}
+.hueco{border:1.5px dashed rgba(43,46,34,.45);color:rgba(43,46,34,.6);font-weight:600;font-size:1rem}
+.hueco.premio{border:1.5px solid var(--tinta);background:rgba(43,46,34,.08);color:var(--tinta);font-weight:600;font-size:.86rem}
+.hueco.premio.gratis{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.sello{color:var(--tinta);mix-blend-mode:multiply}
+.sello.hito{color:var(--ladrillo)}
+.sello.nuevo .punto{animation:pz-punto .8s .35s ease-out both}
+@keyframes pz-punto{from{transform:translateY(-30px);opacity:0}60%{transform:translateY(2px);opacity:1}to{transform:none}}
+
+.hito-caja{background:#fff;border:1px solid var(--linea);border-radius:2px}
+.hito-caja b{font-weight:600;font-size:1.5rem;color:var(--tinta)}
+.hito-caja.sigue{border:1.5px solid var(--ladrillo)}
+.club{background:#fff;border:1px solid var(--linea);border-radius:2px}
+.club h2{font-size:1.2rem}
+.club-precio b{color:var(--ladrillo);font-weight:600}
+.notif{background:#fff;box-shadow:0 14px 34px rgba(43,46,34,.3)}
+.notif i{border-radius:50%;font-weight:600;background:var(--tinta);color:var(--carbon)}
+.hoja{border-radius:4px;background:#fff}
+.numero{font-weight:600}
+dialog::backdrop{background:rgba(43,46,34,.6)}
+.aviso{background:var(--tinta);color:var(--carbon)}
+.sucursales a{border-radius:2px;background:#fff}
+.foco::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,0px),rgba(166,90,60,.1),transparent 70%)}
+
+/* Panel */
+.planilla,.ticket{background:#fff;border-radius:2px;box-shadow:0 0 0 1px var(--linea),0 16px 28px -14px rgba(60,40,20,.3)}
+.renglon b{font-family:var(--sans);font-weight:500;font-size:1.05rem;text-transform:none;letter-spacing:0}
+.marcas i.meta,.puntos i.meta{border-color:var(--ladrillo)}
+.marcas i.meta.on,.puntos i.meta.on{background:var(--ladrillo);border-color:var(--ladrillo)}
+.timbre{border-radius:2px;font-weight:600;letter-spacing:.14em}
+.cuota,.por-local{background:#fff;border:1px solid var(--linea);border-radius:2px}
+.cuota .monto b{font-weight:600;color:var(--ladrillo)}
+.socio b,.movs b{font-family:var(--sans);font-weight:500;font-size:1rem;text-transform:none;letter-spacing:0}
+.local{color:var(--tinta);background:#fff;border-radius:2px}
+.local[aria-pressed=true]{color:var(--carbon)}
+.firma a{color:var(--ladrillo)}
+@media (prefers-reduced-motion:reduce){.pz-giro,.sello.nuevo .punto{animation:none}}
+
+.lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}
+.cel-top .logo{padding:4px 8px}
+.lateral .logo>*{zoom:0.66;margin:0}
+.cel-top .logo>*{zoom:0.32;margin:0}

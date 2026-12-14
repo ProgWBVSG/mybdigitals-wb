@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<base href="/demos/menu/pauza/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F9F0E9">
+<title>PAUZA · Carta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'8'%20fill%3D'%232B2E22'%2F%3E%3Ctext%20x%3D'16'%20y%3D'21.5'%20font-family%3D'Georgia'%20font-weight%3D'700'%20font-size%3D'14'%20fill%3D'%23fff'%20text-anchor%3D'middle'%3EP%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="/demos/cafeteria/fotos/desayuno-ancha.webp" fetchpriority="high">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="marca.css">
+</head>
+<body>
+<div class="app">
+  <div class="encab" id="top">
+  <header class="cab">
+    <span class="mesa" id="mesa">MESA 7</span>
+    <div class="marca"><span class="pz-h" role="img" aria-label="PAUZA, café de especialidad y vermut bar"><svg viewBox="48 81 108 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M52 115V85h6a8 8 0 0 1 0 16h-6"/><path d="M69 115 78 85l9 30M71 110h14"/><path d="M94 85v20a8 8 0 0 0 16 0V85"/><path d="M114 85h15l-15 30h16"/><path d="M134 115l9-30 9 30M136 110h14"/></g><circle cx="90.5" cy="115.5" r="2.16" fill="currentColor"/></svg><small>Café de especialidad &amp; vermut bar</small></span></div>
+    <button class="campana" id="btnCampana" aria-label="Llamar al mozo o pedir la cuenta"></button>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Secciones de la carta"></nav>
+  </div>
+  <div id="estado"></div>
+  <main class="carta" id="carta"></main>
+</div>
+
+<div class="barra" id="barra"></div>
+<section class="capa ficha" id="ficha" aria-modal="true" role="dialog"></section>
+<section class="capa visor" id="visor" aria-modal="true" role="dialog"></section>
+<section class="capa" id="cuenta" aria-modal="true" role="dialog"></section>
+<section class="capa" id="gracias" aria-modal="true" role="dialog"></section>
+<div class="velo" id="velo"></div>
+<section class="hoja" id="hoja" role="dialog" aria-modal="true"></section>
+<div class="aviso" id="aviso" role="status"></div>
+<div class="ar-ui" id="arUI" hidden>
+  <div class="ar-top"><button class="ar-x" data-ar-cerrar aria-label="Cerrar la cámara"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b data-ar-titulo></b></div>
+  <p class="ar-estado" data-ar-estado data-tipo="buscar">Buscando la mesa…</p>
+  <div class="ar-abajo"><p class="ar-pista" data-ar-pista></p><div class="ar-btns"><button class="ar-sec" data-ar-mover hidden>Mover</button><button class="ar-sec" data-ar-girar hidden>Girar</button><button class="btn" data-ar-agregar>Agregar</button></div></div>
+</div>
+<script type="module" src="cliente.js"></script>
+</body>
+</html>

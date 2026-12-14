@@ -1,0 +1,28 @@
+/* La Excusa Perfecta: colores, letra y gestos propios sobre la base de la carta */
+:root{--crema:#F3E4DE;--papel:#FFFAF7;--tinta:#291717;--gris:#8A6E6B;--gris2:#C9B0A8;--linea:#E5CFC7;--terra:#7A3E44;--terra-osc:#5C2B31;--terra-suave:#F1DCDC;--oro:#7FBE9B;--verde:#4F8F6B;--serif:"Merriweather",Georgia,serif;--sans:"Merriweather Sans",system-ui,sans-serif}
+.sellos{grid-template-columns:repeat(5,1fr)}
+.ir-tarjeta{margin-top:14px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+
+/* La Excusa Perfecta: rosado pálido del centro de su carta, paneles salvia, precios en píldora bordó y el logo marrón y menta.
+   Títulos en Merriweather como su carta impresa. */
+body{background:#E9D6CF}
+@media (min-width:600px){body{background:#B9CBBF radial-gradient(circle at 30% 20%,#C9D8CE,#A9BEB1)}}
+.lx-logo{display:block;width:min(150px,40vw);height:auto;margin:0 auto;transition:width .3s var(--ease)}
+.encab.chico .lx-logo{width:118px}
+.sec>h2{font:700 21px/1.25 var(--serif);color:var(--tinta)}
+.sec>h2::after{content:"";display:block;width:34px;height:3px;margin-top:8px;border-radius:2px;background:#7FBE9B}
+.fila .top b{font:700 16.5px/1.3 var(--serif)}
+.fila p{font-style:italic}
+.fila .top .p{font:700 13px/1 var(--sans);color:#291717;background:#fff;border:1px solid #D9C2BA;border-radius:999px;padding:5px 9px}
+.efe{display:inline-block;margin-top:6px;font:700 12.5px/1 var(--sans);color:#fff;background:#7A3E44;border-radius:999px;padding:5px 9px}
+.hero{background:#7A3E44}
+.hero .tx b{font:700 23px/1.15 var(--serif)}
+.tabs{background:rgba(243,228,222,.96)}
+.tabs button{font-size:15px}
+.tabs button.on{border-color:#7A3E44}
+.btn{border-radius:10px}
+.tag{color:#5E9C79}
+.tarjeta-casa{background:#B9CBBF}
+.tarjeta-casa header b{font:700 18px var(--serif);font-style:normal}
+.tarjeta-casa header span,.tarjeta-casa p{color:#291717}
+.sello.on{color:#7A3E44;border-color:#7A3E44;font:700 13px var(--serif)}

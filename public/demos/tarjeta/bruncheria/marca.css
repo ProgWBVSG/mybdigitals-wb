@@ -1,0 +1,84 @@
+/* Bruncheria: crema con la mancha marino, logotipo con sombra rayada, lema naranja a mano.
+   Títulos en Fredoka (redonda como la mancha), notas en Reenie Beanie como el lema. */
+:root{--sans:"Roboto",system-ui,sans-serif;--redonda:"Fredoka",system-ui,sans-serif;--mano:"Reenie Beanie",cursive}
+body{font-family:var(--sans);font-size:17px;color:var(--tinta);background:var(--carbon)}
+h1,h2,h3,.btn,.renglon b,.numero,.ticket b,.hito-caja b,.notif i,.timbre,.hueco,.socio b,.cuota .monto b,.club-precio b,.movs b{font-family:var(--redonda)}
+h1,h2,h3{font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+.estado h1{font-size:clamp(1.8rem,8.4vw,2.3rem);font-weight:600;text-shadow:none}
+.estado p{font-family:var(--redonda);font-weight:500}
+.estado em{color:var(--naranja);font-style:normal}
+.rotulo,.ticket span,.hito-caja small,.barra p,.planilla .fecha,.cuota .rotulo{font-family:var(--sans);font-weight:500;letter-spacing:.14em}
+.btn{border-radius:14px;background:var(--acento);font-weight:600;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 10px 22px -12px rgba(38,48,104,.8)}
+.btn.linea{border:2px solid var(--tinta);color:var(--tinta);background:none;box-shadow:none}
+@media (hover:hover) and (pointer:fine){.btn.linea:hover{background:var(--tinta);color:#fff}}
+input[type=text],input[type=tel],input[type=search],input[type=password]{border-radius:10px;font-family:var(--sans);background:#fff;color:var(--tinta);border-color:var(--linea)}
+
+/* Logo */
+.logo{font:inherit;transform:none;line-height:1;display:block;color:var(--tinta)}
+.bru{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px auto 0}
+.bru .mancha{width:92px;height:100px;overflow:visible}
+.bru-nombre{width:240px;height:auto}
+.bru-lema{width:190px;height:auto;margin-top:-2px}
+.logo span.bru{display:flex;border:0;padding:0}
+.logo span.bru-txt{display:contents}
+.barra .logo span.bru{flex-direction:row;gap:8px;margin:0}
+.barra .logo .bru .mancha{width:30px;height:33px}
+.barra .logo .bru-nombre{width:120px}
+.barra .logo .bru-lema{display:none}
+.mancha .ojos{transform-box:fill-box;transform-origin:center;animation:pestanea 5.2s infinite}
+.mancha .pupilas{animation:mirar 9s ease-in-out infinite}
+@keyframes pestanea{0%,46%,50%,93%,97%,100%{transform:scaleY(1)}48%,95%{transform:scaleY(.08)}}
+@keyframes mirar{0%,30%{transform:none}38%,60%{transform:translate(12px,6px)}68%,100%{transform:translate(-6px,10px)}}
+.saludo{font:400 1.7rem/1 var(--mano);color:var(--naranja);margin-top:12px}
+
+/* Escena: mesa blanca enlozada, como la de su foto */
+.escena::after{background:#fff;border-top:2px solid #E6E3DB;box-shadow:0 14px 24px -8px rgba(38,48,104,.25)}
+
+/* La tarjeta: blanca con borde marino y rayado como la sombra del logotipo */
+.papel{border-radius:16px;background:#fff;padding:20px 16px 20px;border:10px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(90deg,#263068 0 2px,#fff 2px 5px) border-box;
+  box-shadow:0 0 0 2px #263068,0 18px 30px -10px rgba(38,48,104,.45)}
+.papel::before{content:"cada visita suma un sello";display:block;margin:-4px 0 14px;font:400 1.35rem/1 var(--mano);color:var(--naranja);text-align:center}
+.hueco{border:2px dashed rgba(38,48,104,.3);color:rgba(38,48,104,.45);font-weight:600;font-size:1rem;border-radius:46% 54% 50% 50% / 52% 48% 52% 48%}
+.hueco.premio{border:2px solid var(--naranja);background:rgba(236,106,57,.1);color:var(--naranja);font-weight:700;font-size:.9rem}
+.hueco.premio.gratis{font-size:.74rem}
+.sello{color:var(--tinta)}
+.sello.hito{color:var(--naranja)}
+.sello.nuevo .ojitos{transform-box:fill-box;transform-origin:center;animation:pestanea .9s .4s 1}
+
+.hito-caja{background:#fff;border:1px solid var(--linea);border-radius:14px}
+.hito-caja b{font-weight:600;font-size:1.6rem;color:var(--tinta)}
+.hito-caja.sigue{border:2px solid var(--naranja)}
+.club{background:var(--tinta);color:#fff;border-radius:16px}
+.club h2,.club p,.club .rotulo{color:#fff}
+.club h2{font-size:1.3rem}
+.club-precio b{color:#fff;font-weight:600}
+.club .btn{background:var(--naranja);box-shadow:none}
+.club .btn.linea{background:none;border-color:#fff;color:#fff}
+.notif{background:#fff;box-shadow:0 14px 34px rgba(38,48,104,.3)}
+.notif i{border-radius:12px;font-weight:600;background:var(--tinta);color:#fff}
+.hoja{border-radius:18px;background:#fff}
+.numero{font-weight:600}
+dialog::backdrop{background:rgba(38,48,104,.55)}
+.aviso{background:var(--tinta);color:#fff}
+.sucursales a{border-radius:12px;background:#fff}
+.foco::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,0px),rgba(236,106,57,.1),transparent 70%)}
+
+/* Panel: un solo local, sin selector */
+.locales,.por-local{display:none}
+.planilla,.ticket{background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--linea),0 16px 28px -14px rgba(38,48,104,.3)}
+.renglon b{font-weight:600;font-size:1.05rem;text-transform:none}
+.marcas i.meta,.puntos i.meta{border-color:var(--naranja)}
+.marcas i.meta.on,.puntos i.meta.on{background:var(--naranja);border-color:var(--naranja)}
+.timbre{border-radius:8px;font-weight:600}
+.cuota,.por-local{background:#fff;border:1px solid var(--linea);border-radius:14px}
+.cuota .monto b{font-weight:600;color:var(--tinta)}
+.socio b,.movs b{font-weight:600;font-size:1rem;text-transform:none}
+.local{color:var(--tinta);background:#fff}
+.firma a{color:var(--naranja)}
+@media (prefers-reduced-motion:reduce){.mancha .ojos,.mancha .pupilas,.sello.nuevo .ojitos{animation:none}}
+
+.lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}
+.cel-top .logo{padding:4px 8px}
+.lateral .logo>*{zoom:0.66;margin:0}
+.cel-top .logo>*{zoom:0.32;margin:0}
