@@ -170,9 +170,6 @@ export const CARTA = [
   "precio": 5200,
   "efectivo": 4700,
   "foto": "cafeConLeche",
-  "modelo": "cafeConLeche",
-  "r3d": 0.075,
-  "medida": "Taza de 240 ml",
   "elegir": {
    "titulo": "¿Qué leche?",
    "opciones": [
@@ -204,9 +201,6 @@ export const CARTA = [
   "precio": 5500,
   "efectivo": 4950,
   "foto": "te",
-  "modelo": "te",
-  "r3d": 0.075,
-  "medida": "Taza de 250 ml",
   "elegir": {
    "titulo": "¿Qué blend?",
    "opciones": [
@@ -323,10 +317,7 @@ export const CARTA = [
   "desc": "De manteca, con almíbar.",
   "precio": 1600,
   "efectivo": 1450,
-  "foto": "medialunas",
-  "modelo": "medialunas",
-  "r3d": 0.09,
-  "medida": "12 cm de punta a punta"
+  "foto": "medialunas"
  },
  {
   "id": "alfajor",

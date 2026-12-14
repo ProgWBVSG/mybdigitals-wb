@@ -129,10 +129,7 @@ export const CARTA = [
   "nombre": "Medialuna de manteca",
   "desc": "Horneada a la mañana, con almíbar.",
   "precio": 1300,
-  "foto": "medialunas",
-  "modelo": "medialunas",
-  "r3d": 0.09,
-  "medida": "12 cm de punta a punta"
+  "foto": "medialunas"
  },
  {
   "id": "espresso",
@@ -149,9 +146,6 @@ export const CARTA = [
   "desc": "Doble ristretto con leche texturizada.",
   "precio": 5200,
   "foto": "cafeConLeche",
-  "modelo": "cafeConLeche",
-  "r3d": 0.075,
-  "medida": "Taza de 240 ml",
   "elegir": {
    "titulo": "¿Qué leche?",
    "opciones": [
@@ -173,9 +167,6 @@ export const CARTA = [
   "desc": "Espresso doble con leche espumada.",
   "precio": 4800,
   "foto": "cafeConLeche",
-  "modelo": "cafeConLeche",
-  "r3d": 0.075,
-  "medida": "Taza de 300 ml",
   "elegir": {
    "titulo": "¿Qué tamaño?",
    "opciones": [
@@ -216,9 +207,6 @@ export const CARTA = [
   "desc": "En tetera, con leche o limón.",
   "precio": 3900,
   "foto": "te",
-  "modelo": "te",
-  "r3d": 0.075,
-  "medida": "Taza de 250 ml",
   "elegir": {
    "titulo": "¿Qué té?",
    "opciones": [

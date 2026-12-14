@@ -45,9 +45,6 @@ export const CARTA = [
   "desc": "Doble ristretto y leche sedosa. El de la casa.",
   "precio": 5000,
   "foto": "cafeConLeche",
-  "modelo": "cafeConLeche",
-  "r3d": 0.075,
-  "medida": "Taza de 240 ml",
   "elegir": {
    "titulo": "¿Qué leche?",
    "opciones": [
@@ -112,9 +109,6 @@ export const CARTA = [
   "desc": "En tetera, con leche o limón.",
   "precio": 3900,
   "foto": "te",
-  "modelo": "te",
-  "r3d": 0.075,
-  "medida": "Taza de 250 ml",
   "elegir": {
    "titulo": "¿Qué té?",
    "opciones": [
@@ -215,10 +209,7 @@ export const CARTA = [
   "nombre": "Medialuna de manteca",
   "desc": "Con almíbar, horneada a la mañana.",
   "precio": 1200,
-  "foto": "medialunas",
-  "modelo": "medialunas",
-  "r3d": 0.09,
-  "medida": "12 cm de punta a punta"
+  "foto": "medialunas"
  },
  {
   "id": "avocado",

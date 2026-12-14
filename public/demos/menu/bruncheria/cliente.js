@@ -21,7 +21,7 @@ let cargando3D = null;
 function cargar3D() { if (!cargando3D) cargando3D = Promise.all([import(URL_THREE), import('./platos3d.js')]).then(([THREE, m]) => ({ THREE, PLATOS: m.crearPlatos(THREE) })); return cargando3D; }
 const ahorrarDatos = () => { try { return !!navigator.connection?.saveData; } catch { return false; } };
 const enReposo = fn => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2500));
-addEventListener('load', () => setTimeout(() => enReposo(() => { if (!ahorrarDatos()) cargar3D().catch(() => {}); }), 1800));
+addEventListener('load', () => setTimeout(() => enReposo(() => { if (!ahorrarDatos() && CARTA.some(p => p.modelo)) cargar3D().catch(() => {}); }), 1800));
 const precargada = new Set(); const precargar = src => { if (precargada.has(src)) return; precargada.add(src); const i = new Image(); i.decoding = 'async'; i.src = src; };
 
 /* ---------- avisos y navegación con el botón atrás ---------- */

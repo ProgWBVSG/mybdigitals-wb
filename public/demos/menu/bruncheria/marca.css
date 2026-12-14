@@ -60,8 +60,8 @@ body{background:#E9E6DE}
 #s-brunch>h2,#s-cafe>h2,#s-dulce>h2,#s-bebidas>h2,#s-vermut>h2{display:flex;align-items:flex-end;min-height:var(--alto);padding-right:var(--ancho);margin-bottom:10px}
 #s-brunch::after,#s-cafe::after,#s-dulce::after,#s-bebidas::after,#s-vermut::after{content:"";position:absolute;top:0;right:-6px;width:var(--ancho);aspect-ratio:var(--ar);background:var(--esc) center bottom/contain no-repeat;pointer-events:none}
 #s-brunch{--esc:url(propias/esc-brunch.svg);--ar:300/265;--ancho:50%;--alto:clamp(150px,44vw,212px)}
-#s-cafe{--esc:url(propias/esc-cafe.svg);--ar:395/458;--ancho:46%;--alto:clamp(176px,52vw,250px)}
-#s-dulce{--esc:url(propias/esc-dulce.svg);--ar:420/276;--ancho:56%;--alto:clamp(124px,36vw,176px)}
+#s-cafe{--esc:url(propias/esc-cafe.svg);--ar:420/390;--ancho:50%;--alto:clamp(160px,46vw,224px)}
+#s-dulce{--esc:url(propias/esc-dulce.svg);--ar:460/300;--ancho:56%;--alto:clamp(132px,38vw,186px)}
 #s-bebidas{--esc:url(propias/esc-bebidas.svg);--ar:420/560;--ancho:42%;--alto:clamp(186px,55vw,266px)}
 #s-vermut{--esc:url(propias/esc-vermut.svg);--ar:500/460;--ancho:52%;--alto:clamp(170px,47vw,240px)}
 /* el botón del mozo: lo llama la mancha */
