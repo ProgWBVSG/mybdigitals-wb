@@ -8,7 +8,9 @@
    Fuentes (14/12/2026):
      - Carta del café: nota de InfoNegocios (espresso, filtrados, cold brew, Pink Latte,
        Golden Milk, blends sin cafeína; opciones keto, sin TACC y veganas; café Delirante).
-     - Tienda, logo, colores, Instagram y WhatsApp: su tienda online nevora.mitiendanube.com.
+     - Logo (palabra nevora + "café"), verde salvia e Instagram @nevora.cafe: los de su perfil del café
+       (los mismos que usa su tarjeta de fidelización en demos/tarjeta/nevora).
+     - Tienda online y WhatsApp: nevora.mitiendanube.com (misma dirección, Estrada 23).
      - Promo Pink Latte 2x1: nota de Pintalibre.
    NO hay precios públicos del café: figuran como "Precio en el local" hasta que el local los pase.
    ---------------------------------------------------------------------
@@ -24,7 +26,7 @@ const DATOS = {
   local: {
     nombre: 'Nevora', slug: 'nevora',
     calle: 'José Manuel Estrada 23', barrio: 'Nueva Córdoba',
-    instagram: 'nevora.tiendanatural',
+    instagram: 'nevora.cafe',
     whatsapp: '543518003887',
     tienda: 'https://nevora.mitiendanube.com/',
     url: 'https://www.mybdigitals.com/demos/menu/nevora/'
@@ -91,11 +93,11 @@ const DATOS = {
 <meta property="og:url" content="https://www.mybdigitals.com/demos/menu/nevora/">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#8EC067">
+<meta name="theme-color" content="#3F6453">
 <script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-nevora')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Parisienne&display=swap">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Nevora"}</script>
 <style>
 /* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
@@ -176,30 +178,33 @@ body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-/* ---- Nevora: identidad de nevora.mitiendanube.com (verde #8EC067, logo negro, Libre Baskerville + Instrument Sans) ---- */
+/* ---- Nevora Café: identidad de @nevora.cafe (verde salvia #3F6453, crema #F3EEE4, Instrument Sans + Parisienne) ---- */
 :root{
-  --f-titulo:"Libre Baskerville",Georgia,serif;
+  --f-titulo:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-texto:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --verde:#8EC067; --verde-hondo:#3F6A24; --verde-suave:#EEF5E7;
-  --fondo:#FFFFFF; --superficie:#FFFFFF; --tinta:#1C1C1A; --tenue:#5C5C57; --linea:#E6E6E1; --gris:#F3F3F1;
-  --acento:#1C1C1A; --acento-tinta:#FFFFFF; --foco:#3F6A24;
-  --radio:4px; --radio-hoja:16px; --alto-nav:118px;
+  --f-cursiva:"Parisienne",cursive;
+  --verde:#3F6453; --verde-hondo:#2D4A3C; --verde-suave:#E8F0EB; --crema:#F3EEE4;
+  --fondo:#FBF9F4; --superficie:#FFFFFF; --tinta:#1F2B25; --tenue:#56635C; --linea:#E2E0D8; --gris:#F1EFE8;
+  --acento:#2D4A3C; --acento-tinta:#F3EEE4; --foco:#3F6453;
+  --radio:4px; --radio-hoja:12px; --alto-nav:128px;
   color-scheme:light;
 }
 [data-tema="oscuro"]{
-  --verde:#5F8A3F; --verde-hondo:#B5DA92; --verde-suave:#1D2A16;
-  --fondo:#121410; --superficie:#1A1D17; --tinta:#EDEDE8; --tenue:#B3B5AC; --linea:#2C3027; --gris:#1F221C;
-  --acento:#EDEDE8; --acento-tinta:#121410; --foco:#B5DA92;
+  --verde:#2D4A3C; --verde-hondo:#A9CBB8; --verde-suave:#1B2A22; --crema:#F3EEE4;
+  --fondo:#121A16; --superficie:#18231D; --tinta:#EDEBE4; --tenue:#AEB9B2; --linea:#2A3A31; --gris:#1C2721;
+  --acento:#F3EEE4; --acento-tinta:#1B2A22; --foco:#A9CBB8;
   color-scheme:dark;
 }
 .saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta)}
 .saltar:focus{top:12px}
-.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:#1C1C1A}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--crema)}
 
 .cabeza{position:sticky;top:0;z-index:20;background:var(--fondo)}
 .banda{background:var(--verde)}
-.banda-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:66px;padding:0 10px}
-.logo{justify-self:center;width:150px;height:44px;background:#1C1C1A;-webkit-mask:url(/demos/menu/nevora/img/logo.png) center/contain no-repeat;mask:url(/demos/menu/nevora/img/logo.png) center/contain no-repeat}
+.banda-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:76px;padding:0 10px}
+.logo{justify-self:center;display:block;width:150px;color:var(--crema);text-align:right;line-height:1}
+.logo-palabra{display:block;width:100%;aspect-ratio:536/98;background:currentColor;-webkit-mask:url(/demos/menu/nevora/img/palabra.png) center/contain no-repeat;mask:url(/demos/menu/nevora/img/palabra.png) center/contain no-repeat}
+.logo em,.pie-logo em{display:inline-block;font:400 1.5rem/1 var(--f-cursiva);font-style:normal;margin:-2px 14px 0 0;transform:rotate(-4deg)}
 .tabs{border-bottom:1px solid var(--linea);background:var(--fondo)}
 .tabs-in{max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
 .tabs-in::-webkit-scrollbar{display:none}
@@ -210,11 +215,12 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 
 /* intro: la franja verde baja en una curva suave, como su portada */
 .intro{margin:0 -16px;padding:22px 20px 26px;background:var(--verde-suave);text-align:center;display:grid;gap:10px;justify-items:center}
-.titular{font-family:var(--f-titulo);font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.1}
-.frase{font-family:var(--f-titulo);font-style:italic;font-size:clamp(1.05rem,4.4vw,1.35rem);line-height:1.35;max-width:30ch;text-wrap:balance}
+.titular{font-family:var(--f-titulo);font-weight:600;font-size:clamp(1.8rem,8vw,2.8rem);line-height:1.1;letter-spacing:-.01em;color:var(--verde-hondo)}
+[data-tema="oscuro"] .titular{color:var(--tinta)}
+.frase{font-size:clamp(1.02rem,4.2vw,1.25rem);line-height:1.4;max-width:30ch;text-wrap:balance}
 .dire{color:var(--tenue);font-size:.92rem}
-.promo{margin-top:6px;display:grid;gap:2px;justify-items:center;padding:14px 18px;border:1px solid var(--tinta);background:var(--fondo);max-width:420px;width:100%}
-.promo b{font-family:var(--f-titulo);font-size:1.25rem}
+.promo{margin-top:6px;display:grid;gap:2px;justify-items:center;padding:14px 18px;border:1px solid var(--verde);background:var(--fondo);max-width:420px;width:100%}
+.promo b{font-weight:600;font-size:1.3rem}
 .promo small{color:var(--tenue);font-size:.8rem}
 
 .buscador{display:grid;gap:8px;margin-top:22px}
@@ -226,8 +232,8 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 .resultado:not(:has(:not(:empty):not([hidden]))){display:none}
 .resultado .boton-texto{min-height:44px;color:var(--tinta);text-decoration:underline}
 
-.titulo-2{font-family:var(--f-titulo);font-weight:400;font-size:1.55rem;line-height:1.15}
-.titulo-3{font-family:var(--f-titulo);font-size:1.2rem;font-weight:400}
+.titulo-2{font-family:var(--f-titulo);font-weight:600;font-size:1.5rem;line-height:1.15;letter-spacing:-.005em}
+.titulo-3{font-family:var(--f-titulo);font-size:1.2rem;font-weight:600}
 .titulo-3 small{font-family:var(--f-texto);font-size:.8rem;color:var(--tenue)}
 .cat{margin-top:34px;scroll-margin-top:var(--alto-nav)}
 .cat-desc{color:var(--tenue);margin-top:4px;font-size:.95rem}
@@ -253,7 +259,8 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 .vacio{display:grid;gap:8px;justify-items:start;padding:36px 0}
 
 .pie{display:grid;gap:14px;margin-top:48px;padding:28px 0 0;border-top:1px solid var(--linea)}
-.pie-logo{width:130px;height:38px;background:var(--tinta);-webkit-mask:url(/demos/menu/nevora/img/logo.png) left center/contain no-repeat;mask:url(/demos/menu/nevora/img/logo.png) left center/contain no-repeat}
+.pie-logo{display:block;width:130px;color:var(--verde-hondo);text-align:right}
+[data-tema="oscuro"] .pie-logo{color:var(--tinta)}
 .horarios{display:grid;gap:4px;margin-top:8px}
 .horarios div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:12px}
 .horarios dt{font-weight:600}
@@ -262,14 +269,15 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 .enlace{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linea);text-decoration:none;font-weight:600}
 .actualizado{color:var(--tenue);font-size:.88rem}
 
-.ficha-titulo{font-family:var(--f-titulo);font-weight:400;font-size:1.6rem;line-height:1.15}
+.ficha-titulo{font-family:var(--f-titulo);font-weight:600;font-size:1.6rem;line-height:1.15}
 .dialogo .boton,.boton-sec{border-radius:0}
 
 @media (min-width:700px){
   main{padding:0 24px 56px}
   .intro{margin:0 -24px;padding:34px 24px 38px}
   .banda-in{height:78px;padding:0 20px}
-  .logo{width:190px;height:52px}
+  .logo{width:190px}
+  .banda-in{height:90px}
   .carta{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
   .carta .cat:last-child{grid-column:1 / -1}
   .tienda-acciones{grid-template-columns:1fr 1fr;max-width:560px}
@@ -284,7 +292,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 <div id="app"></div>
 <noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
 <script>
-/* Vista de Nevora: la identidad de su tienda online (franja verde, logo negro, serif en itálica) llevada a la carta. */
+/* Vista de Nevora Café: la identidad de @nevora.cafe (palabra nevora + "café" en cursiva, crema sobre verde salvia). */
 const VISTA = {
   pagina(c) {
     const { D, esc, plata, horariosTexto, links, ICON } = c;
@@ -308,7 +316,7 @@ const VISTA = {
       <div class="banda">
         <div class="banda-in">
           <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
-          <h1 class="logo"><span class="sr">Nevora, tienda natural</span></h1>
+          <h1 class="logo"><span class="logo-palabra" aria-hidden="true"></span><em aria-hidden="true">café</em><span class="sr">Nevora café</span></h1>
           <button type="button" class="icono" data-tema-boton></button>
         </div>
       </div>
@@ -353,7 +361,7 @@ const VISTA = {
       </div>
 
       <footer class="pie">
-        <span class="pie-logo" aria-hidden="true"></span>
+        <span class="pie-logo" aria-hidden="true"><span class="logo-palabra"></span><em>café</em></span>
         <section aria-labelledby="t-horarios">
           <h2 id="t-horarios" class="titulo-3">Horarios${D.horariosAConfirmar ? ' <small>(a confirmar)</small>' : ''}</h2>
           <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>

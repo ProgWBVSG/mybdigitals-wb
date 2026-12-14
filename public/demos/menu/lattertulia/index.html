@@ -4,118 +4,79 @@
 <meta charset="utf-8">
 <script>
 /* =====================================================================
-   DATOS DEL MENÚ DE LATTERTULIA: todo lo que se cambia está acá abajo.
+   DATOS DE LA CARTA DE LATTERTULIA: todo lo que se cambia está acá abajo.
+   Fuentes (14/12/2026):
+     - Logo (la tulipa de latte art) y colores (azul noche y crema): su perfil de Instagram
+       @lattertulia.cafe, los mismos que usa su tarjeta de fidelización en demos/tarjeta/lattertulia.
+     - "Café boutique" y panificación propia de masa madre: circuitogastronomico.com y su Facebook.
+     - Harinas orgánicas y formato para llevar: posteo de TikTok de terceros.
+     - Grano de Brasil de Rito tostadores: nota de viapais.com.ar.
+   NO hay carta ni precios públicos: figuran como "Precio en el local" hasta que el local los pase.
    ---------------------------------------------------------------------
-   ATENCIÓN: no encontramos la carta, los horarios ni el logo de Lattertulia.
-   TODA la carta, los precios y los horarios son de EJEMPLO para mostrar el diseño.
-   Sólo el Instagram (@lattertulia.cafe) es real; la dirección es de una lista de terceros.
-   Mientras  cartaDeEjemplo: true  se ve un aviso arriba de la carta.
-   ---------------------------------------------------------------------
-   Cambiar un precio ...... editá el número, sin puntos (4300). Chico/grande: precios: { c: 4300, g: 4900 }.
-   Agotar un producto ..... disponible: false  (y true cuando vuelve).
-   Sumar un producto ...... copiá una línea de la misma categoría y cambiá id, nombre y precio.
-   Sumar una categoría .... copiá un bloque { id, nombre, preguntas: [...], productos: [...] }.
-   Preguntas de tertulia .. cada categoría tiene las suyas; se cambian tocando "Otra pregunta".
-   Sumar una promo ........ agregá una línea en  promos  (si está vacío, la sección no aparece).
-   Horarios ............... 0 = domingo ... 6 = sábado. Dos turnos = dos pares.
+   Poner un precio ......... cambiá  precio: null  por el número, sin puntos (precio: 4800).
+   Sumar un producto ....... copiá una línea de la misma categoría y cambiá id, nombre y precio.
+   Horarios ................ 0 = domingo ... 6 = sábado.
    ===================================================================== */
-const PEDIDO_ACTIVO = true;
+const PEDIDO_ACTIVO = false;   // sin precios no se puede sumar un pedido
 
 const DATOS = {
-  cartaDeEjemplo: true,
   local: {
     nombre: 'Lattertulia', slug: 'lattertulia',
-    calle: 'José Manuel Estrada 284', barrio: 'Plaza España, Nueva Córdoba',   // A CONFIRMAR (lista de terceros)
+    calle: 'José Manuel Estrada 284', barrio: 'Plaza España, Nueva Córdoba',
     instagram: 'lattertulia.cafe',
     whatsapp: null,
     url: 'https://www.mybdigitals.com/demos/menu/lattertulia/'
   },
   actualizado: '14/12/2026',
   textos: {
-    bajada: 'Café de especialidad frente a Plaza España.',
-    pedidoVacio: 'Elegí algo de la carta y sumalo. Después se lo mostrás a quien te atiende.'
+    titular: 'Café boutique',
+    frase: 'Panificación propia de masa madre, con harinas orgánicas.',
+    sinPrecio: 'Precio en el local'
   },
-  horarios: { // EJEMPLO
-    1: [['08:00', '20:00']], 2: [['08:00', '20:00']], 3: [['08:00', '20:00']], 4: [['08:00', '20:00']], 5: [['08:00', '20:00']],
-    6: [['09:00', '13:00'], ['16:00', '20:00']],
-    0: []
+  // A CONFIRMAR: horarios de un posteo de terceros
+  horarios: {
+    1: [['08:00', '21:00']], 2: [['08:00', '21:00']], 3: [['08:00', '21:00']], 4: [['08:00', '21:00']], 5: [['08:00', '21:00']], 6: [['08:00', '21:00']],
+    0: [['16:00', '21:00']]
   },
-  etiquetas: {
-    frio: { nombre: 'Frío' },
-    'sin-cafe': { nombre: 'Sin café' },
-    vegano: { nombre: 'Vegano' },
-    'sin-tacc': { nombre: 'Sin TACC' }
-  },
-  filtros: ['frio', 'sin-cafe', 'vegano', 'sin-tacc'],
-  extras: {
-    vegetal: { nombre: 'Leche vegetal', precio: 900 } // EJEMPLO
-  },
+  horariosAConfirmar: true,
+  etiquetas: {},
+  filtros: [],
+  extras: {},
   categorias: [
-    { id: 'cafe', nombre: 'Café', variantesNombre: 'Tamaño',
-      variantes: [{ id: 'c', nombre: 'Chico' }, { id: 'g', nombre: 'Grande' }],
-      preguntas: ['¿Primer café del día o ya vas por el tercero?', '¿Con quién fue la última charla larga que tuviste en un café?', '¿Qué conversación tenés pendiente hace rato?'],
-      productos: [ // EJEMPLO: toda la categoría
-        { id: 'espresso', nombre: 'Espresso', precio: 3200 },
-        { id: 'cortado', nombre: 'Cortado', precios: { c: 3600, g: 4100 }, extras: ['vegetal'] },
-        { id: 'latte', nombre: 'Latte', precios: { c: 4300, g: 4900 }, extras: ['vegetal'] },
-        { id: 'capuccino', nombre: 'Capuccino', alias: 'capuchino cappuccino', precios: { c: 4400, g: 5000 }, extras: ['vegetal'] },
-        { id: 'flat-white', nombre: 'Flat white', precio: 4600, extras: ['vegetal'] },
-        { id: 'filtrado', nombre: 'Filtrado del día', desc: 'Método y origen cambian según la semana.', alias: 'v60 filtro', precio: 4800 }
+    { id: 'cafe', nombre: 'Café', desc: 'Grano de Brasil de Rito tostadores. Para tomar ahí o llevar.',
+      productos: [
+        { id: 'cafe-boutique', nombre: 'Café de especialidad', desc: 'Preguntá en la barra cómo lo preparan hoy.', alias: 'espresso latte capuccino cortado', precio: null }
       ] },
-    { id: 'frio', nombre: 'Frío', etiquetas: ['frio'],
-      preguntas: ['¿Qué tema te hace perder la noción del tiempo?', '¿Siesta cordobesa o vuelta por la plaza?', '¿Cuál fue la mejor idea que te salió charlando?'],
-      productos: [ // EJEMPLO
-        { id: 'cold-brew', nombre: 'Cold brew', precio: 5200 },
-        { id: 'iced-latte', nombre: 'Iced latte', precio: 4900, extras: ['vegetal'] },
-        { id: 'espresso-tonic', nombre: 'Espresso tonic', precio: 5000 },
-        { id: 'limonada', nombre: 'Limonada de menta y jengibre', precio: 4200, etiquetas: ['sin-cafe', 'vegano'] }
-      ] },
-    { id: 'picar', nombre: 'Para picar',
-      preguntas: ['¿Qué te pediste la primera vez que viniste a la plaza?', '¿Salado a la mañana o sos de los que arrancan con dulce?', '¿A quién traerías a esta mesa?'],
-      productos: [ // EJEMPLO
-        { id: 'medialunas', nombre: 'Medialunas', desc: 'Vienen dos.', precio: 2800 },
-        { id: 'tostado', nombre: 'Tostado de jamón y queso', alias: 'sandwich', precio: 6500 },
-        { id: 'tostado-sin-tacc', nombre: 'Tostado sin TACC', alias: 'sandwich celiaco', precio: 7200, etiquetas: ['sin-tacc'] },
-        { id: 'avocado', nombre: 'Tostada de palta', desc: 'Pan de masa madre, palta y semillas.', alias: 'avocado toast', precio: 7800, etiquetas: ['vegano'] }
-      ] },
-    { id: 'dulce', nombre: 'Dulce',
-      preguntas: ['¿Cuál es el postre de tu infancia?', '¿Compartís la porción o es toda tuya?', '¿Qué receta de familia te gustaría probar de nuevo?'],
-      productos: [ // EJEMPLO
-        { id: 'cookie', nombre: 'Cookie de chocolate', alias: 'galleta', precio: 3500 },
-        { id: 'budin', nombre: 'Budín de limón', precio: 3800 },
-        { id: 'brownie', nombre: 'Brownie', precio: 4200, disponible: false }, // EJEMPLO: agotado para mostrar el estado
-        { id: 'cheesecake', nombre: 'Cheesecake de frutos rojos', precio: 5500 },
-        { id: 'alfajor-sin-tacc', nombre: 'Alfajor sin TACC', precio: 3000, etiquetas: ['sin-tacc'] }
+    { id: 'masa-madre', nombre: 'Masa madre', desc: 'Todo lo hacen ellos, con masa madre y harinas orgánicas.',
+      productos: [
+        { id: 'panificacion', nombre: 'Panificación de masa madre', desc: 'Preguntá qué salió del horno hoy.', alias: 'pan croissant medialuna', precio: null }
       ] }
   ],
   promos: [],
   promosNota: '',
   pendientes: [
-    'La carta real con precios: todo lo de esta página es de ejemplo.',
-    'Logo y 3 o 4 fotos propias.',
-    'Horarios (los de esta página son de ejemplo).',
-    'Dirección exacta: José Manuel Estrada 284 sale de una lista de terceros.',
-    'Si el nombre viene de "latte" + "tertulia" (es nuestra lectura).',
-    'Promos vigentes, WhatsApp y qué leches vegetales tienen.'
+    'La carta completa con precios (hoy sólo figura lo que se sabe por notas y redes).',
+    'Horarios: salen de un posteo de terceros.',
+    '2 o 3 fotos propias de productos.'
   ]
 };
 </script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lattertulia | Carta</title>
-<meta name="description" content="Carta de Lattertulia, café de especialidad en Plaza España, Nueva Córdoba.">
+<meta name="description" content="Carta de Lattertulia, café boutique y panificación propia de masa madre en José Manuel Estrada 284, Plaza España, Nueva Córdoba.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lattertulia | Carta">
-<meta property="og:description" content="Carta de Lattertulia, café de especialidad en Plaza España, Nueva Córdoba.">
+<meta property="og:description" content="Carta de Lattertulia, café boutique y panificación propia de masa madre en José Manuel Estrada 284, Plaza España, Nueva Córdoba.">
 <meta property="og:image" content="https://www.mybdigitals.com/demos/menu/lattertulia/og.png">
 <meta property="og:url" content="https://www.mybdigitals.com/demos/menu/lattertulia/">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#E9EBEF">
+<meta name="theme-color" content="#0B1D3F">
 <script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-lattertulia')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Lattertulia"}</script>
 <style>
 /* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
@@ -196,225 +157,170 @@ body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-/* ---- Lattertulia: tokens. Jacarandá (la flor de Nueva Córdoba en diciembre) sobre granito de plaza ---- */
+/* ---- Lattertulia: identidad de @lattertulia.cafe (azul noche #0B1D3F, crema #ECE5DD, Schibsted Grotesk) ---- */
 :root{
-  --f-titulo:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-titulo:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-texto:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --jacaranda:#5B3EA0;
-  --jacaranda-suave:#DDD3F2;
-  --espuma:#B07A4F;
-  --fondo:#E9EBEF;          /* granito */
-  --superficie:#F7F8FA;     /* papel */
-  --tinta:#1D1A24;
-  --tenue:#545064;
-  --linea:#CDD0D8;
-  --linea-fuerte:#8E8A9C;
-  --acento:#5B3EA0; --acento-tinta:#FFFFFF;
-  --foco:#5B3EA0;
-  --hover:#E0E3E9;
-  --radio:4px; --radio-hoja:10px;
-  --alto-nav:58px;
+  --noche:#0B1D3F; --panel:#132A55; --crema:#ECE5DD; --cobre:#A0602E;
+  --fondo:#F6F2EC; --superficie:#FFFFFF; --tinta:#0B1D3F; --tenue:#4C5874; --linea:#DED7CE;
+  --acento:#0B1D3F; --acento-tinta:#ECE5DD; --foco:#A0602E;
+  --radio:14px; --radio-hoja:18px; --alto-nav:150px;
   color-scheme:light;
 }
 [data-tema="oscuro"]{
-  --jacaranda:#B8A1EE;
-  --jacaranda-suave:#2E2442;
-  --espuma:#D6A77C;
-  --fondo:#15121B;
-  --superficie:#1F1A27;
-  --tinta:#EEEAF4;
-  --tenue:#B3ABC2;
-  --linea:#322B3D;
-  --linea-fuerte:#6C6480;
-  --acento:#B8A1EE; --acento-tinta:#15121B;
-  --foco:#D6A77C;
-  --hover:#221C2B;
+  --fondo:#0B1D3F; --superficie:#132A55; --tinta:#ECE5DD; --tenue:#A9B3C7; --linea:#2A4170;
+  --acento:#ECE5DD; --acento-tinta:#0B1D3F; --foco:#D19A6A; --cobre:#D19A6A;
   color-scheme:dark;
 }
-body{font-size:1.0625rem;line-height:1.55}
-.saltar{position:absolute;left:16px;top:-60px;z-index:50;padding:10px 14px;background:var(--acento);color:var(--acento-tinta);border-radius:var(--radio)}
+.saltar{position:absolute;left:16px;top:-60px;z-index:60;padding:10px 14px;background:var(--acento);color:var(--acento-tinta);border-radius:10px}
 .saltar:focus{top:12px}
-.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;border:1.5px solid var(--linea-fuerte)}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--crema)}
 
-/* ---- cabecera ---- */
-.cabecera{padding:20px 20px 4px;display:grid;gap:8px;max-width:1120px;margin-inline:auto}
-.cabecera-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.marca{font-family:var(--f-titulo);font-weight:400;font-size:clamp(2.1rem,10vw,3.4rem);line-height:1;letter-spacing:-.015em;color:var(--jacaranda)}
-.bajada{font-size:1.05rem}
-.estado{font-weight:600}
-.estado::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.5em;border-radius:50%;background:var(--linea-fuerte)}
-.estado[data-abierto="true"]::before{background:var(--jacaranda)}
-.enlaces{display:flex;flex-wrap:wrap;gap:4px 16px}
-.enlace{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:600}
-.aviso-ejemplo{margin-top:6px;padding:10px 14px;border-left:4px solid var(--espuma);background:var(--superficie);font-size:.95rem}
+/* cabecera: la tulipa crema sobre azul noche, como su perfil */
+.cabeza{position:sticky;top:0;z-index:20;background:var(--noche)}
+.banda{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:96px;padding:0 10px}
+.logo{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--crema)}
+.tulipa{display:block;width:52px;height:41px;background:currentColor;-webkit-mask:url(/demos/menu/lattertulia/img/tulipa.png) center/contain no-repeat;mask:url(/demos/menu/lattertulia/img/tulipa.png) center/contain no-repeat}
+.logo b{font:800 1.25rem/1 var(--f-titulo);letter-spacing:.16em;text-transform:uppercase}
+.tabs{background:var(--noche);border-top:1px solid #2A4170}
+.tabs-in{max-width:1080px;margin:0 auto;display:flex;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;height:50px;padding:0 16px;text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9B3C7;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--crema);border-bottom-color:var(--crema)}
 
-/* ---- pestañas subrayadas ---- */
-.pegajosa{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px;height:var(--alto-nav);margin-top:14px;padding:0 20px;background:var(--fondo);border-bottom:1px solid var(--linea-fuerte)}
-.pestanas{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;align-self:stretch}
-.pestanas::-webkit-scrollbar{display:none}
-.pestanas a{flex:none;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;color:var(--tenue);border-bottom:3px solid transparent;white-space:nowrap}
-.pestanas a[aria-current]{color:var(--tinta);border-bottom-color:var(--jacaranda)}
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px;outline:none}
 
-/* ---- carta ---- */
-main{padding:0 20px 56px;max-width:1120px;margin-inline:auto;outline:none}
-.buscador{display:grid;gap:12px;padding:22px 0 0;max-width:640px}
-.campo{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 4px;border-bottom:2px solid var(--tinta)}
-.campo:focus-within{border-color:var(--jacaranda);outline:3px solid var(--foco);outline-offset:4px}
-.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1.1rem;min-height:48px}
+/* intro: el platito crema de la tarjeta, sobre las baldosas de la plaza */
+.intro{margin:0 -16px;padding:30px 20px 34px;text-align:center;display:grid;gap:10px;justify-items:center;
+  background:repeating-linear-gradient(90deg,#1A3263 0 38px,#142A55 38px 40px),#142A55;color:var(--crema)}
+.titular{font:800 clamp(2rem,9vw,3.2rem)/1 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase}
+.frase{font-size:clamp(1.02rem,4.2vw,1.2rem);line-height:1.4;max-width:30ch;text-wrap:balance}
+.dire{color:#C9C2BA;font-size:.92rem}
+
+.buscador{display:grid;gap:8px;margin-top:22px}
+.campo{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;border:1px solid var(--linea);border-radius:999px;background:var(--superficie);color:var(--tenue)}
+.campo:focus-within{border-color:var(--tinta);outline:3px solid var(--foco);outline-offset:2px}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1rem;min-height:48px;color:var(--tinta)}
 .campo input::placeholder{color:var(--tenue)}
-.filtros{display:flex;flex-wrap:wrap;gap:4px 18px}
-.filtro{min-height:44px;padding:0 2px;font-weight:600;color:var(--tenue);border-bottom:2px solid var(--linea-fuerte)}
-.filtro[aria-pressed="true"]{color:var(--tinta);border-bottom:3px solid var(--jacaranda)}
-.filtro[aria-pressed="true"]::before{content:"✓ ";color:var(--jacaranda)}
-.resultado{display:flex;align-items:center;gap:12px;min-height:24px;font-weight:600;color:var(--tenue)}
-.resultado .boton-texto{min-height:44px;padding:0 4px;color:var(--tinta)}
+.resultado{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--tenue)}
+.resultado:not(:has(:not(:empty):not([hidden]))){display:none}
+.resultado .boton-texto{min-height:44px;color:var(--tinta);text-decoration:underline}
 
-.seccion{padding-top:44px;display:grid;gap:14px}
-.charla{display:grid;gap:10px;align-content:start;justify-items:start}
-.charla h2,.pie h2{font-family:var(--f-titulo);font-weight:400;font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.1}
-.pie h2 small{font-family:var(--f-texto);font-size:.9rem;color:var(--tenue)}
-/* la firma: la pregunta escrita como diálogo de novela */
-.pregunta{font-family:var(--f-titulo);font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.35;color:var(--jacaranda);max-width:24ch;text-wrap:pretty}
-.pregunta::before{content:"—"}
-.pregunta.nueva{animation:turno .45s ease}
-@keyframes turno{from{opacity:0;transform:translateY(6px)}}
-.otra{min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:var(--jacaranda);text-decoration-thickness:2px;text-underline-offset:5px}
-.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
-.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;min-height:52px;padding:14px 0;text-align:left;border-bottom:1px solid var(--linea)}
-.item-nombre{font-weight:700;font-size:1.08rem}
-.item>.precio,.item>.precios{grid-column:2;grid-row:1;align-self:baseline}
-.precios{display:grid;justify-items:end;gap:0}
-.precios .tam{font-size:.85rem;color:var(--tenue)}
-.precio{font-weight:600}
-.item-desc{grid-column:1/-1;color:var(--tenue);max-width:52ch}
-.item-etqs{grid-column:1/-1;font-size:.9rem;color:var(--jacaranda);font-weight:600}
-.agotado{font-size:.85rem;font-weight:600;color:var(--espuma)}
-[data-tema="claro"] .agotado,:root:not([data-tema]) .agotado{color:#8A5530}
-[data-agotado] .precio{text-decoration:line-through;color:var(--tenue)}
-@media (hover:hover){.item:hover{background:var(--hover)}}
+.titulo-2{font:800 1.35rem/1.15 var(--f-titulo);letter-spacing:.08em;text-transform:uppercase}
+.titulo-3{font:800 1.05rem/1.2 var(--f-titulo);letter-spacing:.06em;text-transform:uppercase}
+.titulo-3 small{font-weight:500;font-size:.78rem;letter-spacing:0;text-transform:none;color:var(--tenue)}
+.cat{margin-top:34px;scroll-margin-top:var(--alto-nav)}
+.cat-desc{color:var(--tenue);margin-top:6px;font-size:.95rem}
+.lista{list-style:none;margin:10px 0 0;padding:0}
+.fila{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.fila-texto{flex:1;min-width:0;display:grid;gap:4px}
+.fila-nombre{font-weight:700;font-size:1.05rem}
+.fila-desc{color:var(--tenue);font-size:.92rem}
+.fila-precio{flex:none;font-weight:700;padding-top:2px}
+.fila-precio.sin{font-weight:500;font-size:.82rem;color:var(--tenue);padding-top:5px}
 
-.vacio{display:grid;gap:8px;justify-items:start;padding:40px 0}
-.vacio-titulo{font-family:var(--f-titulo);font-size:1.5rem}
+.aviso-carta{margin-top:40px;padding:24px 20px;border-radius:18px;background:var(--noche);color:var(--crema);display:grid;gap:10px;justify-items:center;text-align:center}
+[data-tema="oscuro"] .aviso-carta{background:var(--superficie)}
+.aviso-carta p{color:#C9C2BA;max-width:40ch}
+.boton-crema{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;background:var(--crema);color:var(--noche);text-decoration:none;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.9rem}
+.boton-linea{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--tinta);border-radius:999px;color:var(--tinta)}
 
-.pie{display:grid;gap:14px;margin-top:64px;padding-top:28px;border-top:1px solid var(--tinta);max-width:640px}
-.horarios{display:grid;gap:4px;margin:8px 0 0}
+.vacio{display:grid;gap:8px;justify-items:start;padding:36px 0}
+
+.pie{display:grid;gap:14px;margin-top:48px;padding:28px 0 0;border-top:1px solid var(--linea)}
+.pie-logo{display:flex;align-items:center;gap:10px;color:var(--tinta)}
+.pie-logo .tulipa{width:36px;height:28px}
+.pie-logo b{font:800 1rem/1 var(--f-titulo);letter-spacing:.16em;text-transform:uppercase}
+.horarios{display:grid;gap:4px;margin-top:8px}
 .horarios div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:12px}
 .horarios dt{font-weight:700}
 .horarios dd{margin:0}
-.actualizado{color:var(--tenue);font-size:.95rem}
-.pendientes{padding:16px;border:1.5px dashed var(--linea-fuerte)}
-.pendientes h2{font-size:1.25rem!important}
-.pendientes ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:.95rem}
+.enlaces{display:flex;flex-wrap:wrap;gap:8px}
+.enlace{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;font-weight:600}
+.actualizado{color:var(--tenue);font-size:.88rem}
 
-/* ficha */
-.ficha-titulo{font-family:var(--f-titulo);font-weight:400;font-size:1.8rem;line-height:1.1}
-.etq{font-size:.9rem;font-weight:600;color:var(--jacaranda)}
-.etq+.etq::before{content:", ";color:var(--tenue)}
-
-@media (min-width:640px){
-  .cabecera,main{padding-inline:32px}
-  .pegajosa{padding-inline:max(32px,calc((100% - 1120px) / 2 + 32px))}
+@media (min-width:700px){
+  main{padding:0 24px 56px}
+  .intro{margin:0 -24px;padding:44px 24px 48px}
+  .banda{height:110px;padding:0 20px}
+  .tulipa{width:64px;height:50px}
+  .logo b{font-size:1.5rem}
+  .carta{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 }
-/* compu: libro abierto. La pregunta queda fija a la izquierda mientras leés la carta. */
-@media (min-width:1024px){
-  .seccion{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding-top:64px}
-  .charla{position:sticky;top:calc(var(--alto-nav) + 28px)}
-  .pregunta{font-size:2rem;max-width:18ch}
-  .lista{margin-top:10px}
-}
-.precio{font-variant-numeric:lining-nums}
-.buscador+.seccion{padding-top:28px}
-.resultado:not(:has(:not(:empty):not([hidden]))){min-height:0}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
 <script>
-/* Vista de Lattertulia: cada categoría abre con una pregunta de tertulia, escrita como diálogo. */
+/* Vista de Lattertulia: la identidad de @lattertulia.cafe (tulipa de latte art crema sobre azul noche, nombre en grotesca). */
 const VISTA = {
   pagina(c) {
-    const { D, esc, plata, variantes, horariosTexto, links, ICON } = c;
-    const precios = p => {
-      const vs = variantes(p);
-      if (vs.length === 1 && !vs[0].nombre) return `<b class="precio">${plata(vs[0].precio)}</b>`;
-      return `<span class="precios">${vs.map(v => `<span><span class="tam">${esc(v.nombre)}</span> <b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>`;
-    };
-    const item = p => `<li data-p="${p.id}"${p.disponible === false ? ' data-agotado' : ''}><button type="button" class="item" data-abrir="${p.id}">
-      <span class="item-nombre">${esc(p.nombre)}${p.disponible === false ? ' <span class="agotado">hoy no hay</span>' : ''}</span>
-      ${precios(p)}
-      ${p.desc ? `<span class="item-desc">${esc(p.desc)}</span>` : ''}
-      ${(p.etiquetas || []).filter(e => !(p.cat.etiquetas || []).includes(e)).length ? `<span class="item-etqs">${p.etiquetas.filter(e => !(p.cat.etiquetas || []).includes(e)).map(e => esc(D.etiquetas[e].nombre)).join(', ')}</span>` : ''}
-    </button></li>`;
-    const navs = D.categorias.map(k => ({ id: k.id, nombre: k.nombre })).concat(D.promos.length ? [{ id: 'promos', nombre: 'Promos' }] : []);
-    const enlaces = links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${l.nombre}</span></a>`).join('');
+    const { D, esc, plata, horariosTexto, links, ICON } = c;
+    const fila = p => `<li data-p="${p.id}">
+      <div class="fila">
+        <span class="fila-texto">
+          <span class="fila-nombre">${esc(p.nombre)}</span>
+          ${p.desc ? `<span class="fila-desc">${esc(p.desc)}</span>` : ''}
+        </span>
+        <span class="fila-precio${p.precio == null ? ' sin' : ''}">${p.precio == null ? esc(D.textos.sinPrecio) : plata(p.precio)}</span>
+      </div></li>`;
+    const ig = D.local.instagram && `https://www.instagram.com/${D.local.instagram}/`;
 
     return `<a class="saltar" href="#carta">Ir a la carta</a>
-    <header class="cabecera">
-      <div class="cabecera-top">
-        <h1 class="marca">Lattertulia</h1>
+    <div class="cabeza">
+      <div class="banda">
+        <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
+        <h1 class="logo"><i class="tulipa" aria-hidden="true"></i><b>Lattertulia</b><span class="sr">, café de especialidad</span></h1>
         <button type="button" class="icono" data-tema-boton></button>
       </div>
-      <p class="bajada">${esc(D.textos.bajada)}</p>
-      <p class="estado" data-estado></p>
-      <div class="enlaces">${enlaces}</div>
-      ${D.cartaDeEjemplo ? '<p class="aviso-ejemplo" role="note">Carta de ejemplo: los productos, precios y horarios todavía no son los de Lattertulia.</p>' : ''}
-    </header>
-
-    <div class="pegajosa">
-      <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
-      <nav class="pestanas" data-scroller aria-label="Ir a una categoría">${navs.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</nav>
+      <nav class="tabs" data-scroller aria-label="Secciones"><div class="tabs-in">${D.categorias.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</div></nav>
     </div>
 
     <main id="carta" tabindex="-1">
+      <section class="intro" aria-label="Lattertulia">
+        <p class="titular">${esc(D.textos.titular)}</p>
+        <p class="frase">${esc(D.textos.frase)}</p>
+        <p class="dire">${esc(D.local.calle)}, ${esc(D.local.barrio)}</p>
+      </section>
+
       <form class="buscador" data-buscador role="search">
         <label for="buscar" class="sr">Buscar en la carta</label>
-        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá un café, algo dulce…" autocomplete="off" enterkeyhint="search"></div>
-        <div class="filtros" role="group" aria-label="Filtrar la carta">${D.filtros.map(f => `<button type="button" class="filtro" data-filtro="${f}" aria-pressed="false">${esc(D.etiquetas[f].nombre)}</button>`).join('')}</div>
-        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá café, masa madre…" autocomplete="off" enterkeyhint="search"></div>
+        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver todo</button></p>
       </form>
 
-      ${D.categorias.map(k => `<section class="seccion" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
-        <div class="charla">
-          <h2 id="t-${k.id}">${esc(k.nombre)}</h2>
-          ${k.preguntas?.length ? `<p class="pregunta" data-pregunta="${k.id}" data-n="0" aria-live="polite">${esc(k.preguntas[0])}</p>
-          <button type="button" class="otra" data-otra="${k.id}" aria-label="Otra pregunta para charlar sobre ${esc(k.nombre)}">Otra pregunta</button>` : ''}
-        </div>
-        <ul class="lista">${k.productos.map(item).join('')}</ul>
+      <div class="carta">
+      ${D.categorias.map(k => `<section class="cat" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <h2 id="t-${k.id}" class="titulo-2">${esc(k.nombre)}</h2>
+        ${k.desc ? `<p class="cat-desc">${esc(k.desc)}</p>` : ''}
+        <ul class="lista">${k.productos.map(fila).join('')}</ul>
       </section>`).join('')}
-
-      <div class="vacio" data-vacio hidden>
-        <p class="vacio-titulo">—¿Y eso? No está en la carta.</p>
-        <p>Probá con otra palabra o mirá la carta completa.</p>
-        <button type="button" class="boton-sec" data-limpiar>Ver toda la carta</button>
       </div>
 
-      ${D.promos.length ? `<section class="seccion" id="cat-promos" data-seccion="promos" aria-labelledby="t-promos">
-        <div class="charla"><h2 id="t-promos">Promos</h2>${D.promosNota ? `<p class="nota">${esc(D.promosNota)}</p>` : ''}</div>
-        <ul class="lista promos">${D.promos.map(p => `<li><b>${esc(p.titulo)}</b> ${esc(p.detalle)}</li>`).join('')}</ul>
+      ${ig ? `<section class="aviso-carta" aria-labelledby="t-mas">
+        <h2 id="t-mas" class="titulo-3">Más de Lattertulia</h2>
+        <p>Fotos de sus productos y novedades, en su Instagram.</p>
+        <a class="boton-crema" href="${esc(ig)}" target="_blank" rel="noopener">${ICON.ig}<span>Ver @${esc(D.local.instagram)}</span></a>
       </section>` : ''}
 
+      <div class="vacio" data-vacio hidden>
+        <p class="titulo-2">No lo encontramos.</p>
+        <p>Probá con otra palabra o mirá todo.</p>
+        <button type="button" class="boton-linea" data-limpiar>Ver todo</button>
+      </div>
+
       <footer class="pie">
+        <span class="pie-logo" aria-hidden="true"><i class="tulipa"></i><b>Lattertulia</b></span>
         <section aria-labelledby="t-horarios">
-          <h2 id="t-horarios">Horarios${D.cartaDeEjemplo ? ' <small>(de ejemplo)</small>' : ''}</h2>
+          <h2 id="t-horarios" class="titulo-3">Horarios${D.horariosAConfirmar ? ' <small>(a confirmar)</small>' : ''}</h2>
           <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
         </section>
         <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}.</p>
-        <div class="enlaces">${enlaces}</div>
-        <p class="actualizado">Precios actualizados al ${esc(D.actualizado)}.</p>
-        ${D.pendientes.length ? `<section class="pendientes" aria-labelledby="t-pend"><h2 id="t-pend">Para confirmar con Lattertulia</h2><ul>${D.pendientes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+        <div class="enlaces">${links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${esc(l.nombre)}</span></a>`).join('')}</div>
+        <p class="actualizado">Carta actualizada al ${esc(D.actualizado)}.</p>
       </footer>
     </main>`;
-  },
-  despues({ D }) {
-    // "Otra pregunta": rota las preguntas de la categoría
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-otra]'); if (!b) return;
-      const k = D.categorias.find(k => k.id === b.dataset.otra), p = document.querySelector(`[data-pregunta="${k.id}"]`);
-      const n = (+p.dataset.n + 1) % k.preguntas.length;
-      p.dataset.n = n; p.textContent = k.preguntas[n];
-      p.classList.remove('nueva'); void p.offsetWidth; p.classList.add('nueva');
-    });
   }
 };
 </script>
