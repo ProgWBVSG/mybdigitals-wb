@@ -40,7 +40,7 @@
       <h2 id="titulo-planilla">Libro de clientes</h2>
       <p class="fecha" id="fecha"></p>
       <label for="buscar" class="nota" style="color:var(--tinta-suave)">Nombre o número de tarjeta</label>
-      <input id="buscar" type="search" placeholder="Tomás o 0101" autocomplete="off">
+      <input id="buscar" type="search" placeholder="Nombre o 1234" autocomplete="off">
       <div class="pestanas" role="tablist" id="pestanas"></div>
       <ul class="renglones" id="clientes"></ul>
     </section>
@@ -59,7 +59,6 @@
         <button class="btn chico" type="button" id="abrir-nuevo">Nuevo cliente</button>
         <button class="btn linea chico" type="button" id="abrir-nfc">Tarjeta NFC del mostrador</button>
       </div>
-      <button class="enlace nota" type="button" id="reiniciar" style="margin-top:12px">Volver a los datos de ejemplo</button>
     </div>
   </main>
 </div>
@@ -365,10 +364,6 @@
     else avisar("Seleccioná el enlace y copialo a mano.");
   });
 
-  $("#reiniciar").addEventListener("click", () => {
-    if (!confirm("¿Borrar los cambios y volver a los datos de ejemplo?")) return;
-    T.reiniciar(); elegido = ""; pintar(); avisar("Datos de ejemplo restaurados.");
-  });
 
   window.addEventListener("tarjeta:cambio", pintar);
   // En la página de ejemplo se entra sin PIN, para mostrar el panel de una.

@@ -24,15 +24,7 @@ window.MARCA = {
     "--acento": "#A8E8FA", "--acento-2": "#5FC3DF", "--sobre-acento": "#0E1A1F", "--sobre-sello": "#121011",
     "--caramelo": "#E8B17B", "--madera": "#7E340F",
   },
-  semilla: [
-    ["Mica Ferreyra", [30, 26, 21, 16, 12, 8, 5, 2]],
-    ["Juan Cruz Ledesma", [14, 9, 6, 1]],
-    ["Flor Bustos", [60, 41, 22]],
-    ["Nacho Peralta", [8, 3]],
-    ["Cami Olmedo", [25, 20, 17, 13, 10, 7, 4, 1, 0]],
-    ["Santi Moyano", [90, 55]],
-    ["Agus Carranza", [5]],
-  ],
+  semilla: [], // arranca vacía: los clientes reales se suman solos
   // Logo real en blanco y negro: el vaso en línea fina y las letras delante, cortando la línea.
   logoHtml: '<span class="cartel"><svg class="cartel-vaso" viewBox="0 0 150 150" aria-hidden="true">' +
     '<path class="luz" d="M28 34c0-9 6-15 15-15h64c9 0 15 6 15 15v4c5 1 8 5 8 10v6c0 5-4 9-9 9h-1l-10 66c-1 8-7 13-15 13H54c-8 0-14-5-15-13L29 63h-1c-5 0-9-4-9-9v-6c0-5 3-9 9-10z"/>' +

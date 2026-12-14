@@ -66,13 +66,6 @@
     <button class="btn linea cerca entra" style="--i:7" id="cerca" type="button" aria-pressed="false">Avisarme cuando pase cerca</button>
     <section class="sucursales entra" style="--i:8" id="sucursales" hidden></section>
 
-    <section class="prueba" id="prueba" hidden>
-      <p class="rotulo">Para probar la demo</p>
-      <div class="pila">
-        <button class="btn linea chico" type="button" data-probar="nfc">Acercar el celular al NFC</button>
-        <button class="btn linea chico" type="button" data-probar="cerca">Pasar cerca del local</button>
-      </div>
-    </section>
   </section>
 </main>
 
@@ -289,14 +282,6 @@
   $("#club-no").addEventListener("click", () => hojaClub.close());
   hojaClub.addEventListener("click", (ev) => { if (ev.target === hojaClub) hojaClub.close(); });
 
-  /* Botones de prueba: sólo con ?demo=1 */
-  if (new URLSearchParams(location.search).get("demo") === "1") $("#prueba").hidden = false;
-  $("#prueba").addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-probar]");
-    if (!b) return;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (b.dataset.probar === "nfc") selloNfc(); else avisarCerca();
-  });
 
   /* Detalles de movimiento, sólo con mouse: la tarjeta se inclina y las cajas tienen un foco de luz. */
   if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

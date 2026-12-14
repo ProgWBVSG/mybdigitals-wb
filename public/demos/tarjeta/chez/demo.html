@@ -16,12 +16,8 @@
 <main class="muestra">
   <div class="logo entra" data-logo></div>
   <h1 class="entra" style="--i:1">Tu tarjeta de sellos, en el celular.</h1>
-  <p>Probá las dos formas de sumar un sello y el aviso por cercanía.</p>
+  <p>La tarjeta de tus clientes y tu panel.</p>
 
-  <div class="controles">
-    <button class="btn linea chico" type="button" data-simular="nfc">Acercar el celular al NFC</button>
-    <button class="btn linea chico" type="button" data-simular="cerca">Pasar cerca del local</button>
-  </div>
 
   <div class="selector" role="tablist">
     <button class="pestana" type="button" role="tab" data-vista="cliente" aria-selected="true">Tu cliente</button>
@@ -31,7 +27,7 @@
   <div class="vistas entra" style="--i:3">
     <section class="vista activa" data-vista="cliente">
       <h2>Lo que ve <em>tu cliente</em></h2>
-      <div class="celular"><iframe id="marco-cliente" src="index.html?c=0101" title="Tarjeta del cliente"></iframe></div>
+      <div class="celular"><iframe id="marco-cliente" src="index.html" title="Tarjeta del cliente"></iframe></div>
     </section>
     <section class="vista" data-vista="dueno">
       <h2>Lo que ves <em>vos</em></h2>
@@ -55,13 +51,6 @@
   document.querySelector(".selector").addEventListener("click", (e) => {
     const boton = e.target.closest("[data-vista]");
     if (boton) mostrar(boton.dataset.vista);
-  });
-  // Los botones de prueba le hablan a la tarjeta del cliente, que es donde pasa todo.
-  document.querySelector(".controles").addEventListener("click", (e) => {
-    const boton = e.target.closest("[data-simular]");
-    if (!boton) return;
-    mostrar("cliente");
-    document.getElementById("marco-cliente").contentWindow.postMessage({ marca: T.CONFIG.id, tipo: boton.dataset.simular }, "*");
   });
 })();
 </script>

@@ -24,15 +24,7 @@ window.MARCA = {
     "--acento": "#7E7738", "--acento-2": "#5E5926", "--sobre-acento": "#FFFFFF", "--sobre-sello": "#FFFFFF",
     "--oliva": "#A39A5A", "--madera": "#D9BC8F",
   },
-  semilla: [
-    ["Lucía Bazán", [30, 26, 21, 16, 12, 8, 5, 2]],
-    ["Martín Ochoa", [14, 9, 6, 1]],
-    ["Vale Quinteros", [60, 41, 22]],
-    ["Franco Allende", [8, 3]],
-    ["Pilar Echenique", [25, 20, 17, 13, 10, 7, 4, 1, 0]],
-    ["Germán Sosa", [90, 55]],
-    ["Delfi Arias", [5]],
-  ],
+  semilla: [], // arranca vacía: los clientes reales se suman solos
   // Como en la fachada: vapor sobre la C, "CHEZ", el arco "DESPERTÁ TUS SENTIDOS" y "café y deli" en cursiva.
   logoHtml: '<span class="chez" role="img" aria-label="CHEZ café y deli">' +
     '<svg class="chez-vapor" viewBox="0 0 30 64" aria-hidden="true"><path d="M17 62c-9-6-11-13-5-20s6-12-1-18c-5-4-5-10 1-15 2-2 5-3 7-6"/></svg>' +

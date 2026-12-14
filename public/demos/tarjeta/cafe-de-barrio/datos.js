@@ -43,7 +43,7 @@
         SUCS.length ? { suc: SUCS[(i + (k % 2 ? 0 : k)) % SUCS.length].id } : {})),
     }));
     // Socios de la cuota mensual: tres al día y uno con la cuota vencida.
-    [[0, 70, 18], [2, 41, 11], [6, 130, 24], [3, 100, -12]].forEach(([i, desde, hasta]) => {
+    [[0, 70, 18], [2, 41, 11], [6, 130, 24], [3, 100, -12]].filter(([i]) => clientes[i]).forEach(([i, desde, hasta]) => {
       clientes[i].socio = { desde: hace(desde), pagoHasta: hace(-hasta) };
     });
     return { clientes, sig: 101 + base.length };
@@ -102,7 +102,7 @@
     if (pendientes) return;
     try {
       let { datos } = await pedir();
-      if (!datos.clientes.length) ({ datos } = await pedir({ accion: "sembrar", clientes: semilla().clientes }));
+      if (!datos.clientes.length && semilla().clientes.length) ({ datos } = await pedir({ accion: "sembrar", clientes: semilla().clientes }));
       enLinea = true;
       if (!pendientes) ponerServidor(datos.clientes);
     } catch (e) { enLinea = false; }
