@@ -56,12 +56,15 @@ body{background:#E9E6DE}
 .hero{border-radius:22px;border:2.5px solid #263068;box-shadow:-7px 7px 0 #263068;overflow:hidden}
 .hero::before{border:2px solid #EC6A39;border-radius:6px}
 /* Escenas animadas con los dibujos de su carta (escenas_bruncheria.py): una por sección, al lado del título */
-#s-brunch,#s-cafe,#s-dulce,#s-bebidas,#s-vermut{position:relative}
-#s-brunch>h2,#s-cafe>h2,#s-dulce>h2,#s-bebidas>h2,#s-vermut>h2{display:flex;align-items:flex-end;min-height:var(--alto);padding-right:var(--ancho);margin-bottom:10px}
-#s-brunch::after,#s-cafe::after,#s-dulce::after,#s-bebidas::after,#s-vermut::after{content:"";position:absolute;top:0;right:-6px;width:var(--ancho);aspect-ratio:var(--ar);background:var(--esc) center bottom/contain no-repeat;pointer-events:none}
+#s-brunch,#s-bebidas,#s-vermut{position:relative}
+#s-brunch>h2,#s-bebidas>h2,#s-vermut>h2{display:flex;align-items:flex-end;min-height:var(--alto);padding-right:var(--ancho);margin-bottom:10px}
+#s-brunch::after,#s-bebidas::after,#s-vermut::after{content:"";position:absolute;top:0;right:-6px;width:var(--ancho);aspect-ratio:var(--ar);background:var(--esc) center bottom/contain no-repeat;pointer-events:none}
 #s-brunch{--esc:url(propias/esc-brunch.svg);--ar:300/265;--ancho:50%;--alto:clamp(150px,44vw,212px)}
-#s-cafe{--esc:url(propias/esc-cafe.svg);--ar:420/390;--ancho:50%;--alto:clamp(160px,46vw,224px)}
-#s-dulce{--esc:url(propias/esc-dulce.svg);--ar:460/300;--ancho:56%;--alto:clamp(132px,38vw,186px)}
+.fila img[src*="ilu-"]{border:2px solid #263068}
+/* mesas de punta a punta: se salen del margen de la carta */
+#s-dulce::before,#s-cafe::before{content:"";display:block;margin:0 -22px 14px;background:url(propias/esc-cafe.svg) center/100% 100% no-repeat}
+#s-cafe::before{aspect-ratio:780/390}
+#s-dulce::before{aspect-ratio:780/330;background-image:url(propias/esc-dulce.svg)}
 #s-bebidas{--esc:url(propias/esc-bebidas.svg);--ar:420/560;--ancho:42%;--alto:clamp(186px,55vw,266px)}
 #s-vermut{--esc:url(propias/esc-vermut.svg);--ar:500/460;--ancho:52%;--alto:clamp(170px,47vw,240px)}
 /* el botón del mozo: lo llama la mancha */
