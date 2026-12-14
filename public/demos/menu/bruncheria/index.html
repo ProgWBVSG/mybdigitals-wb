@@ -44,5 +44,18 @@
   <div class="ar-abajo"><p class="ar-pista" data-ar-pista></p><div class="ar-btns"><button class="ar-sec" data-ar-mover hidden>Mover</button><button class="ar-sec" data-ar-girar hidden>Girar</button><button class="btn" data-ar-agregar>Agregar</button></div></div>
 </div>
 <script type="module" src="cliente.js"></script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.documentElement.classList.add('ojos-vivos');
+let x=0,y=0,raf=0,t=0;
+const mover=()=>{raf=0;document.querySelectorAll('.mancha').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;
+const cx=r.left+r.width*.34,cy=r.top+r.height*.29,a=Math.atan2(y-cy,x-cx),d=Math.min(1,Math.hypot(x-cx,y-cy)/160),p=m.querySelector('.pupilas');
+if(p){p.style.animation='none';p.style.transform='translate('+(Math.cos(a)*17*d).toFixed(1)+'px,'+(Math.sin(a)*17*d).toFixed(1)+'px)';}});};
+const soltar=()=>document.querySelectorAll('.mancha .pupilas').forEach(p=>{p.style.transform='';p.style.animation='';});
+const mirar=(px,py)=>{x=px;y=py;if(!raf)raf=requestAnimationFrame(mover);clearTimeout(t);t=setTimeout(soltar,2200);};
+addEventListener('pointermove',e=>mirar(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>mirar(e.clientX,e.clientY),{passive:true});
+const alCampo=e=>{const c=e.target;if(!c.matches||!c.matches('input'))return;const r=c.getBoundingClientRect();mirar(r.left+Math.min(r.width-12,16+(c.value||'').length*9),r.top+r.height/2);};
+document.addEventListener('focusin',alCampo);document.addEventListener('input',alCampo);
+})();</script>
 </body>
 </html>

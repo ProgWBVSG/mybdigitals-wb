@@ -34,4 +34,42 @@ body{background:#E9E6DE}
 .tarjeta-casa{background:#fff}
 .tarjeta-casa header b{font:600 19px var(--serif);text-transform:uppercase}
 .sello.on{font:600 clamp(13px,4vw,17px) var(--serif);color:#EC6A39;border-color:#EC6A39}
+/* ── Interfaz propia: la carta de papel de Bruncheria, no la plantilla ── */
+@media (max-width:599px){body{background:#F6F4F0}}
+.encab,.tabs{background:rgba(246,244,240,.97)}
+.bru .mancha{width:50px;height:55px}
+/* pestañas: letra redonda y el subrayado naranja hecho a mano, como el lema */
+.tabs button{font:600 15px/1 var(--serif);text-transform:uppercase;letter-spacing:.03em;color:#9396AE;padding-bottom:13px}
+.tabs button.on{color:var(--tinta);border-color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5C20 2.5 34 6.5 52 4S88 2 118 4.5' fill='none' stroke='%23EC6A39' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom 2px/100% 7px no-repeat}
+/* títulos con la sombra rayada del logotipo */
+.sec>h2{font:700 clamp(25px,7.4vw,30px)/1.1 var(--serif);letter-spacing:.015em;margin-bottom:6px;
+  text-shadow:-1px 1px 0 #F6F4F0,-2px 2px 0 #263068,-3px 3px 0 #F6F4F0,-4px 4px 0 #263068,-5px 5px 0 #F6F4F0,-6px 6px 0 #263068}
+/* platos: fotos con la silueta de la mancha, separadores rayados */
+.fila img{border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:#E4E6F1}
+.fila-w{border-bottom:0;background:repeating-linear-gradient(90deg,#C9CBDA 0 6px,transparent 6px 10px) left bottom/100% 1.5px no-repeat}
+.fila-w:last-child{background:none}
+.fila .top b{font:600 18px/1.25 var(--serif)}
+.fila .top .p{font:600 16px var(--serif);color:var(--tinta)}
+.fila-w .mas{border:2px solid var(--tinta);color:var(--tinta)}
+/* recomendado: una figurita pegada, borde marino y sombra corrida */
+.sec:has(.hero){padding-left:6px}
+.hero{border-radius:22px;border:2.5px solid #263068;box-shadow:-7px 7px 0 #263068;overflow:hidden}
+.hero::before{border:2px solid #EC6A39;border-radius:6px}
+/* Escenas animadas con los dibujos de su carta (escenas_bruncheria.py): una por sección, al lado del título */
+#s-brunch,#s-cafe,#s-dulce,#s-bebidas,#s-vermut{position:relative}
+#s-brunch>h2,#s-cafe>h2,#s-dulce>h2,#s-bebidas>h2,#s-vermut>h2{display:flex;align-items:flex-end;min-height:var(--alto);padding-right:var(--ancho);margin-bottom:10px}
+#s-brunch::after,#s-cafe::after,#s-dulce::after,#s-bebidas::after,#s-vermut::after{content:"";position:absolute;top:0;right:-6px;width:var(--ancho);aspect-ratio:var(--ar);background:var(--esc) center bottom/contain no-repeat;pointer-events:none}
+#s-brunch{--esc:url(propias/esc-brunch.svg);--ar:300/265;--ancho:50%;--alto:clamp(150px,44vw,212px)}
+#s-cafe{--esc:url(propias/esc-cafe.svg);--ar:395/458;--ancho:46%;--alto:clamp(176px,52vw,250px)}
+#s-dulce{--esc:url(propias/esc-dulce.svg);--ar:420/276;--ancho:56%;--alto:clamp(124px,36vw,176px)}
+#s-bebidas{--esc:url(propias/esc-bebidas.svg);--ar:420/560;--ancho:42%;--alto:clamp(186px,55vw,266px)}
+#s-vermut{--esc:url(propias/esc-vermut.svg);--ar:500/460;--ancho:52%;--alto:clamp(170px,47vw,240px)}
+/* el botón del mozo: lo llama la mancha */
+.btn-mesa{background:#263068!important;color:#fff!important;border:0!important;border-radius:16px!important}
+.btn-mesa small{color:rgba(255,255,255,.75)!important}
+.btn-mesa svg{display:none}
+.btn-mesa::before{content:"";flex:none;width:30px;height:33px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 646 706'%3E%3Cpath fill='%23F6F4F0' d='M645 353C645 540 520 706 330 705C140 705 0 610 0 420C0 190 120 0 322 0C520 0 645 170 645 353Z'/%3E%3Ccircle cx='190' cy='230' r='62' fill='%23263068'/%3E%3Ccircle cx='400' cy='230' r='62' fill='%23263068'/%3E%3Ccircle cx='200' cy='238' r='26' fill='%23F6F4F0'/%3E%3Ccircle cx='410' cy='238' r='26' fill='%23F6F4F0'/%3E%3C/svg%3E") center/contain no-repeat}
+/* tarjeta de la casa: el borde rayado de la tarjeta real */
+.tarjeta-casa{border:8px solid transparent;border-radius:18px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(90deg,#263068 0 2px,#fff 2px 5px) border-box;box-shadow:0 0 0 2px #263068}
+.ojos-vivos .mancha .pupilas{transition:transform .18s ease-out}
 @media (prefers-reduced-motion:reduce){.mancha .ojos{animation:none}}

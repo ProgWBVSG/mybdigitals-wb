@@ -76,6 +76,16 @@ dialog::backdrop{background:rgba(38,48,104,.55)}
 .socio b,.movs b{font-weight:600;font-size:1rem;text-transform:none}
 .local{color:var(--tinta);background:#fff}
 .firma a{color:var(--naranja)}
+/* Dibujos de su carta, animados: el mozo pasea bajo el alta y dos copas brindan sobre la tarjeta */
+#alta::after{content:"";display:block;width:min(62%,250px);aspect-ratio:300/265;margin:26px auto 0;background:url(propias/esc-brunch.svg) center/contain no-repeat}
+#vista::before{content:"";display:block;width:min(52%,210px);aspect-ratio:340/190;margin:4px auto -6px;background:url(propias/esc-brindis.svg) center/contain no-repeat}
+/* Interfaz propia: títulos con la sombra rayada del logotipo, campos con borde marino */
+.estado h1,.bienvenida h1,main>h1{text-shadow:-1px 1px 0 #F6F4F0,-2px 2px 0 #263068,-3px 3px 0 #F6F4F0,-4px 4px 0 #263068,-5px 5px 0 #F6F4F0,-6px 6px 0 #263068}
+input[type=text],input[type=tel],input[type=search],input[type=password]{border:2px solid #263068;border-radius:12px}
+input[type=text]:focus,input[type=tel]:focus,input[type=search]:focus,input[type=password]:focus{outline:0;box-shadow:-4px 4px 0 #EC6A39}
+.btn{box-shadow:-5px 5px 0 #EC6A39}
+.btn:active{transform:translate(-3px,3px);box-shadow:-2px 2px 0 #EC6A39}
+.ojos-vivos .mancha .pupilas{transition:transform .18s ease-out}
 @media (prefers-reduced-motion:reduce){.mancha .ojos,.mancha .pupilas,.sello.nuevo .ojitos{animation:none}}
 
 .lateral .logo,.cel-top .logo{display:flex;justify-content:center;background:var(--carbon);border-radius:8px;padding:8px 10px;margin:0}

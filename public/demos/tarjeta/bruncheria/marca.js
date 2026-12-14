@@ -33,3 +33,16 @@ window.MARCA.selloIcono = function (c) {
   return '<g transform="translate(22 18) scale(.077)"><path fill="' + c + '" d="M645 353C645 540 520 706 330 705C140 705 0 610 0 420C0 190 120 0 322 0C520 0 645 170 645 353Z"/>' +
     '<g class="ojitos"><circle cx="190" cy="230" r="58" fill="' + ojo + '"/><circle cx="400" cy="230" r="58" fill="' + ojo + '"/><circle cx="200" cy="240" r="24" fill="' + c + '"/><circle cx="410" cy="240" r="24" fill="' + c + '"/></g></g>';
 };
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.documentElement.classList.add('ojos-vivos');
+let x=0,y=0,raf=0,t=0;
+const mover=()=>{raf=0;document.querySelectorAll('.mancha').forEach(m=>{const r=m.getBoundingClientRect();if(!r.width)return;
+const cx=r.left+r.width*.34,cy=r.top+r.height*.29,a=Math.atan2(y-cy,x-cx),d=Math.min(1,Math.hypot(x-cx,y-cy)/160),p=m.querySelector('.pupilas');
+if(p){p.style.animation='none';p.style.transform='translate('+(Math.cos(a)*17*d).toFixed(1)+'px,'+(Math.sin(a)*17*d).toFixed(1)+'px)';}});};
+const soltar=()=>document.querySelectorAll('.mancha .pupilas').forEach(p=>{p.style.transform='';p.style.animation='';});
+const mirar=(px,py)=>{x=px;y=py;if(!raf)raf=requestAnimationFrame(mover);clearTimeout(t);t=setTimeout(soltar,2200);};
+addEventListener('pointermove',e=>mirar(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>mirar(e.clientX,e.clientY),{passive:true});
+const alCampo=e=>{const c=e.target;if(!c.matches||!c.matches('input'))return;const r=c.getBoundingClientRect();mirar(r.left+Math.min(r.width-12,16+(c.value||'').length*9),r.top+r.height/2);};
+document.addEventListener('focusin',alCampo);document.addEventListener('input',alCampo);
+})();
