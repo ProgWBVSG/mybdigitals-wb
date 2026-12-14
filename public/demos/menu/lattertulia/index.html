@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<script>
+/* =====================================================================
+   DATOS DEL MENÚ DE LATTERTULIA: todo lo que se cambia está acá abajo.
+   ---------------------------------------------------------------------
+   ATENCIÓN: no encontramos la carta, los horarios ni el logo de Lattertulia.
+   TODA la carta, los precios y los horarios son de EJEMPLO para mostrar el diseño.
+   Sólo el Instagram (@lattertulia.cafe) es real; la dirección es de una lista de terceros.
+   Mientras  cartaDeEjemplo: true  se ve un aviso arriba de la carta.
+   ---------------------------------------------------------------------
+   Cambiar un precio ...... editá el número, sin puntos (4300). Chico/grande: precios: { c: 4300, g: 4900 }.
+   Agotar un producto ..... disponible: false  (y true cuando vuelve).
+   Sumar un producto ...... copiá una línea de la misma categoría y cambiá id, nombre y precio.
+   Sumar una categoría .... copiá un bloque { id, nombre, preguntas: [...], productos: [...] }.
+   Preguntas de tertulia .. cada categoría tiene las suyas; se cambian tocando "Otra pregunta".
+   Sumar una promo ........ agregá una línea en  promos  (si está vacío, la sección no aparece).
+   Horarios ............... 0 = domingo ... 6 = sábado. Dos turnos = dos pares.
+   ===================================================================== */
+const PEDIDO_ACTIVO = true;
+
+const DATOS = {
+  cartaDeEjemplo: true,
+  local: {
+    nombre: 'Lattertulia', slug: 'lattertulia',
+    calle: 'José Manuel Estrada 284', barrio: 'Plaza España, Nueva Córdoba',   // A CONFIRMAR (lista de terceros)
+    instagram: 'lattertulia.cafe',
+    whatsapp: null,
+    url: 'https://www.mybdigitals.com/demos/menu/lattertulia/'
+  },
+  actualizado: '14/12/2026',
+  textos: {
+    bajada: 'Café de especialidad frente a Plaza España.',
+    pedidoVacio: 'Elegí algo de la carta y sumalo. Después se lo mostrás a quien te atiende.'
+  },
+  horarios: { // EJEMPLO
+    1: [['08:00', '20:00']], 2: [['08:00', '20:00']], 3: [['08:00', '20:00']], 4: [['08:00', '20:00']], 5: [['08:00', '20:00']],
+    6: [['09:00', '13:00'], ['16:00', '20:00']],
+    0: []
+  },
+  etiquetas: {
+    frio: { nombre: 'Frío' },
+    'sin-cafe': { nombre: 'Sin café' },
+    vegano: { nombre: 'Vegano' },
+    'sin-tacc': { nombre: 'Sin TACC' }
+  },
+  filtros: ['frio', 'sin-cafe', 'vegano', 'sin-tacc'],
+  extras: {
+    vegetal: { nombre: 'Leche vegetal', precio: 900 } // EJEMPLO
+  },
+  categorias: [
+    { id: 'cafe', nombre: 'Café', variantesNombre: 'Tamaño',
+      variantes: [{ id: 'c', nombre: 'Chico' }, { id: 'g', nombre: 'Grande' }],
+      preguntas: ['¿Primer café del día o ya vas por el tercero?', '¿Con quién fue la última charla larga que tuviste en un café?', '¿Qué conversación tenés pendiente hace rato?'],
+      productos: [ // EJEMPLO: toda la categoría
+        { id: 'espresso', nombre: 'Espresso', precio: 3200 },
+        { id: 'cortado', nombre: 'Cortado', precios: { c: 3600, g: 4100 }, extras: ['vegetal'] },
+        { id: 'latte', nombre: 'Latte', precios: { c: 4300, g: 4900 }, extras: ['vegetal'] },
+        { id: 'capuccino', nombre: 'Capuccino', alias: 'capuchino cappuccino', precios: { c: 4400, g: 5000 }, extras: ['vegetal'] },
+        { id: 'flat-white', nombre: 'Flat white', precio: 4600, extras: ['vegetal'] },
+        { id: 'filtrado', nombre: 'Filtrado del día', desc: 'Método y origen cambian según la semana.', alias: 'v60 filtro', precio: 4800 }
+      ] },
+    { id: 'frio', nombre: 'Frío', etiquetas: ['frio'],
+      preguntas: ['¿Qué tema te hace perder la noción del tiempo?', '¿Siesta cordobesa o vuelta por la plaza?', '¿Cuál fue la mejor idea que te salió charlando?'],
+      productos: [ // EJEMPLO
+        { id: 'cold-brew', nombre: 'Cold brew', precio: 5200 },
+        { id: 'iced-latte', nombre: 'Iced latte', precio: 4900, extras: ['vegetal'] },
+        { id: 'espresso-tonic', nombre: 'Espresso tonic', precio: 5000 },
+        { id: 'limonada', nombre: 'Limonada de menta y jengibre', precio: 4200, etiquetas: ['sin-cafe', 'vegano'] }
+      ] },
+    { id: 'picar', nombre: 'Para picar',
+      preguntas: ['¿Qué te pediste la primera vez que viniste a la plaza?', '¿Salado a la mañana o sos de los que arrancan con dulce?', '¿A quién traerías a esta mesa?'],
+      productos: [ // EJEMPLO
+        { id: 'medialunas', nombre: 'Medialunas', desc: 'Vienen dos.', precio: 2800 },
+        { id: 'tostado', nombre: 'Tostado de jamón y queso', alias: 'sandwich', precio: 6500 },
+        { id: 'tostado-sin-tacc', nombre: 'Tostado sin TACC', alias: 'sandwich celiaco', precio: 7200, etiquetas: ['sin-tacc'] },
+        { id: 'avocado', nombre: 'Tostada de palta', desc: 'Pan de masa madre, palta y semillas.', alias: 'avocado toast', precio: 7800, etiquetas: ['vegano'] }
+      ] },
+    { id: 'dulce', nombre: 'Dulce',
+      preguntas: ['¿Cuál es el postre de tu infancia?', '¿Compartís la porción o es toda tuya?', '¿Qué receta de familia te gustaría probar de nuevo?'],
+      productos: [ // EJEMPLO
+        { id: 'cookie', nombre: 'Cookie de chocolate', alias: 'galleta', precio: 3500 },
+        { id: 'budin', nombre: 'Budín de limón', precio: 3800 },
+        { id: 'brownie', nombre: 'Brownie', precio: 4200, disponible: false }, // EJEMPLO: agotado para mostrar el estado
+        { id: 'cheesecake', nombre: 'Cheesecake de frutos rojos', precio: 5500 },
+        { id: 'alfajor-sin-tacc', nombre: 'Alfajor sin TACC', precio: 3000, etiquetas: ['sin-tacc'] }
+      ] }
+  ],
+  promos: [],
+  promosNota: '',
+  pendientes: [
+    'La carta real con precios: todo lo de esta página es de ejemplo.',
+    'Logo y 3 o 4 fotos propias.',
+    'Horarios (los de esta página son de ejemplo).',
+    'Dirección exacta: José Manuel Estrada 284 sale de una lista de terceros.',
+    'Si el nombre viene de "latte" + "tertulia" (es nuestra lectura).',
+    'Promos vigentes, WhatsApp y qué leches vegetales tienen.'
+  ]
+};
+</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lattertulia | Carta</title>
+<meta name="description" content="Carta de Lattertulia, café de especialidad en Plaza España, Nueva Córdoba.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lattertulia | Carta">
+<meta property="og:description" content="Carta de Lattertulia, café de especialidad en Plaza España, Nueva Córdoba.">
+<meta property="og:image" content="https://www.mybdigitals.com/demos/menu/lattertulia/og.png">
+<meta property="og:url" content="https://www.mybdigitals.com/demos/menu/lattertulia/">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9EBEF">
+<script>/* tema antes de pintar, para que no parpadee */(function(){var t=new URLSearchParams(location.search).get('tema');try{t=t||localStorage.getItem('tema-lattertulia')}catch(e){}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Lattertulia"}</script>
+<style>
+/* ---- base común: mecánica, no estética (la estética está en el CSS de cada local) ---- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--fondo);color:var(--tinta)}
+html.con-modal{overflow:hidden}
+body{margin:0;min-height:100dvh;font-family:var(--f-texto);font-size:1rem;line-height:1.5;background:var(--fondo);color:var(--tinta);overflow-x:hidden}
+img{max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.precio{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-cat],[data-seccion]{scroll-margin-top:calc(var(--alto-nav,56px) + 12px)}
+#buscar{scroll-margin-top:calc(var(--alto-nav,56px) + 24px)}
+
+/* hoja inferior (celular) / ventana centrada (tablet y compu) */
+.dialogo{border:0;padding:0;margin:auto auto 0;width:100%;max-width:100%;max-height:92dvh;background:transparent;color:var(--tinta);overflow:visible}
+.dialogo::backdrop{background:rgb(0 0 0 / .45)}
+.hoja{position:relative;display:flex;flex-direction:column;gap:14px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--superficie);padding:22px 18px calc(18px + env(safe-area-inset-bottom));border-radius:var(--radio-hoja) var(--radio-hoja) 0 0}
+.dialogo[open] .hoja{animation:sube .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+@media (min-width:768px){.dialogo{margin:auto;max-width:520px}.hoja{border-radius:var(--radio-hoja)}}
+.hoja-cerrar{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radio);color:var(--tinta)}
+.ficha-titulo{padding-right:48px}
+.ficha-grupo{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ficha-grupo legend{padding:0;margin-bottom:8px;font-weight:700}
+.ficha-opciones{display:grid;gap:8px}
+.opcion{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border:2px solid var(--linea);border-radius:var(--radio);cursor:pointer}
+.opcion:has(input:checked){border-color:var(--acento)}
+.opcion:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:2px}
+.opcion input{width:20px;height:20px;margin:0;accent-color:var(--acento);flex:none}
+.opcion span{flex:1}
+.ficha-etqs{display:flex;flex-wrap:wrap;gap:8px}
+.ficha-aviso{font-size:.9rem;color:var(--tenue)}
+.ficha-agotado{color:var(--tinta);font-weight:700}
+.hoja-pie{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));margin:4px -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--superficie)}
+.boton,.boton-sec,.boton-texto{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 18px;border-radius:var(--radio);font-weight:700;text-decoration:none;text-align:center}
+.boton{width:100%;background:var(--acento);color:var(--acento-tinta)}
+.boton .precio{margin-left:auto}
+.boton-sec{border:2px solid currentColor}
+.boton-texto{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* barra de pedido */
+.barra-pedido{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.barra-pedido .boton{pointer-events:auto;max-width:520px;margin:0 auto;display:flex;box-shadow:0 6px 24px rgb(0 0 0 / .22)}
+.barra-pedido .cuenta{min-width:28px;height:28px;padding:0 6px;display:inline-grid;place-items:center;border-radius:99px;background:var(--acento-tinta);color:var(--acento);font-size:.9rem}
+.barra-pedido.latido .boton{animation:latido .35s ease}
+@keyframes latido{50%{transform:scale(1.04)}}
+body:has(.barra-pedido:not([hidden])) main{padding-bottom:88px}
+
+/* pedido */
+.pedido-lista{list-style:none;margin:0;padding:0;display:grid}
+.pedido-linea{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.pedido-nombre{grid-column:1/-1;display:grid}
+.pedido-nombre span{font-size:.9rem;color:var(--tenue)}
+.pedido-cant{display:flex;align-items:center;gap:4px}
+.pedido-cant output{min-width:28px;text-align:center;font-weight:700}
+.paso{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--linea);border-radius:var(--radio)}
+.pedido-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.15rem}
+.pedido-nota{font-size:.9rem;color:var(--tenue)}
+.pedido-acciones{display:grid;gap:10px}
+.pedido-pantalla{display:none}
+.mostrando .hoja-pedido>*:not(.pedido-pantalla){display:none}
+.mostrando .pedido-pantalla{display:grid;gap:16px}
+.pedido-pantalla ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.5rem;line-height:1.25}
+.pedido-pantalla small{display:block;font-size:1rem;color:var(--tenue)}
+.pantalla-total{font-size:1.25rem;font-weight:700}
+
+.aviso{position:fixed;left:50%;bottom:96px;z-index:30;transform:translate(-50%,20px);opacity:0;max-width:calc(100% - 32px);padding:10px 16px;border-radius:var(--radio);background:var(--tinta);color:var(--fondo);font-size:.95rem;pointer-events:none;transition:opacity .2s,transform .2s}
+.aviso.visible{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* ---- Lattertulia: tokens. Jacarandá (la flor de Nueva Córdoba en diciembre) sobre granito de plaza ---- */
+:root{
+  --f-titulo:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-texto:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --jacaranda:#5B3EA0;
+  --jacaranda-suave:#DDD3F2;
+  --espuma:#B07A4F;
+  --fondo:#E9EBEF;          /* granito */
+  --superficie:#F7F8FA;     /* papel */
+  --tinta:#1D1A24;
+  --tenue:#545064;
+  --linea:#CDD0D8;
+  --linea-fuerte:#8E8A9C;
+  --acento:#5B3EA0; --acento-tinta:#FFFFFF;
+  --foco:#5B3EA0;
+  --hover:#E0E3E9;
+  --radio:4px; --radio-hoja:10px;
+  --alto-nav:58px;
+  color-scheme:light;
+}
+[data-tema="oscuro"]{
+  --jacaranda:#B8A1EE;
+  --jacaranda-suave:#2E2442;
+  --espuma:#D6A77C;
+  --fondo:#15121B;
+  --superficie:#1F1A27;
+  --tinta:#EEEAF4;
+  --tenue:#B3ABC2;
+  --linea:#322B3D;
+  --linea-fuerte:#6C6480;
+  --acento:#B8A1EE; --acento-tinta:#15121B;
+  --foco:#D6A77C;
+  --hover:#221C2B;
+  color-scheme:dark;
+}
+body{font-size:1.0625rem;line-height:1.55}
+.saltar{position:absolute;left:16px;top:-60px;z-index:50;padding:10px 14px;background:var(--acento);color:var(--acento-tinta);border-radius:var(--radio)}
+.saltar:focus{top:12px}
+.icono{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;border:1.5px solid var(--linea-fuerte)}
+
+/* ---- cabecera ---- */
+.cabecera{padding:20px 20px 4px;display:grid;gap:8px;max-width:1120px;margin-inline:auto}
+.cabecera-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.marca{font-family:var(--f-titulo);font-weight:400;font-size:clamp(2.1rem,10vw,3.4rem);line-height:1;letter-spacing:-.015em;color:var(--jacaranda)}
+.bajada{font-size:1.05rem}
+.estado{font-weight:600}
+.estado::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.5em;border-radius:50%;background:var(--linea-fuerte)}
+.estado[data-abierto="true"]::before{background:var(--jacaranda)}
+.enlaces{display:flex;flex-wrap:wrap;gap:4px 16px}
+.enlace{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:600}
+.aviso-ejemplo{margin-top:6px;padding:10px 14px;border-left:4px solid var(--espuma);background:var(--superficie);font-size:.95rem}
+
+/* ---- pestañas subrayadas ---- */
+.pegajosa{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px;height:var(--alto-nav);margin-top:14px;padding:0 20px;background:var(--fondo);border-bottom:1px solid var(--linea-fuerte)}
+.pestanas{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;align-self:stretch}
+.pestanas::-webkit-scrollbar{display:none}
+.pestanas a{flex:none;display:inline-flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:600;color:var(--tenue);border-bottom:3px solid transparent;white-space:nowrap}
+.pestanas a[aria-current]{color:var(--tinta);border-bottom-color:var(--jacaranda)}
+
+/* ---- carta ---- */
+main{padding:0 20px 56px;max-width:1120px;margin-inline:auto;outline:none}
+.buscador{display:grid;gap:12px;padding:22px 0 0;max-width:640px}
+.campo{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 4px;border-bottom:2px solid var(--tinta)}
+.campo:focus-within{border-color:var(--jacaranda);outline:3px solid var(--foco);outline-offset:4px}
+.campo input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:1.1rem;min-height:48px}
+.campo input::placeholder{color:var(--tenue)}
+.filtros{display:flex;flex-wrap:wrap;gap:4px 18px}
+.filtro{min-height:44px;padding:0 2px;font-weight:600;color:var(--tenue);border-bottom:2px solid var(--linea-fuerte)}
+.filtro[aria-pressed="true"]{color:var(--tinta);border-bottom:3px solid var(--jacaranda)}
+.filtro[aria-pressed="true"]::before{content:"✓ ";color:var(--jacaranda)}
+.resultado{display:flex;align-items:center;gap:12px;min-height:24px;font-weight:600;color:var(--tenue)}
+.resultado .boton-texto{min-height:44px;padding:0 4px;color:var(--tinta)}
+
+.seccion{padding-top:44px;display:grid;gap:14px}
+.charla{display:grid;gap:10px;align-content:start;justify-items:start}
+.charla h2,.pie h2{font-family:var(--f-titulo);font-weight:400;font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.1}
+.pie h2 small{font-family:var(--f-texto);font-size:.9rem;color:var(--tenue)}
+/* la firma: la pregunta escrita como diálogo de novela */
+.pregunta{font-family:var(--f-titulo);font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.35;color:var(--jacaranda);max-width:24ch;text-wrap:pretty}
+.pregunta::before{content:"—"}
+.pregunta.nueva{animation:turno .45s ease}
+@keyframes turno{from{opacity:0;transform:translateY(6px)}}
+.otra{min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:var(--jacaranda);text-decoration-thickness:2px;text-underline-offset:5px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;min-height:52px;padding:14px 0;text-align:left;border-bottom:1px solid var(--linea)}
+.item-nombre{font-weight:700;font-size:1.08rem}
+.item>.precio,.item>.precios{grid-column:2;grid-row:1;align-self:baseline}
+.precios{display:grid;justify-items:end;gap:0}
+.precios .tam{font-size:.85rem;color:var(--tenue)}
+.precio{font-weight:600}
+.item-desc{grid-column:1/-1;color:var(--tenue);max-width:52ch}
+.item-etqs{grid-column:1/-1;font-size:.9rem;color:var(--jacaranda);font-weight:600}
+.agotado{font-size:.85rem;font-weight:600;color:var(--espuma)}
+[data-tema="claro"] .agotado,:root:not([data-tema]) .agotado{color:#8A5530}
+[data-agotado] .precio{text-decoration:line-through;color:var(--tenue)}
+@media (hover:hover){.item:hover{background:var(--hover)}}
+
+.vacio{display:grid;gap:8px;justify-items:start;padding:40px 0}
+.vacio-titulo{font-family:var(--f-titulo);font-size:1.5rem}
+
+.pie{display:grid;gap:14px;margin-top:64px;padding-top:28px;border-top:1px solid var(--tinta);max-width:640px}
+.horarios{display:grid;gap:4px;margin:8px 0 0}
+.horarios div{display:grid;grid-template-columns:minmax(8em,auto) 1fr;gap:12px}
+.horarios dt{font-weight:700}
+.horarios dd{margin:0}
+.actualizado{color:var(--tenue);font-size:.95rem}
+.pendientes{padding:16px;border:1.5px dashed var(--linea-fuerte)}
+.pendientes h2{font-size:1.25rem!important}
+.pendientes ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:.95rem}
+
+/* ficha */
+.ficha-titulo{font-family:var(--f-titulo);font-weight:400;font-size:1.8rem;line-height:1.1}
+.etq{font-size:.9rem;font-weight:600;color:var(--jacaranda)}
+.etq+.etq::before{content:", ";color:var(--tenue)}
+
+@media (min-width:640px){
+  .cabecera,main{padding-inline:32px}
+  .pegajosa{padding-inline:max(32px,calc((100% - 1120px) / 2 + 32px))}
+}
+/* compu: libro abierto. La pregunta queda fija a la izquierda mientras leés la carta. */
+@media (min-width:1024px){
+  .seccion{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding-top:64px}
+  .charla{position:sticky;top:calc(var(--alto-nav) + 28px)}
+  .pregunta{font-size:2rem;max-width:18ch}
+  .lista{margin-top:10px}
+}
+.precio{font-variant-numeric:lining-nums}
+.buscador+.seccion{padding-top:28px}
+.resultado:not(:has(:not(:empty):not([hidden]))){min-height:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:16px">Para ver la carta activá JavaScript en el navegador.</p></noscript>
+<script>
+/* Vista de Lattertulia: cada categoría abre con una pregunta de tertulia, escrita como diálogo. */
+const VISTA = {
+  pagina(c) {
+    const { D, esc, plata, variantes, horariosTexto, links, ICON } = c;
+    const precios = p => {
+      const vs = variantes(p);
+      if (vs.length === 1 && !vs[0].nombre) return `<b class="precio">${plata(vs[0].precio)}</b>`;
+      return `<span class="precios">${vs.map(v => `<span><span class="tam">${esc(v.nombre)}</span> <b class="precio">${plata(v.precio)}</b></span>`).join('')}</span>`;
+    };
+    const item = p => `<li data-p="${p.id}"${p.disponible === false ? ' data-agotado' : ''}><button type="button" class="item" data-abrir="${p.id}">
+      <span class="item-nombre">${esc(p.nombre)}${p.disponible === false ? ' <span class="agotado">hoy no hay</span>' : ''}</span>
+      ${precios(p)}
+      ${p.desc ? `<span class="item-desc">${esc(p.desc)}</span>` : ''}
+      ${(p.etiquetas || []).filter(e => !(p.cat.etiquetas || []).includes(e)).length ? `<span class="item-etqs">${p.etiquetas.filter(e => !(p.cat.etiquetas || []).includes(e)).map(e => esc(D.etiquetas[e].nombre)).join(', ')}</span>` : ''}
+    </button></li>`;
+    const navs = D.categorias.map(k => ({ id: k.id, nombre: k.nombre })).concat(D.promos.length ? [{ id: 'promos', nombre: 'Promos' }] : []);
+    const enlaces = links().map(l => `<a class="enlace" href="${esc(l.url)}" target="_blank" rel="noopener">${l.icono}<span>${l.nombre}</span></a>`).join('');
+
+    return `<a class="saltar" href="#carta">Ir a la carta</a>
+    <header class="cabecera">
+      <div class="cabecera-top">
+        <h1 class="marca">Lattertulia</h1>
+        <button type="button" class="icono" data-tema-boton></button>
+      </div>
+      <p class="bajada">${esc(D.textos.bajada)}</p>
+      <p class="estado" data-estado></p>
+      <div class="enlaces">${enlaces}</div>
+      ${D.cartaDeEjemplo ? '<p class="aviso-ejemplo" role="note">Carta de ejemplo: los productos, precios y horarios todavía no son los de Lattertulia.</p>' : ''}
+    </header>
+
+    <div class="pegajosa">
+      <button type="button" class="icono lupa" data-ir-buscar aria-label="Buscar en la carta">${ICON.lupa}</button>
+      <nav class="pestanas" data-scroller aria-label="Ir a una categoría">${navs.map(k => `<a href="#cat-${k.id}" data-nav="${k.id}">${esc(k.nombre)}</a>`).join('')}</nav>
+    </div>
+
+    <main id="carta" tabindex="-1">
+      <form class="buscador" data-buscador role="search">
+        <label for="buscar" class="sr">Buscar en la carta</label>
+        <div class="campo">${ICON.lupa}<input id="buscar" type="search" placeholder="Buscá un café, algo dulce…" autocomplete="off" enterkeyhint="search"></div>
+        <div class="filtros" role="group" aria-label="Filtrar la carta">${D.filtros.map(f => `<button type="button" class="filtro" data-filtro="${f}" aria-pressed="false">${esc(D.etiquetas[f].nombre)}</button>`).join('')}</div>
+        <p class="resultado"><span data-resultado aria-live="polite"></span><button type="button" class="boton-texto" data-limpiar hidden>Ver toda la carta</button></p>
+      </form>
+
+      ${D.categorias.map(k => `<section class="seccion" id="cat-${k.id}" data-cat="${k.id}" aria-labelledby="t-${k.id}">
+        <div class="charla">
+          <h2 id="t-${k.id}">${esc(k.nombre)}</h2>
+          ${k.preguntas?.length ? `<p class="pregunta" data-pregunta="${k.id}" data-n="0" aria-live="polite">${esc(k.preguntas[0])}</p>
+          <button type="button" class="otra" data-otra="${k.id}" aria-label="Otra pregunta para charlar sobre ${esc(k.nombre)}">Otra pregunta</button>` : ''}
+        </div>
+        <ul class="lista">${k.productos.map(item).join('')}</ul>
+      </section>`).join('')}
+
+      <div class="vacio" data-vacio hidden>
+        <p class="vacio-titulo">—¿Y eso? No está en la carta.</p>
+        <p>Probá con otra palabra o mirá la carta completa.</p>
+        <button type="button" class="boton-sec" data-limpiar>Ver toda la carta</button>
+      </div>
+
+      ${D.promos.length ? `<section class="seccion" id="cat-promos" data-seccion="promos" aria-labelledby="t-promos">
+        <div class="charla"><h2 id="t-promos">Promos</h2>${D.promosNota ? `<p class="nota">${esc(D.promosNota)}</p>` : ''}</div>
+        <ul class="lista promos">${D.promos.map(p => `<li><b>${esc(p.titulo)}</b> ${esc(p.detalle)}</li>`).join('')}</ul>
+      </section>` : ''}
+
+      <footer class="pie">
+        <section aria-labelledby="t-horarios">
+          <h2 id="t-horarios">Horarios${D.cartaDeEjemplo ? ' <small>(de ejemplo)</small>' : ''}</h2>
+          <dl class="horarios">${horariosTexto().map(h => `<div><dt>${h.dias}</dt><dd>${h.horas}</dd></div>`).join('')}</dl>
+        </section>
+        <p>${esc(D.local.calle)}, ${esc(D.local.barrio)}.</p>
+        <div class="enlaces">${enlaces}</div>
+        <p class="actualizado">Precios actualizados al ${esc(D.actualizado)}.</p>
+        ${D.pendientes.length ? `<section class="pendientes" aria-labelledby="t-pend"><h2 id="t-pend">Para confirmar con Lattertulia</h2><ul>${D.pendientes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+      </footer>
+    </main>`;
+  },
+  despues({ D }) {
+    // "Otra pregunta": rota las preguntas de la categoría
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-otra]'); if (!b) return;
+      const k = D.categorias.find(k => k.id === b.dataset.otra), p = document.querySelector(`[data-pregunta="${k.id}"]`);
+      const n = (+p.dataset.n + 1) % k.preguntas.length;
+      p.dataset.n = n; p.textContent = k.preguntas[n];
+      p.classList.remove('nueva'); void p.offsetWidth; p.classList.add('nueva');
+    });
+  }
+};
+</script>
+<script>
+/* ======================================================================
+   MOTOR DEL MENÚ (común a los tres locales)
+   Para cambiar precios, productos, promos u horarios NO toques esto:
+   todo está en DATOS, arriba de todo en el archivo.
+   ====================================================================== */
+(() => {
+'use strict';
+const D = DATOS, V = VISTA, PEDIDO = typeof PEDIDO_ACTIVO === 'undefined' ? true : !!PEDIDO_ACTIVO;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const plata = n => n == null ? null : '$' + miles(n);
+// "Capuchino", "capuccino" y "CAPPUCCINO" quedan iguales: sin tildes, sin mayúsculas, sin letras dobles, ch=c, z=s, v=b, k=c
+const plegar = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/ch/g, 'c').replace(/k/g, 'c').replace(/z/g, 's').replace(/v/g, 'b')
+  .replace(/([a-z])\1+/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ico = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const ICON = {
+  lupa: ico('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>'),
+  luna: ico('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'),
+  sol: ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  cerrar: ico('<path d="M6 6l12 12M18 6 6 18"/>'),
+  mas: ico('<path d="M12 5v14M5 12h14"/>'),
+  menos: ico('<path d="M5 12h14"/>'),
+  ig: ico('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
+  mapa: ico('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  wa: ico('<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19Z"/>'),
+  tienda: ico('<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')
+};
+
+/* ---------- productos ---------- */
+const PROD = new Map();
+for (const c of D.categorias) for (const p of c.productos) {
+  p.cat = c;
+  // etiquetas automáticas: la variante "Frío" suma la etiqueta frío, la leche vegetal suma "vegetal", etc.
+  const et = new Set(p.etiquetas || []);
+  for (const v of c.variantes || []) if (v.etiqueta && p.precios?.[v.id] != null) et.add(v.etiqueta);
+  for (const x of p.extras || []) if (D.extras[x]?.etiqueta) et.add(D.extras[x].etiqueta);
+  for (const e of c.etiquetas || []) et.add(e);
+  p.etiquetas = [...et];
+  p._t = plegar([p.nombre, p.desc, p.alias, c.nombre, p.grupo, ...(p.etiquetas || []).map(e => D.etiquetas[e]?.nombre), ...(p.animos || []).map(a => D.animos?.find(x => x.id === a)?.nombre)].join(' '));
+  PROD.set(p.id, p);
+}
+const variantes = p => p.precios
+  ? (p.cat.variantes || []).filter(v => p.precios[v.id] != null).map(v => ({ id: v.id, nombre: v.nombre, precio: p.precios[v.id] }))
+  : [{ id: 'u', nombre: '', precio: p.precio ?? null }];
+const desde = p => { const ps = variantes(p).map(v => v.precio).filter(x => x != null); return ps.length ? Math.min(...ps) : null; };
+
+/* ---------- horarios (hora de Córdoba) ---------- */
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const fmtCba = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Cordoba', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+function relojCba(fecha) {
+  const o = {}; for (const x of fmtCba.formatToParts(fecha)) o[x.type] = x.value;
+  return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), min: (+o.hour % 24) * 60 + +o.minute };
+}
+const aMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const hhmm = s => s.replace(/^0/, '');
+// Para probar: agregá ?ahora=2026-12-19T14:00 a la dirección (hora de Córdoba)
+function ahora() {
+  const q = new URLSearchParams(location.search).get('ahora');
+  return q ? new Date(q + (q.length <= 16 ? ':00' : '') + '-03:00') : new Date();
+}
+function estado(fecha = ahora()) {
+  const { dia, min } = relojCba(fecha), H = D.horarios, hoy = H[dia] || [];
+  for (const [a, c] of hoy) if (min >= aMin(a) && min < aMin(c)) {
+    const resta = aMin(c) - min;
+    return { abierto: true, texto: resta <= 30 ? `Abierto, cierra en ${resta} min` : `Abierto ahora, cierra a las ${hhmm(c)}` };
+  }
+  for (const [a] of hoy) if (aMin(a) > min) return { abierto: false, texto: `Cerrado, abre hoy a las ${hhmm(a)}` };
+  for (let k = 1; k <= 7; k++) {
+    const d = (dia + k) % 7, t = H[d];
+    if (t && t.length) return { abierto: false, texto: `Cerrado, abre ${k === 1 ? 'mañana' : 'el ' + DIAS[d]} a las ${hhmm(t[0][0])}` };
+  }
+  return { abierto: false, texto: 'Cerrado' };
+}
+function horariosTexto() {
+  const g = [], cap = s => s[0].toUpperCase() + s.slice(1);
+  for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+    const t = D.horarios[d] || [], k = JSON.stringify(t), u = g[g.length - 1];
+    if (u && u.k === k) u.hasta = d; else g.push({ k, desde: d, hasta: d, t });
+  }
+  return g.map(x => ({
+    dias: x.desde === x.hasta ? cap(DIAS[x.desde]) : `${cap(DIAS[x.desde])} a ${DIAS[x.hasta]}`,
+    horas: x.t.length ? x.t.map(([a, c]) => `${hhmm(a)} a ${hhmm(c)}`).join(' y ') : 'Cerrado'
+  }));
+}
+function pintarEstado() {
+  const e = estado();
+  $$('[data-estado]').forEach(n => { n.textContent = e.texto; n.dataset.abierto = e.abierto; });
+}
+
+/* ---------- enlaces: sólo los que existen en DATOS ---------- */
+function links() {
+  const L = D.local, a = [];
+  if (L.instagram) a.push({ id: 'ig', nombre: 'Instagram', url: `https://www.instagram.com/${L.instagram}/`, icono: ICON.ig });
+  a.push({ id: 'mapa', nombre: 'Cómo llegar', url: L.mapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(L.nombre + ', ' + L.calle + ', Córdoba, Argentina')}`, icono: ICON.mapa });
+  if (L.whatsapp) a.push({ id: 'wa', nombre: 'WhatsApp', url: `https://wa.me/${L.whatsapp}`, icono: ICON.wa });
+  if (L.tienda) a.push({ id: 'tienda', nombre: 'Tienda online', url: L.tienda, icono: ICON.tienda });
+  return a;
+}
+function jsonld() {
+  const L = D.local, en = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let s = $('#ld'); if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld'; document.head.appendChild(s); }
+  s.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: L.nombre, url: L.url || location.href, menu: L.url || location.href,
+    address: { '@type': 'PostalAddress', streetAddress: L.calle, addressLocality: 'Córdoba', addressRegion: 'Córdoba', addressCountry: 'AR' },
+    sameAs: [L.instagram && `https://www.instagram.com/${L.instagram}/`, L.web, L.tienda].filter(Boolean),
+    openingHoursSpecification: Object.entries(D.horarios).flatMap(([d, t]) => t.map(([a, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: en[d], opens: a, closes: c })))
+  });
+}
+
+/* ---------- filtros y búsqueda ---------- */
+const st = { q: '', qs: [], f: new Set(), animo: null };
+function coincide(p) {
+  if (st.qs.length && !st.qs.every(w => p._t.includes(w))) return false;
+  for (const f of st.f) if (!(p.etiquetas || []).includes(f)) return false;
+  if (st.animo && !(p.animos || []).includes(st.animo)) return false;
+  return true;
+}
+function aplicar() {
+  st.qs = plegar(st.q).split(' ').filter(Boolean);
+  let total = 0;
+  for (const c of D.categorias) {
+    let n = 0;
+    for (const p of c.productos) { const ok = coincide(p); n += ok; $$(`[data-p="${p.id}"]`).forEach(e => { e.hidden = !ok; }); }
+    $$(`[data-cat="${c.id}"] [data-grupo]`).forEach(g => { g.hidden = !$$('[data-p]', g).some(e => !e.hidden); });
+    $$(`[data-cat="${c.id}"]`).forEach(e => { e.hidden = !n; });
+    $$(`[data-nav="${c.id}"]`).forEach(e => { e.hidden = !n; });
+    total += n;
+  }
+  const filtrando = !!(st.qs.length || st.f.size || st.animo);
+  document.documentElement.toggleAttribute('data-filtrando', filtrando);
+  $$('[data-vacio]').forEach(e => { e.hidden = total > 0; });
+  $$('[data-resultado]').forEach(e => { e.textContent = filtrando && total ? `${total} ${total === 1 ? 'opción' : 'opciones'}` : (filtrando ? 'Nada por acá' : ''); });
+  $$('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', st.f.has(b.dataset.filtro)));
+  $$('[data-animo]').forEach(b => b.setAttribute('aria-pressed', st.animo === b.dataset.animo));
+  $$('[data-limpiar]').forEach(b => { b.hidden = !filtrando; });
+  return total;
+}
+function limpiar() { st.q = ''; st.f.clear(); st.animo = null; const b = $('#buscar'); if (b) b.value = ''; aplicar(); }
+
+/* ---------- sección activa al scrollear ---------- */
+function espia() {
+  const secciones = $$('[data-cat],[data-seccion]');
+  const marcar = id => {
+    $$('[data-nav]').forEach(a => { if (a.dataset.nav === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    for (const sc of $$('[data-scroller]')) {
+      const a = $(`[data-nav="${id}"]`, sc);
+      if (a && sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: Math.max(0, a.offsetLeft - 56), behavior: reduce ? 'auto' : 'smooth' });
+    }
+  };
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) marcar(e.target.dataset.cat || e.target.dataset.seccion); }, { rootMargin: '-35% 0px -60% 0px' });
+  secciones.forEach(s => io.observe(s));
+}
+
+/* ---------- ficha de producto (hoja inferior) ---------- */
+const KEY = 'pedido-' + D.local.slug;
+let pedido = [];
+try { pedido = (JSON.parse(localStorage.getItem(KEY)) || []).filter(l => PROD.has(l.id)); } catch { pedido = []; }
+const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(pedido)); } catch {} };
+const precioLinea = l => {
+  const v = variantes(PROD.get(l.id)).find(v => v.id === l.v);
+  if (!v || v.precio == null) return null;
+  return v.precio + (l.x || []).reduce((s, x) => s + (D.extras[x]?.precio || 0), 0);
+};
+const detalleLinea = l => {
+  const p = PROD.get(l.id), v = variantes(p).find(v => v.id === l.v);
+  return [v?.nombre, l.o, ...(l.x || []).map(x => D.extras[x]?.nombre)].filter(Boolean).join(', ');
+};
+const etqHTML = id => V.etiqueta ? V.etiqueta(id, ctx) : `<span class="etq">${esc(D.etiquetas[id]?.nombre || id)}</span>`;
+
+let fichaP = null, volverA = null;
+function abrirDialogo(dlg) { volverA = document.activeElement; document.documentElement.classList.add('con-modal'); dlg.showModal(); }
+function cerrarDialogo(dlg) { if (dlg.open) dlg.close(); }
+function ficha(id) {
+  const p = PROD.get(id); if (!p) return;
+  fichaP = p;
+  const vs = variantes(p), dlg = $('#ficha'), c = p.cat;
+  const agotado = p.disponible === false, sePide = PEDIDO && !c.tienda && !agotado;
+  const opc = p.opciones ? `<fieldset class="ficha-grupo"><legend>${esc(p.opciones.nombre)}</legend><div class="ficha-opciones">${p.opciones.lista.map((o, i) => `<label class="opcion"><input type="radio" name="o" value="${esc(o)}" ${i ? '' : 'checked'}><span>${esc(o)}</span></label>`).join('')}</div></fieldset>` : '';
+  const vsHTML = vs.length > 1 || vs[0].nombre ? `<fieldset class="ficha-grupo"><legend>${esc(c.variantesNombre || 'Elegí')}</legend><div class="ficha-opciones">${vs.map((v, i) => `<label class="opcion"><input type="radio" name="v" value="${v.id}" ${i ? '' : 'checked'}><span>${esc(v.nombre)}</span><b class="precio">${plata(v.precio) ?? 'a confirmar'}</b></label>`).join('')}</div></fieldset>` : '';
+  const exHTML = (p.extras || []).length ? `<fieldset class="ficha-grupo"><legend>Extras</legend><div class="ficha-opciones">${p.extras.map(x => `<label class="opcion"><input type="checkbox" name="x" value="${x}"><span>${esc(D.extras[x].nombre)}</span><b class="precio">+${plata(D.extras[x].precio)}</b></label>`).join('')}</div></fieldset>` : '';
+  dlg.innerHTML = `<form method="dialog" class="hoja" aria-labelledby="ficha-titulo">
+    <button type="button" class="hoja-cerrar" data-cerrar aria-label="Cerrar ficha">${ICON.cerrar}</button>
+    ${V.fichaCabeza ? V.fichaCabeza(p, ctx) : ''}
+    <h2 id="ficha-titulo" class="ficha-titulo">${esc(p.nombre)}</h2>
+    ${p.desc ? `<p class="ficha-desc">${esc(p.desc)}</p>` : ''}
+    ${(p.etiquetas || []).length ? `<p class="ficha-etqs">${p.etiquetas.map(etqHTML).join('')}</p>` : ''}
+    ${p.ejemplo ? '<p class="ficha-aviso">Producto de ejemplo: falta confirmarlo con el local.</p>' : ''}
+    ${agotado ? '<p class="ficha-aviso ficha-agotado" role="status">Hoy se terminó. Preguntá en la barra si vuelve más tarde.</p>' : ''}
+    ${vsHTML}${opc}${sePide ? exHTML : ''}
+    ${c.tienda ? `<p class="ficha-desc">Lo encontrás en el local${D.local.tienda ? ' y en la tienda online' : ''}.</p>${D.local.tienda ? `<a class="boton-sec" href="${esc(D.local.tienda)}" target="_blank" rel="noopener">${ICON.tienda}<span>Ver en la tienda online</span></a>` : ''}` : ''}
+    ${sePide ? `<div class="hoja-pie"><button type="button" class="boton" data-agregar><span>Agregar al pedido</span><b class="precio" data-ficha-precio></b></button></div>` : ''}
+  </form>`;
+  const precioFicha = () => {
+    const f = $('.hoja', dlg), v = f.v ? (f.v.value ?? f.v[0]?.value) : vs[0].id;
+    const l = { id: p.id, v: v || vs[0].id, x: $$('input[name=x]:checked', f).map(i => i.value) };
+    const n = precioLinea(l); const b = $('[data-ficha-precio]', dlg); if (b) b.textContent = n == null ? '' : plata(n);
+  };
+  dlg.oninput = precioFicha; precioFicha();
+  abrirDialogo(dlg);
+  $('.hoja-cerrar', dlg).focus();
+}
+function agregarDesdeFicha() {
+  const p = fichaP, f = $('#ficha .hoja'), vs = variantes(p);
+  const v = $('input[name=v]:checked', f)?.value || vs[0].id, o = $('input[name=o]:checked', f)?.value || '';
+  const x = $$('input[name=x]:checked', f).map(i => i.value).sort();
+  const k = [p.id, v, o, x.join('+')].join('|');
+  const l = pedido.find(l => l.k === k);
+  if (l) l.n++; else pedido.push({ k, id: p.id, v, o, x, n: 1 });
+  guardar(); pintarPedido();
+  cerrarDialogo($('#ficha'));
+  avisar(`Sumaste ${p.nombre}${detalleLinea({ id: p.id, v, o, x }) ? ' (' + detalleLinea({ id: p.id, v, o, x }) + ')' : ''} al pedido`);
+  const b = $('.barra-pedido'); if (b && !reduce) { b.classList.remove('latido'); void b.offsetWidth; b.classList.add('latido'); }
+}
+
+/* ---------- mi pedido ---------- */
+function totales() {
+  let n = 0, t = 0, faltan = false;
+  for (const l of pedido) { n += l.n; const pl = precioLinea(l); if (pl == null) faltan = true; else t += pl * l.n; }
+  return { n, t, faltan };
+}
+function pintarPedido() {
+  if (!PEDIDO) return;
+  const { n, t, faltan } = totales(), bar = $('.barra-pedido');
+  bar.hidden = n === 0;
+  $('[data-pedido-cuenta]', bar).textContent = n;
+  $('[data-pedido-total]', bar).textContent = t ? plata(t) + (faltan ? ' + a confirmar' : '') : '';
+  const dlg = $('#pedido'); if (dlg.open) pintarDialogoPedido();
+}
+function textoPedido() {
+  const { t, faltan } = totales();
+  return `Hola ${D.local.nombre}! Quiero pedir:\n` + pedido.map(l => `${l.n} x ${PROD.get(l.id).nombre}${detalleLinea(l) ? ' (' + detalleLinea(l) + ')' : ''}`).join('\n') + `\nTotal sin promos: ${plata(t)}${faltan ? ' + precios a confirmar' : ''}`;
+}
+function pintarDialogoPedido() {
+  const dlg = $('#pedido'), { n, t, faltan } = totales(), wa = D.local.whatsapp;
+  const foco = document.activeElement?.dataset?.mas || document.activeElement?.dataset?.menos;
+  dlg.innerHTML = `<div class="hoja hoja-pedido" aria-labelledby="pedido-titulo">
+    <button type="button" class="hoja-cerrar" data-cerrar aria-label="Cerrar pedido">${ICON.cerrar}</button>
+    <h2 id="pedido-titulo" class="ficha-titulo">${n ? 'Mi pedido' : 'Tu pedido está vacío'}</h2>
+    ${n ? `<ul class="pedido-lista">${pedido.map(l => {
+      const p = PROD.get(l.id), pl = precioLinea(l);
+      return `<li class="pedido-linea"><div class="pedido-nombre"><b>${esc(p.nombre)}</b>${detalleLinea(l) ? `<span>${esc(detalleLinea(l))}</span>` : ''}</div>
+        <div class="pedido-cant"><button type="button" class="paso" data-menos="${esc(l.k)}" aria-label="Sacar uno de ${esc(p.nombre)}">${ICON.menos}</button><output aria-label="Cantidad">${l.n}</output><button type="button" class="paso" data-mas="${esc(l.k)}" aria-label="Sumar uno de ${esc(p.nombre)}">${ICON.mas}</button></div>
+        <b class="precio">${pl == null ? 'a confirmar' : plata(pl * l.n)}</b></li>`;
+    }).join('')}</ul>
+    <p class="pedido-total"><span>Total sin promos</span><b class="precio">${plata(t)}${faltan ? ' + a confirmar' : ''}</b></p>
+    <p class="pedido-nota">Las promos las aplica la caja. Este pedido queda sólo en tu celular.</p>
+    <div class="pedido-acciones">
+      <button type="button" class="boton" data-mostrar>Mostrar en la caja</button>
+      ${wa ? `<a class="boton-sec" href="https://wa.me/${wa}?text=${encodeURIComponent(textoPedido())}" target="_blank" rel="noopener">${ICON.wa}<span>Enviar por WhatsApp</span></a>` : ''}
+      <button type="button" class="boton-texto" data-vaciar>Vaciar pedido</button>
+    </div>
+    <div class="pedido-pantalla" aria-label="Pedido para mostrar en la caja">
+      <p class="pantalla-local">${esc(D.local.nombre)}</p>
+      <ul>${pedido.map(l => `<li><b>${l.n} ×</b> ${esc(PROD.get(l.id).nombre)}${detalleLinea(l) ? `<small>${esc(detalleLinea(l))}</small>` : ''}</li>`).join('')}</ul>
+      <p class="pantalla-total">Total sin promos ${plata(t)}${faltan ? ' + a confirmar' : ''}</p>
+      <button type="button" class="boton-sec" data-volver>Volver al pedido</button>
+    </div>` : `<p class="ficha-desc">${esc(D.textos?.pedidoVacio || 'Tocá un producto y sumalo con “Agregar al pedido”.')}</p><button type="button" class="boton" data-cerrar>Ver la carta</button>`}
+  </div>`;
+  if (foco) $(`[data-mas="${CSS.escape(foco)}"],[data-menos="${CSS.escape(foco)}"]`, dlg)?.focus();
+  else $('.hoja-cerrar', dlg).focus();
+}
+function abrirPedido() { const dlg = $('#pedido'); dlg.classList.remove('mostrando'); pintarDialogoPedido(); abrirDialogo(dlg); $('.hoja-cerrar', dlg).focus(); }
+
+/* ---------- avisos para lectores de pantalla ---------- */
+let tAviso;
+function avisar(t) { const a = $('#aviso'); a.textContent = t; a.classList.add('visible'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('visible'), 2400); }
+
+/* ---------- tema claro / oscuro ---------- */
+const KT = 'tema-' + D.local.slug;
+function tema(t) {
+  document.documentElement.dataset.tema = t;
+  $$('[data-tema-boton]').forEach(b => { b.innerHTML = t === 'oscuro' ? ICON.sol : ICON.luna; b.setAttribute('aria-label', t === 'oscuro' ? 'Pasar a tema claro' : 'Pasar a tema oscuro'); });
+  const m = $('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+}
+
+/* ---------- arranque ---------- */
+const ctx = { D, esc, plata, miles, variantes, desde, horariosTexto, links, ICON, PEDIDO, estado };
+document.getElementById('app').innerHTML = V.pagina(ctx) + (PEDIDO ? `
+  <div class="barra-pedido" hidden><button type="button" class="boton" data-pedido-abrir><span>Mi pedido</span><span class="cuenta" data-pedido-cuenta>0</span><b class="precio" data-pedido-total></b></button></div>
+  <dialog id="pedido" class="dialogo"></dialog>` : '') + `<dialog id="ficha" class="dialogo"></dialog><p id="aviso" class="aviso" role="status" aria-live="polite"></p>`;
+
+tema(document.documentElement.dataset.tema || 'claro');
+pintarEstado(); setInterval(pintarEstado, 60000);
+jsonld(); aplicar(); espia(); pintarPedido();
+V.despues?.(ctx);
+
+let tBusca;
+document.addEventListener('input', e => {
+  if (e.target.id === 'buscar') { clearTimeout(tBusca); tBusca = setTimeout(() => { st.q = e.target.value; aplicar(); }, 120); }
+});
+document.addEventListener('submit', e => { if (e.target.matches('[data-buscador]')) { e.preventDefault(); $('#buscar')?.blur(); } });
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a, [data-abrir]'); if (!t) {
+    if (e.target.tagName === 'DIALOG') cerrarDialogo(e.target); // toque en el fondo oscuro
+    return;
+  }
+  const d = t.dataset;
+  if (d.abrir) { e.preventDefault(); ficha(d.abrir); }
+  else if (d.filtro) { st.f.has(d.filtro) ? st.f.delete(d.filtro) : st.f.add(d.filtro); aplicar(); }
+  else if (d.animo !== undefined) { st.animo = st.animo === d.animo ? null : d.animo; aplicar(); }
+  else if (d.limpiar !== undefined) limpiar();
+  else if (d.irBuscar !== undefined) { const b = $('#buscar'); b.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); b.focus({ preventScroll: true }); }
+  else if (d.temaBoton !== undefined) { const n = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'; tema(n); try { localStorage.setItem(KT, n); } catch {} }
+  else if (d.cerrar !== undefined) cerrarDialogo(t.closest('dialog'));
+  else if (d.agregar !== undefined) agregarDesdeFicha();
+  else if (d.pedidoAbrir !== undefined) abrirPedido();
+  else if (d.mas || d.menos) { const l = pedido.find(l => l.k === (d.mas || d.menos)); if (l) { l.n += d.mas ? 1 : -1; if (l.n <= 0) pedido.splice(pedido.indexOf(l), 1); } guardar(); pintarPedido(); }
+  else if (d.vaciar !== undefined) { pedido = []; guardar(); pintarPedido(); avisar('Vaciaste el pedido'); }
+  else if (d.mostrar !== undefined) { $('#pedido').classList.add('mostrando'); $('#pedido [data-volver]').focus(); }
+  else if (d.volver !== undefined) { $('#pedido').classList.remove('mostrando'); $('#pedido [data-mostrar]').focus(); }
+});
+for (const id of ['ficha', 'pedido']) {
+  const dlg = document.getElementById(id);
+  dlg?.addEventListener('close', () => { document.documentElement.classList.remove('con-modal'); volverA?.focus?.({ preventScroll: true }); });
+}
+
+// Para pruebas desde la consola
+window.MENU = { estado: iso => estado(new Date(iso + (iso.length <= 16 ? ':00' : '') + '-03:00')), plegar, aplicar, limpiar, st, PROD, ficha, pedido: () => pedido, totales };
+})();
+</script>
+</body>
+</html>
