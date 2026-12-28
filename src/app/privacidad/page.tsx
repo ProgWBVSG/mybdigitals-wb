@@ -24,6 +24,10 @@ export default function Privacidad() {
         MYB Digitals es un estudio de desarrollo web y automatizaciones de Córdoba, Argentina. Acá te
         contamos qué datos tuyos manejamos en este sitio y en nuestros chats de WhatsApp.
       </p>
+      <p className="mt-4">
+        MYB Digitals es el nombre comercial de Benjamin Guillermo Vidal Sanchez, que dirige el estudio
+        junto con Matías König.
+      </p>
 
       <h2 className={titulo}>Qué datos recibimos</h2>
       <ul className={lista}>
