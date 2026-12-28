@@ -392,6 +392,25 @@ function festejo() {
   $$('i', c).forEach((x, i) => x.animate([{ transform: 'translate3d(0,-20vh,0) rotate(0)', opacity: 1 }, { transform: `translate3d(${(i % 5 - 2) * 40}px,110vh,0) rotate(${(i % 2 ? 1 : -1) * (180 + i * 9)}deg)`, opacity: 1 }], { duration: 1500 + (i * 131) % 900, delay: (i * 53) % 500, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'both' }).onfinish = () => { if (++n === 26) c.remove(); });
 }
 addEventListener('hashchange', () => pintar());
+
+/* ---------- Sello general: el NFC del mostrador (/demos/tarjeta/nfc.html) ---------- */
+// La tarjeta se anota sola en este celular para que el NFC la encuentre: no hay una lista de locales publicada.
+function marcarActiva() {
+  if (document.visibilityState !== 'visible' || ruta().p[0] === 'panel') return;
+  try { localStorage.setItem('myb.turnos.' + N.id, JSON.stringify({ nombre: N.nombre, t: Date.now() })); localStorage.setItem('myb.tarjetaActiva', JSON.stringify({ rubro: N.id, t: Date.now() })); } catch (e) { /* sin almacenamiento no hay tarjeta */ }
+}
+// Llega con ?sello=1: suma uno por día (sin tope con ?prueba=1) y limpia la dirección para que recargar no sume otro.
+function alEntrar() {
+  const toque = new URLSearchParams(location.search);
+  if (toque.has('sello')) {
+    history.replaceState(null, '', location.pathname + '#/tarjeta'); pintar(true);
+    if (E.sellos.n >= N.tarjeta.sellos) avisar('Tu tarjeta está completa: usá tu premio.');
+    else if (!toque.has('prueba') && E.sellos.visitas.some(v => v.f === ahora().f && !v.canje)) avisar('Ya sumaste tu sello de hoy.');
+    else sumarSello(N.servicios[0].id);
+  }
+  marcarActiva();
+}
+addEventListener('hashchange', marcarActiva); document.addEventListener('visibilitychange', marcarActiva);
 addEventListener('storage', e => { if (e.key === CLAVE && e.newValue) { const n = E.sellos.n; E = JSON.parse(e.newValue); if (['', 'tarjeta'].includes(ruta().p[0]) && E.sellos.n > n) { ir('tarjeta?nuevo=1', true); if (E.sellos.n >= N.tarjeta.sellos) festejo(); } else if (!$('#dialogo').open && !$('#f-datos')) pintar(true); } });
 
 ;
@@ -550,5 +569,5 @@ AL_PINTAR.agenda = v => { const g = $('.grilla', v), l = $('.ya-l', v); if (l &&
 /* Globo con el dato exacto al pasar por un gráfico */
 const globo = e => { const t = e.target.closest?.('[data-t]'), g = $('#globo'); if (!t || t.tagName === 'H1') { g.hidden = true; return; } g.textContent = t.dataset.t; g.hidden = false; const r = t.getBoundingClientRect(); g.style.transform = `translate(${Math.min(innerWidth - g.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - g.offsetWidth / 2))}px,${r.top - g.offsetHeight - 8}px)`; };
 document.addEventListener('pointerover', globo); document.addEventListener('scroll', () => { $('#globo').hidden = true; }, true);
-cargar(); pintar(true);
+cargar(); pintar(true); alEntrar();
 </script></body></html>

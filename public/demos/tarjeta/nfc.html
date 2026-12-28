@@ -40,6 +40,17 @@
     { rubro: "restaurante", nombre: "Tu Restaurante", clave: "turestaurante.miTarjeta", sello: "/demos/tarjeta/tu-restaurante/sello.html", tarjeta: "/demos/tarjeta/tu-restaurante/index.html", marca: true },
     { rubro: "cafeteria", nombre: "Tu Cafetería", clave: "tucafeteria.miTarjeta", sello: "/demos/tarjeta/tu-cafeteria/sello.html", tarjeta: "/demos/tarjeta/tu-cafeteria/index.html", marca: true },
   ];
+  // Tarjetas de cada local ([id guardado, carpeta, nombre]). Sólo se muestran si este celular ya las tiene.
+  [["arielito", "arielito-barber", "Arielito Barber"], ["crew", "crew-barbers", "Crew Barbers"], ["dami", "dami-shop", "Dami Shop"], ["esquina-ou", "esquina-ou", "La Esquina OU"], ["hair", "hair-barber", "Hair Barber"], ["makito", "makito-barber", "Makito Barber Studio"], ["miracutz", "miras-cutz", "Miras.cutz"], ["off", "off-basic", "Off Basic"], ["og", "og-barbershop", "OG Barbershop"], ["omi", "omi-okan", "Omi Okan Gallery"], ["roy", "roy-barberia", "Roy Barbería"], ["bruncheria", "bruncheria", "Bruncheria"], ["cafedebarrio", "cafe-de-barrio", "Café de Barrio"], ["cafeclub", "cafeclub", "CaféClub"], ["chez", "chez", "CHEZ"], ["laexcusa", "la-excusa-perfecta", "La Excusa Perfecta"], ["lattertulia", "lattertulia", "Lattertulia"], ["luco", "luco", "Luco Gourmet"], ["nevoracafe", "nevora", "Nevora Café"], ["pauza", "pauza", "PAUZA"]].forEach(([id, carpeta, nombre]) => NEGOCIOS.push({ rubro: id, nombre, propio: true, clave: id + ".miTarjeta", sello: "/demos/tarjeta/" + carpeta + "/sello.html", tarjeta: "/demos/tarjeta/" + carpeta + "/index.html" }));
+  // Las demos con turnos se anotan solas en el celular que las abre: acá no hay lista de ellas.
+  try {
+    Object.keys(localStorage).forEach((k) => {
+      const m = k.match(/^myb\.turnos\.([a-z0-9-]+)$/);
+      if (!m) return;
+      const d = JSON.parse(localStorage.getItem(k));
+      NEGOCIOS.push({ rubro: m[1], nombre: d.nombre, propio: true, clave: k, sello: "/demos/turnos/" + m[1] + "?sello=1", tarjeta: "/demos/turnos/" + m[1], marca: true });
+    });
+  } catch (e) { /* sin almacenamiento no hay tarjetas que buscar */ }
   const HORAS_MARCA = 6;
   const leer = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const params = location.search; // pasa ?prueba=1 tal cual a la página del sello
@@ -60,19 +71,20 @@
 
   function ir(n) {
     if (repetido) return location.replace(n.tarjeta);
-    location.replace(n.sello + params);
+    location.replace(n.sello + (params && n.sello.includes("?") ? "&" + params.slice(1) : params));
   }
   if (destino) return ir(destino);
 
   // Elegir: primero los negocios donde ya tiene tarjeta, el último abierto arriba.
-  const orden = NEGOCIOS.slice().sort((a, b) =>
+  const orden = NEGOCIOS.filter((n) => !n.propio || tiene.includes(n)).sort((a, b) =>
     (tiene.includes(b) - tiene.includes(a)) || ((fresca === b) - (fresca === a)));
   const caja = document.getElementById("elegir");
   orden.forEach((n) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "negocio" + (tiene.includes(n) ? " tiene" : "");
-    b.innerHTML = n.nombre + (tiene.includes(n) ? "<small>Tenés tarjeta</small>" : "");
+    b.textContent = n.nombre;
+    if (tiene.includes(n)) b.appendChild(document.createElement("small")).textContent = "Tenés tarjeta";
     b.addEventListener("click", () => ir(n));
     caja.appendChild(b);
   });
