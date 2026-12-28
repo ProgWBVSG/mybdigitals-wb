@@ -224,7 +224,7 @@ function pintar(sinFoco) {
   const V = panel ? PANTALLAS_PANEL : PANTALLAS; if (!V[v]) return ir(panel ? 'panel/agenda' : '', true);
   const raiz = document.documentElement; raiz.dataset.modo = panel ? 'panel' : 'cliente'; if (!panel && (v === 'turno' || v === 'datos')) raiz.dataset.paso = v; else delete raiz.dataset.paso;
   const cambia = antes !== (panel ? 'p/' : '') + v, m = $('#vista'); m.innerHTML = V[v](p.slice(panel ? 2 : 1), q); m.dataset.vista = v;
-  if (cambia) { m.classList.remove('entra'); if (antes !== null) { void m.offsetWidth; m.classList.add('entra'); } }
+  m.classList.remove('entra'); if (cambia && antes !== null) { void m.offsetWidth; m.classList.add('entra'); } // la entrada es sólo al cambiar de pantalla: elegir algo redibuja sin animar
   $('#menu').innerHTML = menu(panel, v);
   if (cambia && antes !== null) { scrollTo(0, 0); if (!sinFoco) { const h = $('h1', m); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } }
   antes = (panel ? 'p/' : '') + v; (AL_PINTAR[v] || (() => {}))(m);
