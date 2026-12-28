@@ -390,7 +390,7 @@
   const ref = new URLSearchParams(location.search).get("ref");
   if (ref && /^\d{4}$/.test(ref) && !codigo) T.guardado.poner("invitadoPor", ref);
   /* Link NFC universal (/qr/cafes): el sello va al café que está en pantalla, tenga o no tarjeta todavía. */
-  const enPantalla = () => { if (document.visibilityState === "visible") try { localStorage.setItem("myb.ultimoCafe", K.id); } catch (e) {} };
+  const enPantalla = () => { if (document.visibilityState === "visible") try { localStorage.setItem("myb.ultimoCafe", K.id); localStorage.setItem("myb.tarjetaActiva", JSON.stringify({ rubro: K.id, t: Date.now() })); } catch (e) {} };
   enPantalla();
   document.addEventListener("visibilitychange", enPantalla);
   document.addEventListener("pointerdown", enPantalla, { passive: true });

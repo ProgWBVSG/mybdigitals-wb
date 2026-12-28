@@ -34,11 +34,11 @@
 <script>
 (function () {
   "use strict";
-  // marca: la tarjeta de ese negocio avisa cuál fue la última que abrió el cliente (myb.tarjetaActiva).
+  // Cada tarjeta avisa cuando está en pantalla (myb.tarjetaActiva): el sello va a la última que abrió el cliente.
   const NEGOCIOS = [
-    { rubro: "barberia", nombre: "Tu Barbería", clave: "tubarberia.miTarjeta", sello: "/demos/tu-barberia/sello.html", tarjeta: "/demos/tu-barberia/cliente.html", marca: true },
-    { rubro: "restaurante", nombre: "Tu Restaurante", clave: "turestaurante.miTarjeta", sello: "/demos/tarjeta/tu-restaurante/sello.html", tarjeta: "/demos/tarjeta/tu-restaurante/index.html", marca: true },
-    { rubro: "cafeteria", nombre: "Tu Cafetería", clave: "tucafeteria.miTarjeta", sello: "/demos/tarjeta/tu-cafeteria/sello.html", tarjeta: "/demos/tarjeta/tu-cafeteria/index.html", marca: true },
+    { rubro: "barberia", nombre: "Tu Barbería", clave: "tubarberia.miTarjeta", sello: "/demos/tu-barberia/sello.html", tarjeta: "/demos/tu-barberia/cliente.html" },
+    { rubro: "restaurante", nombre: "Tu Restaurante", clave: "turestaurante.miTarjeta", sello: "/demos/tarjeta/tu-restaurante/sello.html", tarjeta: "/demos/tarjeta/tu-restaurante/index.html" },
+    { rubro: "cafeteria", nombre: "Tu Cafetería", clave: "tucafeteria.miTarjeta", sello: "/demos/tarjeta/tu-cafeteria/sello.html", tarjeta: "/demos/tarjeta/tu-cafeteria/index.html" },
   ];
   // Tarjetas de cada local ([id guardado, carpeta, nombre]). Sólo se muestran si este celular ya las tiene.
   [["arielito", "arielito-barber", "Arielito Barber"], ["crew", "crew-barbers", "Crew Barbers"], ["dami", "dami-shop", "Dami Shop"], ["esquina-ou", "esquina-ou", "La Esquina OU"], ["hair", "hair-barber", "Hair Barber"], ["makito", "makito-barber", "Makito Barber Studio"], ["miracutz", "miras-cutz", "Miras.cutz"], ["off", "off-basic", "Off Basic"], ["og", "og-barbershop", "OG Barbershop"], ["omi", "omi-okan", "Omi Okan Gallery"], ["roy", "roy-barberia", "Roy Barbería"], ["bruncheria", "bruncheria", "Bruncheria"], ["cafedebarrio", "cafe-de-barrio", "Café de Barrio"], ["cafeclub", "cafeclub", "CaféClub"], ["chez", "chez", "CHEZ"], ["laexcusa", "la-excusa-perfecta", "La Excusa Perfecta"], ["lattertulia", "lattertulia", "Lattertulia"], ["luco", "luco", "Luco Gourmet"], ["nevoracafe", "nevora", "Nevora Café"], ["pauza", "pauza", "PAUZA"]].forEach(([id, carpeta, nombre]) => NEGOCIOS.push({ rubro: id, nombre, propio: true, clave: id + ".miTarjeta", sello: "/demos/tarjeta/" + carpeta + "/sello.html", tarjeta: "/demos/tarjeta/" + carpeta + "/index.html" }));
@@ -48,7 +48,7 @@
       const m = k.match(/^myb\.turnos\.([a-z0-9-]+)$/);
       if (!m) return;
       const d = JSON.parse(localStorage.getItem(k));
-      NEGOCIOS.push({ rubro: m[1], nombre: d.nombre, propio: true, clave: k, sello: "/demos/turnos/" + m[1] + "?sello=1", tarjeta: "/demos/turnos/" + m[1], marca: true });
+      NEGOCIOS.push({ rubro: m[1], nombre: d.nombre, propio: true, clave: k, sello: "/demos/turnos/" + m[1] + "?sello=1", tarjeta: "/demos/turnos/" + m[1] });
     });
   } catch (e) { /* sin almacenamiento no hay tarjetas que buscar */ }
   const HORAS_MARCA = 6;
@@ -62,12 +62,10 @@
   const tiene = NEGOCIOS.filter((n) => leer(n.clave));
   let activa = null;
   try { activa = JSON.parse(leer("myb.tarjetaActiva") || "null"); } catch (e) { /* marca rota: se ignora */ }
-  const fresca = activa && Date.now() - activa.t < HORAS_MARCA * 36e5 ? NEGOCIOS.find((n) => n.rubro === activa.rubro && tiene.includes(n)) : null;
+  const fresca = activa && Date.now() - activa.t < HORAS_MARCA * 36e5 ? NEGOCIOS.find((n) => n.rubro === activa.rubro) : null;
 
-  let destino = null;
-  if (tiene.length === 1) destino = tiene[0];
-  // Con varias tarjetas manda la última abierta, siempre que todas las que tiene sepan avisarlo.
-  else if (tiene.length > 1 && fresca && tiene.every((n) => n.marca)) destino = fresca;
+  // Manda la tarjeta que está en pantalla (la última abierta). Si no hay, la única que tenga este celular.
+  const destino = fresca || (tiene.length === 1 ? tiene[0] : null);
 
   function ir(n) {
     if (repetido) return location.replace(n.tarjeta);

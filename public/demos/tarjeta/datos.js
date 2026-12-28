@@ -247,6 +247,19 @@
       "</g></svg>";
   }
 
+  /* Sello general (/qr/sello): la tarjeta que está en pantalla avisa que es la activa, para que el NFC sume ahí. */
+  const pagina = location.pathname.split("/").pop();
+  if (/^sello/.test(pagina)) {
+    // Modo prueba (para mostrar la demo): cada toque suma, sin esperar a la próxima visita.
+    if (new URLSearchParams(location.search).has("prueba")) CONFIG.horasEntreSellosNfc = 0;
+  } else if (!/^(panel|dueno|demo)/.test(pagina)) {
+    const marcarActiva = () => { if (document.visibilityState === "visible") try { localStorage.setItem("myb.tarjetaActiva", JSON.stringify({ rubro: CONFIG.id, t: Date.now() })); } catch (e) { /* sin almacenamiento no hay tarjeta */ } };
+    marcarActiva();
+    document.addEventListener("visibilitychange", marcarActiva);
+    document.addEventListener("pointerdown", marcarActiva, { passive: true });
+    window.addEventListener("pageshow", marcarActiva);
+  }
+
   window.TARJETA = {
     CONFIG, guardado, clientes, porCodigo, buscar, sellosDe, sellosVigentes, descuentoAhora, proximo, hitoEn, ultima, diasSin,
     crear, sumar, deshacer, alDia, altaSocio, bajaSocio, cobrarCuota, pesos, resumen, movimientos, reiniciar, distanciaAlLocal, textoCerca, haceCuanto, cuando, esc, vestir, sello,
