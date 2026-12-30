@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
  * identidad visual y su propia navegación, así que el chrome de MYB no se
  * monta ahí.
  */
-const SUB_MARCAS = ["/slopcheck", "/tuinvitaciondigital"];
+const SUB_MARCAS = ["/slopcheck", "/tuinvitaciondigital", "/estudio"];
 
 export default function HideSiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

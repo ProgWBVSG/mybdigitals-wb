@@ -1,0 +1,4579 @@
+[
+ {
+  "id": "vector",
+  "ref": 1,
+  "nombre": "Ciencia en vector",
+  "familia": "Para explicar",
+  "pro": false,
+  "fuente": "Rubik",
+  "fuentes": [
+   "Rubik:wght@500;700;800"
+  ],
+  "paleta": [
+   "#2a1a6b",
+   "#ffffff",
+   "#ffc93a",
+   "#5fd0ff"
+  ],
+  "titulo": "¿Por qué el cielo es azul?",
+  "pasos": [
+   {
+    "texto": "La luz del Sol trae todos los colores",
+    "accion": "un sol con cara manda un rayo blanco que se abre en colores"
+   },
+   {
+    "texto": "El aire desparrama sobre todo el azul",
+    "accion": "bolitas de aire simpáticas hacen rebotar los puntos azules y dejan pasar los rojos"
+   },
+   {
+    "texto": "Por eso lo ves para donde mires",
+    "accion": "la cámara se aleja, el planeta queda envuelto en azul y un personaje mira para arriba"
+   }
+  ],
+  "resumen": "Personajes redondos y degradés que brillan sobre un cielo violeta.",
+  "paraQue": "Explicar ciencia o procesos con calidez.",
+  "climas": [
+   "calido",
+   "claro"
+  ],
+  "colores": [
+   "azul",
+   "violeta"
+  ],
+  "rubros": [
+   "cursos",
+   "app"
+  ],
+  "textura": "Degradés limpios, brillos de vidrio y cielo violeta con estrellas",
+  "movimiento": [
+   "El rayo blanco se abre en cinco ondas",
+   "Las bolitas azules rebotan en el aire",
+   "La cámara se aleja hasta ver el planeta"
+  ],
+  "dibujo": "Ilustración vectorial de personajes redondos con cara, volumen en degradé, sombra en media luna, brillo de vidrio y cachetes rosados. Cielo violeta profundo con estrellas que pasa a celeste. Luz cálida desde el Sol, halos suaves, sin contornos. Paleta violeta, celeste, amarillo sol y coral. Tipografía sans gruesa y redondeada, blanca, con una palabra en amarillo."
+ },
+ {
+  "id": "acuarela",
+  "ref": 2,
+  "nombre": "Acuarela",
+  "familia": "Pintura",
+  "pro": false,
+  "fuente": "Caveat",
+  "fuentes": [
+   "Caveat:wght@700"
+  ],
+  "paleta": [
+   "#f6f0e3",
+   "#4a3426",
+   "#e4572e",
+   "#6aa6c8"
+  ],
+  "titulo": "¿Cómo nace una mariposa?",
+  "pasos": [
+   {
+    "texto": "La oruga come sin parar",
+    "accion": "una oruga come una hoja y crece; manchas verdes que se expanden"
+   },
+   {
+    "texto": "Adentro de la crisálida se rearma",
+    "accion": "crisálida colgada de una rama, se transparenta y se ve la forma"
+   },
+   {
+    "texto": "Sale y espera a que se le sequen las alas",
+    "accion": "alas naranjas que se pintan solas, de adentro hacia afuera"
+   }
+  ],
+  "resumen": "Manchas que se expanden sobre papel, con el lápiz a la vista.",
+  "paraQue": "Historias tranquilas, salud, naturaleza.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "naranja"
+  ],
+  "rubros": [
+   "cafeteria",
+   "eventos"
+  ],
+  "textura": "Pigmento aguado con borde oscuro y granulado sobre papel de algodón",
+  "movimiento": [
+   "La oruga se come la hoja a mordiscos",
+   "La crisálida se oscurece y se abre",
+   "La mancha de color se corre y pinta las alas"
+  ],
+  "dibujo": "Acuarela sobre papel de algodón con grano visible: manchas transparentes que se superponen, borde más oscuro donde se seca el agua, granulado del pigmento, lápiz fino por debajo, blancos reservados del papel, luz suave y paleta natural de verdes, naranjas y violetas."
+ },
+ {
+  "id": "sombras",
+  "ref": 3,
+  "nombre": "Teatro de sombras",
+  "familia": "Papel y manualidades",
+  "pro": false,
+  "fuente": "Libre Baskerville",
+  "fuentes": [
+   "Libre Baskerville:wght@700"
+  ],
+  "paleta": [
+   "#140904",
+   "#ffe7b0",
+   "#f6aa4a",
+   "#e0435c"
+  ],
+  "titulo": "¿Qué es un eclipse de Sol?",
+  "pasos": [
+   {
+    "texto": "La Luna pasa entre el Sol y la Tierra",
+    "accion": "sol, luna y tierra calados cuelgan de varillas y se alinean"
+   },
+   {
+    "texto": "Su sombra cae sobre una franja chica",
+    "accion": "cono de sombra sobre un pueblito recortado"
+   },
+   {
+    "texto": "Ahí el día se hace noche por minutos",
+    "accion": "la tela se oscurece, queda la corona; la gente recortada mira"
+   }
+  ],
+  "resumen": "Títeres negros calados contra una tela iluminada.",
+  "paraQue": "Cuentos, leyendas, marcas con historia.",
+  "climas": [
+   "calido",
+   "nocturno",
+   "artesanal"
+  ],
+  "colores": [
+   "naranja",
+   "negro"
+  ],
+  "rubros": [
+   "eventos",
+   "cursos"
+  ],
+  "textura": "Siluetas negras caladas contra una tela tibia iluminada",
+  "movimiento": [
+   "La Luna baja de su varilla y se alinea con el Sol",
+   "El cono de sombra cae sobre una franja del pueblo",
+   "La tela se oscurece, aparece la corona y todos miran"
+  ],
+  "dibujo": "Teatro de sombras: figuras negras recortadas con calados finos, sostenidas por varillas, delante de una tela ámbar iluminada desde atrás. Trama visible, centro claro y bordes quemados. Papeles de color sólo dentro de los calados. Puntillas negras como marco. Doble sombra suave y luz que titila apenas."
+ },
+ {
+  "id": "pizarra",
+  "ref": 4,
+  "nombre": "Pizarra blanca",
+  "familia": "A mano",
+  "pro": false,
+  "fuente": "Permanent Marker",
+  "fuentes": [
+   "Permanent Marker",
+   "Kalam:wght@700"
+  ],
+  "paleta": [
+   "#eef1ef",
+   "#1d1d1f",
+   "#1f5fd6",
+   "#d63a2f"
+  ],
+  "titulo": "¿Cómo se arma un precio?",
+  "pasos": [
+   {
+    "texto": "Sumá lo que te cuesta hacerlo",
+    "accion": "una mano con marcador dibuja materiales y un número"
+   },
+   {
+    "texto": "Agregá tu tiempo y los gastos fijos",
+    "accion": "reloj y local, con signos más y una barra que se apila"
+   },
+   {
+    "texto": "Recién ahí va la ganancia",
+    "accion": "se encierra en rojo la última porción de la barra"
+   }
+  ],
+  "resumen": "Un diagrama que se dibuja con marcador y queda armado al final.",
+  "paraQue": "Tutoriales, procesos, clases.",
+  "climas": [
+   "claro",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "azul"
+  ],
+  "rubros": [
+   "cursos",
+   "tienda"
+  ],
+  "textura": "Marcador al agua sobre pizarra blanca, con mano y restos borrados",
+  "movimiento": [
+   "La mano dibuja la torta y los ingredientes",
+   "Los bloques de costo se apilan hasta armar el precio",
+   "Se borra la incógnita y aparece el precio final"
+  ],
+  "dibujo": "Pizarra blanca con marco de aluminio, reflejo suave de ventana y restos apenas visibles de lo borrado. Dibujos simples con marcador negro, azul y rojo: trazo parejo que se seca en las puntas y relleno en zigzag. Letra de imprenta manuscrita en mayúsculas. Una mano con manga azul sostiene el marcador. Luz fría y pareja."
+ },
+ {
+  "id": "psicodelia",
+  "ref": 5,
+  "nombre": "Afiche psicodélico",
+  "familia": "Espacio y psicodelia",
+  "pro": true,
+  "fuente": "Shrikhand",
+  "fuentes": [
+   "Shrikhand",
+   "Chicle"
+  ],
+  "paleta": [
+   "#5b1fb8",
+   "#fff1d6",
+   "#ff2e8a",
+   "#ffd400"
+  ],
+  "titulo": "¿Por qué se te pega una canción?",
+  "pasos": [
+   {
+    "texto": "Es corta y se repite",
+    "accion": "un disco con ojo gira y sus surcos se vuelven ondas líquidas"
+   },
+   {
+    "texto": "Tu cabeza la completa sola",
+    "accion": "perfil de cabeza donde las ondas dan vueltas"
+   },
+   {
+    "texto": "Escucharla entera ayuda a soltarla",
+    "accion": "la espiral se desenrolla y sale por la oreja"
+   }
+  ],
+  "resumen": "Ondas líquidas, colores que vibran y letras que se derriten.",
+  "paraQue": "Música, fiestas, marcas atrevidas.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "rosa",
+   "amarillo",
+   "violeta"
+  ],
+  "rubros": [
+   "bar",
+   "eventos"
+  ],
+  "textura": "Tinta plana y bandas líquidas de colores saturados sobre papel",
+  "movimiento": [
+   "Los surcos del disco salen y se vuelven ondas que llenan el cuadro",
+   "Las bandas copian el contorno de la cabeza y una espiral gira adentro",
+   "La espiral se desenrolla y sale por la oreja como una cinta de notas"
+  ],
+  "dibujo": "Afiche psicodélico de fines de los sesenta. Todo el cuadro está ocupado por bandas líquidas de color pleno que repiten el contorno del dibujo central, separadas por línea de tinta violeta oscura. Fucsia, amarillo, naranja, violeta y turquesa muy saturados, sin degradés. Figuras simples con contorno grueso, ojos y flores, letras infladas con doble borde que ondulan. Grano de papel e impresión gastada."
+ },
+ {
+  "id": "brillo",
+  "ref": 6,
+  "nombre": "Tecnología con brillo",
+  "familia": "Para explicar",
+  "pro": false,
+  "fuente": "Sora",
+  "fuentes": [
+   "Sora:wght@400;600;700"
+  ],
+  "paleta": [
+   "#0b0f3a",
+   "#eaf2ff",
+   "#4aa8ff",
+   "#a45cff"
+  ],
+  "titulo": "¿Cómo viaja un mensaje?",
+  "pasos": [
+   {
+    "texto": "Sale cifrado de tu celular",
+    "accion": "una burbuja entra en un candado y se vuelve símbolos"
+   },
+   {
+    "texto": "El servidor lo pasa sin poder leerlo",
+    "accion": "pulsos de luz por cables hasta un nodo con tarjetas oscuras"
+   },
+   {
+    "texto": "Se abre solo en el otro celular",
+    "accion": "los símbolos se ordenan y vuelven a ser el mensaje"
+   }
+  ],
+  "resumen": "Nodos, cables de luz y tarjetas con borde brillante sobre azul profundo.",
+  "paraQue": "Software, tecnología, lanzamientos.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "azul",
+   "violeta"
+  ],
+  "rubros": [
+   "app"
+  ],
+  "textura": "Vidrio oscuro, bordes de luz y cables con pulsos sobre azul noche",
+  "movimiento": [
+   "El mensaje entra en el candado y sale convertido en símbolos",
+   "La cámara sigue los pulsos por el cable hasta el servidor",
+   "Los símbolos se acomodan letra por letra y vuelve el mensaje"
+  ],
+  "dibujo": "Interfaz luminosa sobre un fondo azul noche con manchas suaves de violeta y celeste. Objetos de vidrio y metal pulido con borde de luz degradado, brillo arriba y halo contenido. Cables de fibra hechos de hebras finas por donde corren pulsos. Tarjetas oscuras con símbolos apagados. Letra geométrica gruesa en blanco, con degradé celeste a violeta sólo en lo importante."
+ },
+ {
+  "id": "cartulina",
+  "ref": 7,
+  "nombre": "Modelos de cartulina",
+  "familia": "Para explicar",
+  "pro": true,
+  "fuente": "Baloo 2",
+  "fuentes": [
+   "Baloo 2:wght@700;800"
+  ],
+  "paleta": [
+   "#2f7a4d",
+   "#fffdf6",
+   "#f2932b",
+   "#2f6fc4"
+  ],
+  "titulo": "¿Cómo llega tu pedido?",
+  "pasos": [
+   {
+    "texto": "Se arma en el depósito",
+    "accion": "3D: cajas de cartulina con solapas y líneas de puntos sobre una base verde de corte"
+   },
+   {
+    "texto": "Sube al camión con su código",
+    "accion": "un camión de cartulina recibe la caja y arranca por un camino de papel"
+   },
+   {
+    "texto": "Y llega a tu puerta",
+    "accion": "casita de cartulina, se abre la puerta y la caja queda en el umbral"
+   }
+  ],
+  "resumen": "Maquetas de cartulina impresa, con solapas y pliegues, sobre la mesa de corte.",
+  "paraQue": "Procesos de un negocio, envíos, productos.",
+  "climas": [
+   "calido",
+   "artesanal",
+   "claro"
+  ],
+  "colores": [
+   "verde",
+   "naranja"
+  ],
+  "rubros": [
+   "tienda",
+   "inmobiliaria"
+  ],
+  "textura": "Cartón impreso con solapas, líneas de corte y canto a la vista",
+  "movimiento": [
+   "La caja se pliega desde la lámina y se cierra con cinta",
+   "Sube por la rampa y el camión recorre una calle de papel",
+   "Se abre la puerta troquelada y el vecino saluda"
+  ],
+  "dibujo": "Maqueta de cartulina recortable sobre una base de corte verde. Piezas planas impresas que se doblan en volumen, con líneas de puntos, solapas y canto blanco visible. Naranja, azul marino, crema y verde. Luz cálida de lámpara desde un costado, sombras suaves y largas, fondo apenas desenfocado. Personas y árboles troquelados con borde blanco."
+ },
+ {
+  "id": "noir",
+  "ref": 8,
+  "nombre": "Cine negro",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Special Elite",
+  "fuentes": [
+   "Special Elite",
+   "Limelight"
+  ],
+  "paleta": [
+   "#0b0b0c",
+   "#f1f1ee",
+   "#f0a81c",
+   "#55555d"
+  ],
+  "titulo": "¿Cómo te roban la cuenta?",
+  "pasos": [
+   {
+    "texto": "Llega un link que parece del banco",
+    "accion": "escritorio a oscuras, persianas de luz, un sobre se desliza bajo la lámpara"
+   },
+   {
+    "texto": "Escribís la clave en una página falsa",
+    "accion": "silueta con sombrero frente a una pantalla que ilumina el humo"
+   },
+   {
+    "texto": "La pista está en la dirección",
+    "accion": "lupa sobre la dirección web; una letra cambiada es lo único con color"
+   }
+  ],
+  "resumen": "Blanco y negro, persianas y humo. Una sola cosa tiene color.",
+  "paraQue": "Misterios, avisos, revelaciones.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "negro"
+  ],
+  "rubros": [
+   "barberia",
+   "bar"
+  ],
+  "textura": "Película en blanco y negro con grano, humo y sombras de persiana",
+  "movimiento": [
+   "La sombra de la persiana se corre y aparece una silueta con sombrero",
+   "El sobre se abre y la carta falsa sube con el link",
+   "La lupa recorre la dirección y deja la letra cambiada en ámbar"
+  ],
+  "dibujo": "Escena de cine negro en blanco y negro con un solo acento ámbar. Luz dura de costado que entra por una persiana y dibuja franjas sobre paredes y papeles, humo volumétrico que se mueve despacio, negros profundos, bordes de luz en las siluetas, grano de película y viñeta. Papel, madera y vidrio con textura real. Letra de cartel de cine de los años treinta, ancha y geométrica."
+ },
+ {
+  "id": "matematica",
+  "ref": 9,
+  "nombre": "Matemática animada",
+  "familia": "Para explicar",
+  "pro": false,
+  "fuente": "STIX Two Text",
+  "fuentes": [
+   "STIX Two Text:ital,wght@0,500;1,500"
+  ],
+  "paleta": [
+   "#000000",
+   "#f2f2f2",
+   "#58c4dd",
+   "#f7d154"
+  ],
+  "titulo": "¿Por qué el área es πr²?",
+  "pasos": [
+   {
+    "texto": "Cortá el círculo en porciones",
+    "accion": "un círculo se divide en gajos de dos colores"
+   },
+   {
+    "texto": "Acomodalas una al lado de la otra",
+    "accion": "los gajos viajan y se intercalan; cada vez más finos"
+   },
+   {
+    "texto": "Queda un rectángulo de πr por r",
+    "accion": "llaves con las medidas y la fórmula final recuadrada"
+   }
+  ],
+  "resumen": "Líneas limpias sobre negro que se transforman una en otra.",
+  "paraQue": "Demostrar una idea paso a paso.",
+  "climas": [
+   "serio",
+   "claro"
+  ],
+  "colores": [
+   "negro",
+   "azul"
+  ],
+  "rubros": [
+   "cursos",
+   "app"
+  ],
+  "textura": "Pizarra negra digital, trazos de luz fina y fórmulas con serif",
+  "movimiento": [
+   "El círculo se corta en gajos iguales",
+   "Los gajos se encastran y se afinan",
+   "Las llaves miden el rectángulo final"
+  ],
+  "dibujo": "Animación matemática sobre negro puro: figuras planas en dos azules, contornos finos amarillos, llaves y puntos blancos. Cada pieza se transforma en la siguiente de manera continua y exacta. Sin sombras ni texturas. Fórmulas en serif itálica, con las variables en amarillo. Mucho vacío y composición serena de cuaderno de geometría."
+ },
+ {
+  "id": "manuscrito",
+  "ref": 10,
+  "nombre": "Manuscrito iluminado",
+  "familia": "Ilustración",
+  "pro": true,
+  "fuente": "UnifrakturCook",
+  "fuentes": [
+   "UnifrakturCook:wght@700",
+   "Almendra:wght@700"
+  ],
+  "paleta": [
+   "#e9dcb8",
+   "#2b1a10",
+   "#b3231b",
+   "#24428f"
+  ],
+  "titulo": "¿Cómo se copiaba un libro?",
+  "pasos": [
+   {
+    "texto": "Un copista escribía cada página a mano",
+    "accion": "pluma que traza renglones sobre pergamino pautado; un copista en miniatura"
+   },
+   {
+    "texto": "La primera letra se pintaba con oro",
+    "accion": "una capitular se llena de lapislázuli y dorado que destella"
+   },
+   {
+    "texto": "Un libro largo podía llevar más de un año",
+    "accion": "pila de folios, el sol y la luna dan vueltas en el margen, un caracol cruza"
+   }
+  ],
+  "resumen": "Pergamino, capitulares doradas y bichos dibujados en el margen.",
+  "paraQue": "Historia, vinos, marcas con tradición.",
+  "climas": [
+   "calido",
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "naranja",
+   "azul"
+  ],
+  "rubros": [
+   "cafeteria",
+   "cursos"
+  ],
+  "textura": "Témpera, tinta y oro en relieve sobre pergamino",
+  "movimiento": [
+   "La pluma llena la hoja renglón por renglón",
+   "El pincel dora la inicial y después pinta el azul",
+   "Pasan los días en la ventana y crece la pila de hojas"
+  ],
+  "dibujo": "Página miniada medieval sobre pergamino con poros y manchas. Escena plana con contorno de tinta marrón: un copista de túnica azul y gorro rojo escribe en su pupitre ante un fondo de oro punzonado. Inicial grande dorada en relieve sobre azul profundo con filigrana blanca. Orlas de tallos, hojas de colores y puntos de oro. Letra gótica con iniciales rojas."
+ },
+ {
+  "id": "ensayo",
+  "ref": 11,
+  "nombre": "Collage editorial",
+  "familia": "Para explicar",
+  "pro": true,
+  "fuente": "Anton",
+  "fuentes": [
+   "Anton",
+   "Libre Caslon Text:ital,wght@0,400;0,700;1,400"
+  ],
+  "paleta": [
+   "#e9e4d8",
+   "#161412",
+   "#f6c927",
+   "#c23a2b"
+  ],
+  "titulo": "¿De dónde salió el jean?",
+  "pasos": [
+   {
+    "texto": "En 1873 se patentó con remaches de cobre",
+    "accion": "papeles rotos, un pantalón en medio tono y un remache enorme"
+   },
+   {
+    "texto": "Lo usaban los que trabajaban en las minas",
+    "accion": "recorte de minero, mapa y titular de diario con resaltador"
+   },
+   {
+    "texto": "El cine lo volvió moda en los cincuenta",
+    "accion": "tira de película, moto y silueta con jean sobre bloque rojo"
+   }
+  ],
+  "resumen": "Recortes de archivo, papel rasgado y resaltador.",
+  "paraQue": "Historias con datos, periodismo, marcas.",
+  "climas": [
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "rojo",
+   "amarillo"
+  ],
+  "rubros": [
+   "tienda",
+   "cursos"
+  ],
+  "textura": "Papel rasgado, medio tono de diario, cinta y resaltador",
+  "movimiento": [
+   "Los recortes caen y golpean la mesa",
+   "El resaltador marca la palabra clave",
+   "La cámara barre de una mesa a la otra"
+  ],
+  "dibujo": "Collage de videoensayo sobre papel crema: recortes en medio tono blanco y negro con borde blanco rasgado y sombra, bloque rojo de papel roto, cartón kraft, cinta adhesiva, mapa y hoja de diario. Titulares condensados en mayúscula sobre tiras de papel, con resaltador amarillo. Movimiento a saltos, como cuadro por cuadro. Paleta crema, negro, rojo y amarillo."
+ },
+ {
+  "id": "abismo",
+  "ref": 12,
+  "nombre": "Fondo del mar",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Fraunces",
+  "fuentes": [
+   "Fraunces:wght@600"
+  ],
+  "paleta": [
+   "#020914",
+   "#c9fbff",
+   "#28e0e6",
+   "#ff5ad0"
+  ],
+  "titulo": "¿Quién vive donde no hay luz?",
+  "pasos": [
+   {
+    "texto": "A mil metros ya no entra el sol",
+    "accion": "la cámara baja, los rayos se apagan y un medidor marca la profundidad"
+   },
+   {
+    "texto": "Muchos animales fabrican su propia luz",
+    "accion": "una medusa se enciende desde adentro y otras contestan"
+   },
+   {
+    "texto": "La usan para cazar, avisar o esconderse",
+    "accion": "pez linterna con su señuelo, un cardumen se dispersa"
+   }
+  ],
+  "resumen": "Agua casi negra y criaturas que se iluminan solas.",
+  "paraQue": "Naturaleza, misterio, bienestar.",
+  "climas": [
+   "nocturno"
+  ],
+  "colores": [
+   "negro",
+   "azul"
+  ],
+  "rubros": [
+   "bar",
+   "cursos"
+  ],
+  "textura": "Agua oscura con partículas, luz propia y piel translúcida",
+  "movimiento": [
+   "La cámara baja mil metros y los rayos de sol se apagan",
+   "Las medusas laten y la luz les recorre los bordes",
+   "El pez abisal mueve el señuelo y el cardumen escapa"
+  ],
+  "dibujo": "Fondo del mar casi negro, azul petróleo que se pierde en la oscuridad, con partículas en suspensión y rayos débiles arriba. Los seres se ven por su propia luz: bordes turquesa, puntos violetas y ámbar, piel translúcida con textura, tentáculos finos y membranas con nervaduras. Profundidad con capas fuera de foco. Resplandor suave, sin contornos dibujados."
+ },
+ {
+  "id": "lanzamiento",
+  "ref": 13,
+  "nombre": "Lanzamiento de producto",
+  "familia": "Para explicar",
+  "pro": true,
+  "fuente": "Inter",
+  "fuentes": [
+   "Inter:wght@500;600;800"
+  ],
+  "paleta": [
+   "#050506",
+   "#f5f5f7",
+   "#8fd0ff",
+   "#c79bff"
+  ],
+  "titulo": "¿Cómo apaga el ruido un auricular?",
+  "pasos": [
+   {
+    "texto": "Un micrófono escucha lo de afuera",
+    "accion": "auricular brillante gira en estudio negro con reflejo en el piso"
+   },
+   {
+    "texto": "El chip arma la onda contraria",
+    "accion": "se separa en capas con etiquetas finas; dos ondas enfrentadas"
+   },
+   {
+    "texto": "Se cancelan y queda la música",
+    "accion": "las ondas se aplanan y nace una nueva; número grande con degradé"
+   }
+  ],
+  "resumen": "Un objeto brillante, casi todo negro y luz de estudio.",
+  "paraQue": "Presentar un producto nuevo.",
+  "climas": [
+   "serio",
+   "nocturno"
+  ],
+  "colores": [
+   "negro"
+  ],
+  "rubros": [
+   "app",
+   "tienda"
+  ],
+  "textura": "Producto en 3D en estudio negro, con reflejos y piso espejado",
+  "movimiento": [
+   "El auricular gira y los reflejos recorren el metal",
+   "Las piezas se separan sobre su eje y se nombran una por una",
+   "Dos ondas opuestas se aplanan y nace la onda de la música"
+  ],
+  "dibujo": "Presentación de producto en un estudio negro. Un solo objeto 3D de grafito satinado con filos de metal, iluminado por cajas de luz que dejan reflejos blancos largos y contraluces celeste y violeta. Piso negro que lo refleja y se pierde. Vista explotada con las piezas alineadas y rótulos de línea finísima. Letra sans muy gruesa en plata, y un dato grande con degradé."
+ },
+ {
+  "id": "comic",
+  "ref": 14,
+  "nombre": "Historieta pop",
+  "familia": "Impresión",
+  "pro": true,
+  "fuente": "Bangers",
+  "fuentes": [
+   "Bangers"
+  ],
+  "paleta": [
+   "#ffd400",
+   "#111111",
+   "#e5322d",
+   "#2a66d9"
+  ],
+  "titulo": "¿Por qué te asustás en el cine?",
+  "pasos": [
+   {
+    "texto": "El cerebro reacciona antes de pensar",
+    "accion": "primer plano con ojos enormes, rayo y puntos de trama"
+   },
+   {
+    "texto": "El corazón se acelera",
+    "accion": "corazón que late con onomatopeya PUM PUM y líneas de fuerza"
+   },
+   {
+    "texto": "Y después te da risa: era mentira",
+    "accion": "la misma cara se ríe con un balde de pochoclo; globo"
+   }
+  ],
+  "resumen": "Cuadros gigantes, puntos de imprenta y globos.",
+  "paraQue": "Humor, ofertas, anuncios fuertes.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "amarillo",
+   "rojo",
+   "azul"
+  ],
+  "rubros": [
+   "gimnasio",
+   "bar"
+  ],
+  "textura": "Trama de puntos, tinta gruesa y papel de revista",
+  "movimiento": [
+   "La cámara salta de un cuadro al otro",
+   "El rayo del susto pega en el cerebro",
+   "El corazón late y larga PUM PUM"
+  ],
+  "dibujo": "Historieta pop impresa: contornos de tinta negra de grosor variable, trama de puntos a 45 grados en pieles y fondos, colores planos primarios, líneas de fuerza, estallidos, onomatopeyas gigantes, globos y papel de revista con grano."
+ },
+ {
+  "id": "isometrico",
+  "ref": 15,
+  "nombre": "Isométrico pastel",
+  "familia": "Volumen",
+  "pro": false,
+  "fuente": "Nunito",
+  "fuentes": [
+   "Nunito:wght@700;800"
+  ],
+  "paleta": [
+   "#eef0fb",
+   "#2d2a55",
+   "#ff7b6b",
+   "#7f8fe0"
+  ],
+  "titulo": "¿Cómo llega el agua a tu canilla?",
+  "pasos": [
+   {
+    "texto": "Se toma del río y se limpia",
+    "accion": "planta potabilizadora isométrica con piletas y gente chiquita"
+   },
+   {
+    "texto": "Sube a un tanque alto",
+    "accion": "caño en corte, el agua trepa hasta la torre"
+   },
+   {
+    "texto": "La altura la empuja hasta tu casa",
+    "accion": "baja por los caños de una casa en corte y sale por la canilla"
+   }
+  ],
+  "resumen": "Una maqueta en ángulo, tonos suaves y gente chiquita.",
+  "paraQue": "Mostrar cómo funciona un sistema.",
+  "climas": [
+   "claro",
+   "calido"
+  ],
+  "colores": [
+   "blanco",
+   "azul",
+   "rosa"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "app"
+  ],
+  "textura": "Caras planas en ángulo isométrico y cortes que muestran adentro",
+  "movimiento": [
+   "El agua pasa de pileta en pileta y se aclara",
+   "El tanque se llena mientras corre por los caños",
+   "La cámara llega a la cocina y la canilla llena el vaso"
+  ],
+  "dibujo": "Maqueta isométrica sin perspectiva, con el terreno cortado para ver los caños enterrados y la casa abierta. Tres tonos por volumen, bordes limpios y sombras cortas. Coral, lavanda, celeste agua y verde menta sobre fondo casi blanco. Detalles chicos: barandas, escaleras, árboles y personas. Carteles con espesor."
+ },
+ {
+  "id": "osciloscopio",
+  "ref": 16,
+  "nombre": "Osciloscopio",
+  "familia": "Digital retro",
+  "pro": true,
+  "fuente": "Share Tech Mono",
+  "fuentes": [
+   "Share Tech Mono"
+  ],
+  "paleta": [
+   "#0c0f0c",
+   "#b9ffbf",
+   "#4dff6a",
+   "#b8b2a4"
+  ],
+  "titulo": "¿Qué es una nota musical?",
+  "pasos": [
+   {
+    "texto": "Una cuerda vibra y mueve el aire",
+    "accion": "el haz dibuja una guitarra y su cuerda pasa a onda"
+   },
+   {
+    "texto": "Cuanto más rápido vibra, más aguda",
+    "accion": "la onda se comprime; una perilla del panel gira"
+   },
+   {
+    "texto": "El la vibra 440 veces por segundo",
+    "accion": "la onda se cierra en una figura de Lissajous y aparece 440"
+   }
+  ],
+  "resumen": "Un solo haz verde que dibuja todo en la pantalla del aparato.",
+  "paraQue": "Música, sonido, ciencia.",
+  "climas": [
+   "nocturno"
+  ],
+  "colores": [
+   "verde",
+   "negro"
+  ],
+  "rubros": [
+   "bar",
+   "cursos"
+  ],
+  "textura": "Tubo de fósforo verde, grilla grabada y un solo haz de luz",
+  "movimiento": [
+   "El haz recorre la forma y brilla más donde frena",
+   "La onda se estira y cambia con cada explicación",
+   "La estela de fósforo se apaga despacio detrás del trazo"
+  ],
+  "dibujo": "Pantalla de osciloscopio antiguo: fondo verde casi negro, grilla fina grabada en el vidrio y todo dibujado con un único haz continuo de luz verde. El trazo es más blanco y brillante en los vértices y deja una estela que se apaga. Letras hechas con trazos rectos del mismo haz, marco metálico con perillas, vidrio curvo y halo suave. Sin rellenos ni degradés de color."
+ },
+ {
+  "id": "riso",
+  "ref": 17,
+  "nombre": "Risografía",
+  "familia": "Impresión",
+  "pro": false,
+  "fuente": "Space Mono",
+  "fuentes": [
+   "Space Mono:wght@700",
+   "Rubik:wght@800"
+  ],
+  "paleta": [
+   "#f4efe2",
+   "#2b4fd0",
+   "#ff4f8b",
+   "#ffd400"
+  ],
+  "titulo": "¿Cómo se hace un fanzine?",
+  "pasos": [
+   {
+    "texto": "Doblás una hoja y tenés ocho páginas",
+    "accion": "una hoja se pliega y se numera"
+   },
+   {
+    "texto": "Imprimís un color por pasada",
+    "accion": "entra al rodillo tres veces: rosa, azul, amarillo se multiplican"
+   },
+   {
+    "texto": "Si no calza justo, mejor",
+    "accion": "pila de fanzines con los colores corridos y chispas"
+   }
+  ],
+  "resumen": "Tres tintas flúor que nunca calzan justo.",
+  "paraQue": "Cultura, talleres, ferias.",
+  "climas": [
+   "artesanal",
+   "divertido"
+  ],
+  "colores": [
+   "rosa",
+   "azul",
+   "amarillo"
+  ],
+  "rubros": [
+   "eventos",
+   "tienda"
+  ],
+  "textura": "Tres tintas corridas con grano sobre papel crudo",
+  "movimiento": [
+   "La hoja se pliega hasta tener ocho páginas",
+   "El rodillo suma una tinta en cada pasada",
+   "Las tapas bailan con los colores corridos"
+  ],
+  "dibujo": "Risografía a tres tintas, rosa flúor, azul y amarillo, sobre papel crudo: colores que se multiplican al superponerse, registro corrido, grano y vetas del rodillo, formas planas y geométricas, estrellitas y texto fotocopiado en tiras."
+ },
+ {
+  "id": "plastilina",
+  "ref": 18,
+  "nombre": "Plastilina",
+  "familia": "Papel y manualidades",
+  "pro": true,
+  "fuente": "Fredoka",
+  "fuentes": [
+   "Fredoka:wght@500;700"
+  ],
+  "paleta": [
+   "#3f8f8a",
+   "#fff4e0",
+   "#e8703a",
+   "#f2c14e"
+  ],
+  "titulo": "¿Por qué se infla el pan?",
+  "pasos": [
+   {
+    "texto": "La levadura come azúcar de la harina",
+    "accion": "bichitos de masa con ojos comen cubitos"
+   },
+   {
+    "texto": "Larga gas y la masa lo atrapa",
+    "accion": "burbujas inflan el bollo con huellas de dedos"
+   },
+   {
+    "texto": "El calor del horno la deja firme",
+    "accion": "horno de plastilina, el pan se dora y larga vapor"
+   }
+  ],
+  "resumen": "Masa con huellas de dedos y movimiento cuadro a cuadro.",
+  "paraQue": "Comida, infancia, marcas simpáticas.",
+  "climas": [
+   "calido",
+   "divertido",
+   "artesanal"
+  ],
+  "colores": [
+   "naranja",
+   "verde"
+  ],
+  "rubros": [
+   "cafeteria",
+   "eventos"
+  ],
+  "textura": "Masa modelada con huellas de dedos, a doce cuadros por segundo",
+  "movimiento": [
+   "Las levaduras mastican los terrones de azúcar",
+   "Las burbujas crecen y empujan la masa hacia arriba",
+   "En el horno la corteza se dora y sale vapor"
+  ],
+  "dibujo": "Escena de plastilina modelada a mano, con huellas de dedos, bordes blandos y pequeñas irregularidades. Personajes simples con ojos redondos. Verde azulado, naranja, rojo, crema y mostaza en colores plenos. Luz de estudio cálida desde arriba, sombras blandas. Animación cuadro por cuadro, a doce por segundo. Letras de rollitos de masa."
+ },
+ {
+  "id": "neon",
+  "ref": 19,
+  "nombre": "Cartel de neón",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Tilt Neon",
+  "fuentes": [
+   "Tilt Neon",
+   "Sacramento"
+  ],
+  "paleta": [
+   "#120b14",
+   "#fff0f6",
+   "#ff2f86",
+   "#38e1ff"
+  ],
+  "titulo": "¿Cómo prende un cartel de neón?",
+  "pasos": [
+   {
+    "texto": "Un tubo de vidrio con gas adentro",
+    "accion": "tubos apagados sobre ladrillo que forman una copa y un cartel"
+   },
+   {
+    "texto": "La electricidad excita el gas",
+    "accion": "una chispa recorre el tubo, parpadea y queda fijo"
+   },
+   {
+    "texto": "El neón da rojo; otros gases, otros colores",
+    "accion": "cada parte prende con su color y se refleja en la vereda mojada"
+   }
+  ],
+  "resumen": "Tubos de vidrio sobre ladrillo que parpadean y prenden.",
+  "paraQue": "Noche, bares, aperturas.",
+  "climas": [
+   "nocturno",
+   "divertido"
+  ],
+  "colores": [
+   "negro",
+   "rosa"
+  ],
+  "rubros": [
+   "bar",
+   "barberia"
+  ],
+  "textura": "Tubos de vidrio con gas encendido sobre ladrillo mojado",
+  "movimiento": [
+   "La cámara recorre el tubo apagado con el gas flotando adentro",
+   "Una chispa avanza por las letras y las enciende a su paso",
+   "Cada gas prende con su color y tiñe el ladrillo y el charco"
+  ],
+  "dibujo": "Carteles de neón de noche sobre una pared de ladrillo húmeda. Cada dibujo es un tubo de vidrio de línea continua, con núcleo casi blanco, halo saturado, soportes metálicos y puntas negras. La luz de cada tubo tiñe el ladrillo y se refleja en el piso mojado. Rojo anaranjado, turquesa y rosa sobre negro cálido. Los tubos apagados muestran el vidrio gris."
+ },
+ {
+  "id": "kawaii",
+  "ref": 20,
+  "nombre": "Kawaii",
+  "familia": "Para explicar",
+  "pro": false,
+  "fuente": "Mochiy Pop One",
+  "fuentes": [
+   "Mochiy Pop One"
+  ],
+  "paleta": [
+   "#ffe1ec",
+   "#7a4a78",
+   "#ff8fb8",
+   "#a8e6d4"
+  ],
+  "titulo": "¿Por qué ronronea un gato?",
+  "pasos": [
+   {
+    "texto": "La garganta le vibra al respirar",
+    "accion": "gatito de ojos enormes, ondas rosas desde el cuello"
+   },
+   {
+    "texto": "Lo hace cuando está cómodo",
+    "accion": "amasa un almohadón, corazones"
+   },
+   {
+    "texto": "Y también para calmarse solo",
+    "accion": "tormenta afuera, se hace bolita y ronronea; se calma"
+   }
+  ],
+  "resumen": "Caritas redondas, cachetes rosados y colores de helado.",
+  "paraQue": "Mascotas, dulces, público joven.",
+  "climas": [
+   "divertido",
+   "calido"
+  ],
+  "colores": [
+   "rosa"
+  ],
+  "rubros": [
+   "cafeteria",
+   "tienda"
+  ],
+  "textura": "Pasteles lisos, contorno ciruela, lunares y corazones",
+  "movimiento": [
+   "El gato se aplasta y salta de pose",
+   "Las letras rebotan sobre una curva",
+   "La tormenta se calma con el ronroneo"
+  ],
+  "dibujo": "Dibujo tierno en pasteles: gatito lila de cabeza grande, ojos enormes con brillos, cachetes rosas y contorno grueso color ciruela. Cuarto rosa con lunares, piso menta, ventana con cortinas y nube con cara. Sombras planas en media luna, brillos blancos, corazones. Letras gorditas blancas con borde rosa que rebotan. Paleta rosa, lila, menta y crema."
+ },
+ {
+  "id": "ola",
+  "ref": 21,
+  "nombre": "Grabado japonés",
+  "familia": "Movimientos de arte",
+  "pro": true,
+  "fuente": "Shippori Mincho",
+  "fuentes": [
+   "Shippori Mincho:wght@800"
+  ],
+  "paleta": [
+   "#e8d9b4",
+   "#1b2b45",
+   "#24527a",
+   "#c8402a"
+  ],
+  "titulo": "¿Cómo se forma un tsunami?",
+  "pasos": [
+   {
+    "texto": "El fondo del mar se mueve de golpe",
+    "accion": "corte del mar; una placa salta y levanta el agua"
+   },
+   {
+    "texto": "En mar abierto la ola casi no se nota",
+    "accion": "un barquito de madera sube apenas; monte al fondo"
+   },
+   {
+    "texto": "Al llegar a la costa, frena y crece",
+    "accion": "gran ola con garras de espuma frente a casitas"
+   }
+  ],
+  "resumen": "Azules planos en degradé, contornos tallados y espuma con garras.",
+  "paraQue": "Relatos con peso, gastronomía japonesa.",
+  "climas": [
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "azul",
+   "blanco"
+  ],
+  "rubros": [
+   "bar",
+   "cursos"
+  ],
+  "textura": "Papel de fibra, veta de madera y azul de Prusia en degradé",
+  "movimiento": [
+   "El fondo del mar salta de golpe",
+   "El bulto cruza el agua bajo el bote",
+   "La ola frena, crece y cierra sus garras"
+  ],
+  "dibujo": "Estampa japonesa en xilografía: contorno tallado azul oscuro, azul de Prusia en degradé a mano, veta de madera visible y papel crema con fibras. Gran ola con garras de espuma, monte nevado, sol rojo, bote con remeros, casas de paja y pinos. Marco fino impreso y sello rojo. Tipografía serif oriental. Sin luces realistas, sólo tinta plana."
+ },
+ {
+  "id": "pixel",
+  "ref": 22,
+  "nombre": "Aventura en pixel",
+  "familia": "Digital retro",
+  "pro": false,
+  "fuente": "Press Start 2P",
+  "fuentes": [
+   "Press Start 2P",
+   "Jersey 10",
+   "Jersey 15"
+  ],
+  "paleta": [
+   "#2a1f5c",
+   "#ffffff",
+   "#ffcc33",
+   "#5ad67d"
+  ],
+  "titulo": "¿Cómo se arma un hábito?",
+  "pasos": [
+   {
+    "texto": "Elegí algo de dos minutos",
+    "accion": "héroe en 320x180 elige en un menú de misiones"
+   },
+   {
+    "texto": "Hacelo siempre después de lo mismo",
+    "accion": "camina, pasa un cartel con una taza y abre un cofre"
+   },
+   {
+    "texto": "Cada día que cumplís suma",
+    "accion": "barra de experiencia, SUBISTE DE NIVEL y fuegos"
+   }
+  ],
+  "resumen": "Un cuento de consola de los noventa, con diálogo que se escribe.",
+  "paraQue": "Juegos, apps, humor.",
+  "climas": [
+   "divertido",
+   "nocturno"
+  ],
+  "colores": [
+   "violeta",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "gimnasio"
+  ],
+  "textura": "Pixeles grandes, tramado a mano y paleta corta de noche",
+  "movimiento": [
+   "El personaje camina por el pueblo mientras el fondo pasa a otro ritmo",
+   "El menú se abre y el cursor elige la misión",
+   "El cofre se abre y saltan destellos de premio"
+  ],
+  "dibujo": "Juego de rol en pixel art de 16 bits a resolución baja (320 por 180), ampliado sin suavizar. Contornos oscuros, sombras con tramado de puntos, paleta corta de violetas, azules y dorados. Pueblo de noche con casas de ladrillo, faroles, árboles y sierras en capas. Diálogos en ventanas azules con borde dorado y letra de pixeles bien legible."
+ },
+ {
+  "id": "tiza",
+  "ref": 23,
+  "nombre": "Pizarrón y tiza",
+  "familia": "A mano",
+  "pro": false,
+  "fuente": "Cabin Sketch",
+  "fuentes": [
+   "Cabin Sketch:wght@700",
+   "Patrick Hand"
+  ],
+  "paleta": [
+   "#24443a",
+   "#f4f1e6",
+   "#ffd873",
+   "#8fd3ff"
+  ],
+  "titulo": "¿Por qué flota un barco?",
+  "pasos": [
+   {
+    "texto": "El barco empuja agua a los costados",
+    "accion": "barco de tiza se apoya, flechas y nivel de agua"
+   },
+   {
+    "texto": "El agua lo empuja para arriba",
+    "accion": "flechas azules desde abajo que crecen"
+   },
+   {
+    "texto": "Flota si esa agua pesa lo mismo que él",
+    "accion": "balanza de tiza que se equilibra; se borra el 'hunde'"
+   }
+  ],
+  "resumen": "Tiza con polvo, borrones de la clase anterior y marco de madera.",
+  "paraQue": "Clases, menús, explicaciones simples.",
+  "climas": [
+   "claro",
+   "artesanal"
+  ],
+  "colores": [
+   "verde"
+  ],
+  "rubros": [
+   "cursos",
+   "cafeteria"
+  ],
+  "textura": "Tiza que sólo agarra en los poros de un pizarrón verde",
+  "movimiento": [
+   "El barco baja y corre el agua a los costados",
+   "Las flechas celestes lo empujan desde abajo",
+   "El borrador limpia y una balanza compara los pesos"
+  ],
+  "dibujo": "Pizarrón verde oscuro con velos de borrador y marco de madera con repisa de tizas. Dibujo escolar con tiza blanca, amarilla y celeste: trazo grueso y poroso, cortado donde la superficie es lisa, con relleno frotado de costado. Letra rayada a mano. Polvo que cae y restos fantasma de lo borrado. Luz de aula, tenue en los bordes."
+ },
+ {
+  "id": "diorama",
+  "ref": 24,
+  "nombre": "Diorama de papel",
+  "familia": "Papel y manualidades",
+  "pro": true,
+  "fuente": "DM Serif Display",
+  "fuentes": [
+   "DM Serif Display"
+  ],
+  "paleta": [
+   "#f3ead8",
+   "#26355e",
+   "#f2b134",
+   "#4f9e8c"
+  ],
+  "titulo": "¿Cómo se forma la lluvia?",
+  "pasos": [
+   {
+    "texto": "El sol evapora el agua del mar",
+    "accion": "capas de papel: olas, sol colgado de un hilo, tiras que suben"
+   },
+   {
+    "texto": "Arriba se enfría y se hace nube",
+    "accion": "nubes de papel se juntan con sombra entre capas"
+   },
+   {
+    "texto": "Las gotas pesan y caen",
+    "accion": "gotas en hilos bajan, crece una planta desplegable"
+   }
+  ],
+  "resumen": "Capas de papel cortado con sombra entre una y otra.",
+  "paraQue": "Cuentos, regalos, marcas artesanales.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "verde"
+  ],
+  "rubros": [
+   "tienda",
+   "eventos"
+  ],
+  "textura": "Capas de papel recortado con borde claro, fibra y sombra profunda",
+  "movimiento": [
+   "Las olas se cruzan y suben tiras de vapor enruladas",
+   "Las nubes de papel se juntan y se oscurecen",
+   "Bajan gotas colgadas de hilos y se abre una flor"
+  ],
+  "dibujo": "Diorama de papel dentro de una caja: capas recortadas una delante de la otra, cada una con su sombra. Bordes blancos de corte, fibra visible y piezas colgadas de hilos. Arena, azul marino, verde agua, amarillo sol y un toque de rojo. Luz cálida desde arriba a la izquierda. Letras recortadas una por una."
+ },
+ {
+  "id": "vitral",
+  "ref": 25,
+  "nombre": "Vitral",
+  "familia": "Pintura",
+  "pro": true,
+  "fuente": "Grenze Gotisch",
+  "fuentes": [
+   "Grenze Gotisch:wght@700"
+  ],
+  "paleta": [
+   "#15101a",
+   "#ffeec2",
+   "#1f4fc4",
+   "#e0342c"
+  ],
+  "titulo": "¿Cómo se hace un vitral?",
+  "pasos": [
+   {
+    "texto": "Se corta cada vidrio sobre un dibujo",
+    "accion": "piezas sueltas de color caen sobre el trazado de un pájaro"
+   },
+   {
+    "texto": "Se unen con varillas de plomo",
+    "accion": "las líneas gruesas se cierran entre pieza y pieza"
+   },
+   {
+    "texto": "La luz hace el resto",
+    "accion": "el sol prende el vidrio y pinta el piso de piedra de colores"
+   }
+  ],
+  "resumen": "Vidrio de color, plomo y luz que cruza el ambiente.",
+  "paraQue": "Arte, vinos, espacios con historia.",
+  "climas": [
+   "artesanal",
+   "serio"
+  ],
+  "colores": [
+   "azul",
+   "rojo"
+  ],
+  "rubros": [
+   "bar",
+   "cursos"
+  ],
+  "textura": "Vidrio de color con burbujas, plomo y luz que atraviesa",
+  "movimiento": [
+   "Los vidrios cortados caen y encajan en la mesa",
+   "El soldador une las varillas de plomo",
+   "El sol cruza la ventana y tiñe el piso"
+  ],
+  "dibujo": "Vitral de vidrio soplado con varillas de plomo negro: piezas irregulares de colores saturados, burbujas y vetas en el vidrio, uniones soldadas con brillo metálico, contraluz intenso, haces de color sobre muro de piedra en penumbra."
+ },
+ {
+  "id": "grafico",
+  "ref": 26,
+  "nombre": "Gráfico de diario",
+  "familia": "Datos",
+  "pro": false,
+  "fuente": "Source Serif 4",
+  "fuentes": [
+   "Source Serif 4:wght@600;700",
+   "Source Sans 3:wght@400;600"
+  ],
+  "paleta": [
+   "#fff1e5",
+   "#33302e",
+   "#990f3d",
+   "#a8a09a"
+  ],
+  "titulo": "¿Qué animal duerme más?",
+  "pasos": [
+   {
+    "texto": "El koala, unas veinte horas por día",
+    "accion": "barras horizontales crecen; una sola en bordó"
+   },
+   {
+    "texto": "Un gato doméstico, unas trece",
+    "accion": "la segunda barra se marca y aparece una nota a mano"
+   },
+   {
+    "texto": "El elefante salvaje, apenas dos",
+    "accion": "la barra más corta, con una llave que marca la diferencia"
+   }
+  ],
+  "resumen": "Una sola barra con color, letra de diario y notas al margen.",
+  "paraQue": "Datos, informes, finanzas.",
+  "climas": [
+   "serio",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "rosa"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "cursos"
+  ],
+  "textura": "Papel de diario salmón con grabados a pura línea",
+  "movimiento": [
+   "Las barras crecen hora por hora desde el eje",
+   "Una línea punteada marca el medio día y una flecha lo explica",
+   "Los animales grabados pasan de gris a tinta cuando les toca"
+  ],
+  "dibujo": "Gráfico de diario económico sobre papel salmón con la impresión del dorso apenas visible. Barras horizontales rayadas de a una hora, eje fino, un solo color bordó para lo importante y grises para el resto. Ilustraciones grabadas con líneas que engordan en la sombra. Títulos en serif sobria, datos en sans, notas en itálica con flecha curva."
+ },
+ {
+  "id": "ruta80",
+  "ref": 27,
+  "nombre": "Ruta de los ochenta",
+  "familia": "Pantallas y neón",
+  "pro": true,
+  "fuente": "Audiowide",
+  "fuentes": [
+   "Audiowide",
+   "Yellowtail"
+  ],
+  "paleta": [
+   "#1a0533",
+   "#fff0ff",
+   "#ff3fa4",
+   "#ffb03a"
+  ],
+  "titulo": "¿Por qué el sol se pone rojo?",
+  "pasos": [
+   {
+    "texto": "Al atardecer la luz cruza más aire",
+    "accion": "sol a rayas sobre la grilla; un auto avanza por la ruta"
+   },
+   {
+    "texto": "El azul se pierde en el camino",
+    "accion": "rayos azules se desvían hacia los costados"
+   },
+   {
+    "texto": "Llegan el naranja y el rojo",
+    "accion": "todo el cielo se tiñe y se refleja en el capó"
+   }
+  ],
+  "resumen": "Grilla de neón, sol a rayas y cromo.",
+  "paraQue": "Fiestas, autos, música.",
+  "climas": [
+   "nocturno",
+   "divertido"
+  ],
+  "colores": [
+   "rosa",
+   "violeta"
+  ],
+  "rubros": [
+   "bar",
+   "gimnasio"
+  ],
+  "textura": "Grilla de neón, cromo y un sol a rayas sobre la ruta",
+  "movimiento": [
+   "El auto avanza y la grilla pasa por debajo",
+   "Flechas azules salen disparadas en cada arco de luz",
+   "El cielo se tiñe de rojo y se refleja en la chapa"
+  ],
+  "dibujo": "Ruta nocturna de los ochenta vista desde atrás de un deportivo anguloso: grilla de neón magenta hasta el horizonte, sierras de alambre, sol enorme con cortes horizontales, bordes de ruta celestes y asfalto brillante. Títulos cromados con reflejo de horizonte y leyendas en cursiva de neón rosa. Paleta de violeta profundo, magenta, celeste y naranja, con halos y reflejos en la chapa."
+ },
+ {
+  "id": "origami",
+  "ref": 28,
+  "nombre": "Origami",
+  "familia": "Papel y manualidades",
+  "pro": true,
+  "fuente": "Zen Maru Gothic",
+  "fuentes": [
+   "Zen Maru Gothic:wght@700"
+  ],
+  "paleta": [
+   "#efe9e1",
+   "#3a3430",
+   "#e0523f",
+   "#f4a79a"
+  ],
+  "titulo": "¿Cómo se pliega una grulla?",
+  "pasos": [
+   {
+    "texto": "Empezás con un cuadrado",
+    "accion": "3D: hoja cuadrada de dos caras apoyada, se marca el pliegue"
+   },
+   {
+    "texto": "Unos dobleces y queda la base",
+    "accion": "la hoja se cierra en rombo mostrando el reverso"
+   },
+   {
+    "texto": "Abrís las alas y listo",
+    "accion": "grulla facetada que aletea y proyecta sombra"
+   }
+  ],
+  "resumen": "Papel doblado de verdad: caras planas, dos colores y sombra suave.",
+  "paraQue": "Paciencia, detalle, marcas cuidadas.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "rojo"
+  ],
+  "rubros": [
+   "eventos",
+   "tienda"
+  ],
+  "textura": "Papel plegado con marcas de doblez, revés claro y sombra larga",
+  "movimiento": [
+   "El cuadrado se dobla y se abre marcando los pliegues",
+   "La hoja se junta sola y queda la base en forma de rombo",
+   "La grulla abre las alas, aletea y levanta vuelo"
+  ],
+  "dibujo": "Figuras de papel plegado de verdad, en planos triangulares con aristas nítidas y el revés más claro. Rojo coral como protagonista, con papeles verde petróleo, mostaza y naranja alrededor. Mesa color arena, luz de ventana baja, sombra larga y gris. Fibra fina en el papel y textos sobre tiras plegadas en acordeón."
+ },
+ {
+  "id": "grabado",
+  "ref": 29,
+  "nombre": "Grabado en linóleo",
+  "familia": "Impresión",
+  "pro": true,
+  "fuente": "Rye",
+  "fuentes": [
+   "Rye",
+   "Zilla Slab:wght@700"
+  ],
+  "paleta": [
+   "#efe4cc",
+   "#15120f",
+   "#c8402a",
+   "#7a6a52"
+  ],
+  "titulo": "¿De dónde sale el café?",
+  "pasos": [
+   {
+    "texto": "El fruto se cosecha rojo",
+    "accion": "rama de café tallada; los frutos entran en rojo corrido"
+   },
+   {
+    "texto": "El grano se seca al sol",
+    "accion": "sol con rayos de gubia sobre un patio de granos"
+   },
+   {
+    "texto": "El tostado le da el sabor",
+    "accion": "tambor que gira, humo tallado y una taza"
+   }
+  ],
+  "resumen": "Tallado a gubia en dos tintas, con un rojo que no calza justo.",
+  "paraQue": "Cafés, cervecerías, oficios.",
+  "climas": [
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "rojo",
+   "blanco"
+  ],
+  "rubros": [
+   "cafeteria",
+   "bar"
+  ],
+  "textura": "Taco negro tallado a gubia con rojo fuera de registro",
+  "movimiento": [
+   "Los frutos caen de la rama al canasto",
+   "El rastrillo da vuelta los granos al sol",
+   "El tambor gira y los granos se oscurecen"
+  ],
+  "dibujo": "Grabado en linóleo a dos tintas: taco negro con líneas blancas talladas a gubia que terminan en punta, rayos y texturas direccionales, rebabas sueltas, faltas de tinta, rojo plano que no calza justo, papel crema con fibra."
+ },
+ {
+  "id": "holograma",
+  "ref": 30,
+  "nombre": "Figurita holográfica",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Bungee",
+  "fuentes": [
+   "Bungee",
+   "Barlow Condensed:wght@700"
+  ],
+  "paleta": [
+   "#1b1d2a",
+   "#ffffff",
+   "#7df9ff",
+   "#ff7ae0"
+  ],
+  "titulo": "¿Por qué brilla un holograma?",
+  "pasos": [
+   {
+    "texto": "Tiene surcos más finos que un pelo",
+    "accion": "figurita con astronauta se inclina; lupa muestra los surcos"
+   },
+   {
+    "texto": "Cada color rebota para otro lado",
+    "accion": "rayo blanco pega y sale en abanico de colores"
+   },
+   {
+    "texto": "La movés y cambia",
+    "accion": "la figurita gira y el arcoíris la recorre"
+   }
+  ],
+  "resumen": "Una figurita rara: metal arcoíris que cambia cuando la movés.",
+  "paraQue": "Coleccionables, promos, lanzamientos.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "negro",
+   "rosa"
+  ],
+  "rubros": [
+   "tienda",
+   "app"
+  ],
+  "textura": "Lámina metalizada con brillo arcoíris, facetas y chispas",
+  "movimiento": [
+   "La figurita gira y el arcoíris se corre con el ángulo de la luz",
+   "La lupa crece y entra en los surcos microscópicos de la lámina",
+   "Un rayo blanco pega en los surcos y sale abierto en colores"
+  ],
+  "dibujo": "Figurita coleccionable con lámina holográfica: facetas tipo hielo quebrado, franjas de arcoíris que cambian con el ángulo, chispas diminutas y borde blanco troquelado. Ilustración central de línea oscura y colores planos, barnizada encima del metal. Fondo azul casi negro con destellos de color proyectados. Letras gruesas de calcomanía rellenas de lámina metalizada."
+ },
+ {
+  "id": "voxel",
+  "ref": 31,
+  "nombre": "Mundo de vóxeles",
+  "familia": "Volumen",
+  "pro": true,
+  "fuente": "Silkscreen",
+  "fuentes": [
+   "Silkscreen:wght@700"
+  ],
+  "paleta": [
+   "#bfe3f2",
+   "#2b3a4a",
+   "#6cbf4b",
+   "#a8703c"
+  ],
+  "titulo": "¿Cómo crece un árbol?",
+  "pasos": [
+   {
+    "texto": "La semilla busca agua para abajo",
+    "accion": "3D: isla de cubos en corte; la raíz baja cubo por cubo"
+   },
+   {
+    "texto": "Las hojas juntan luz",
+    "accion": "tronco y copa se arman por capas, pasa el sol"
+   },
+   {
+    "texto": "Cada año suma un anillo",
+    "accion": "el tronco se abre y muestra anillos de cubos"
+   }
+  ],
+  "resumen": "Una isla flotante armada con cubos, luz tibia y sombra suave.",
+  "paraQue": "Juegos, educación, mundos chicos.",
+  "climas": [
+   "divertido",
+   "calido"
+  ],
+  "colores": [
+   "verde",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "cursos"
+  ],
+  "textura": "Cubitos con caras de color parejo, sombra real y pasto dentado",
+  "movimiento": [
+   "La raíz baja cubo por cubo hasta encontrar el agua",
+   "La copa se arma por capas mientras el sol cruza el cielo",
+   "La cámara baja al tocón y los anillos crecen de a uno"
+  ],
+  "dibujo": "Mundo armado sólo con cubos: una isla flotante cortada al medio que muestra pasto, tierra, piedra y agua. Cada cubo cambia apenas de tono. Verdes vivos, marrones, celeste y flores de colores puros. Sol de costado con sombras definidas, cielo claro con nubes de bloques. Letras y carteles hechos de cubos."
+ },
+ {
+  "id": "tinta",
+  "ref": 32,
+  "nombre": "Tinta japonesa",
+  "familia": "Pintura",
+  "pro": true,
+  "fuente": "Yuji Boku",
+  "fuentes": [
+   "Yuji Boku"
+  ],
+  "paleta": [
+   "#f1ece0",
+   "#1a1a1a",
+   "#c23a2b",
+   "#8c8c88"
+  ],
+  "titulo": "¿Cómo crece el bambú?",
+  "pasos": [
+   {
+    "texto": "Primero arma la raíz bajo tierra",
+    "accion": "pinceladas secas bajo una línea; casi todo vacío"
+   },
+   {
+    "texto": "Después crece casi un metro por día",
+    "accion": "cañas suben de un trazo, segmento por segmento"
+   },
+   {
+    "texto": "El viento lo dobla y no lo parte",
+    "accion": "las cañas se inclinan, hojas sueltas, niebla y sello rojo"
+   }
+  ],
+  "resumen": "Pocas pinceladas, mucho vacío y tinta que se deshace.",
+  "paraQue": "Calma, bienestar, marcas sobrias.",
+  "climas": [
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco"
+  ],
+  "rubros": [
+   "cafeteria",
+   "cursos"
+  ],
+  "textura": "Tinta china aguada que se expande sobre papel de arroz",
+  "movimiento": [
+   "El pincel cargado hace crecer el tronco",
+   "Las raíces avanzan bajo la tierra",
+   "La niebla de tinta tapa y descubre el paisaje"
+  ],
+  "dibujo": "Pintura de tinta china sobre papel de arroz: pinceladas secas y húmedas de grosor variable, aguadas grises en capas, niebla entre planos, mucho espacio vacío, bordes que sangran en la fibra, blanco y negro con un único acento rojo."
+ },
+ {
+  "id": "pantalla-magica",
+  "ref": 33,
+  "nombre": "Pantalla mágica",
+  "familia": "A mano",
+  "pro": false,
+  "fuente": "Fredoka",
+  "fuentes": [
+   "Fredoka:wght@600"
+  ],
+  "paleta": [
+   "#c8211f",
+   "#f7f4ee",
+   "#4c4f50",
+   "#c9c8bf"
+  ],
+  "titulo": "¿Cómo salir de un laberinto?",
+  "pasos": [
+   {
+    "texto": "Apoyá una mano en la pared",
+    "accion": "una sola línea dibuja el laberinto sin levantarse; perillas giran"
+   },
+   {
+    "texto": "Caminá sin despegarla",
+    "accion": "la línea recorre pegada a la pared"
+   },
+   {
+    "texto": "Si las paredes están unidas, salís",
+    "accion": "llega a la salida; se sacude y se borra con polvo"
+   }
+  ],
+  "resumen": "El juguete rojo de dos perillas: una sola línea que nunca se corta.",
+  "paraQue": "Humor, nostalgia, retos.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "rojo"
+  ],
+  "rubros": [
+   "app",
+   "cursos"
+  ],
+  "textura": "Línea gris grabada en polvo de aluminio, marco de plástico rojo",
+  "movimiento": [
+   "Las perillas giran y la línea avanza sin cortarse",
+   "El recorrido sigue la pared hasta encontrar la salida",
+   "El juguete se sacude y el polvo borra el dibujo"
+  ],
+  "dibujo": "Juguete de dibujo con marco de plástico rojo brillante, dos perillas blancas dentadas y pantalla gris de polvo de aluminio con grano. Todo está hecho con una sola línea continua, gris oscura, en tramos rectos horizontales, verticales y diagonales, con un surco finito de luz al costado. Letras armadas con segmentos. Mesa oscura verde azulada, luz de ventana arriba."
+ },
+ {
+  "id": "carta-estelar",
+  "ref": 34,
+  "nombre": "Carta estelar",
+  "familia": "Espacio y psicodelia",
+  "pro": true,
+  "fuente": "Cormorant SC",
+  "fuentes": [
+   "Cormorant SC:wght@600;700",
+   "Cormorant Garamond:ital,wght@1,500"
+  ],
+  "paleta": [
+   "#0b1030",
+   "#f3e6c4",
+   "#e0b860",
+   "#5fd6cf"
+  ],
+  "titulo": "¿Por qué hay estaciones?",
+  "pasos": [
+   {
+    "texto": "La Tierra gira inclinada",
+    "accion": "planeta con eje marcado sobre nebulosa y arcos dorados con grados"
+   },
+   {
+    "texto": "Medio año, el sur mira más al Sol",
+    "accion": "da la vuelta por su órbita punteada; los rayos pegan abajo"
+   },
+   {
+    "texto": "Es verano acá e invierno en el norte",
+    "accion": "dos mitades rotuladas y constelaciones"
+   }
+  ],
+  "resumen": "Nebulosas profundas con líneas doradas de mapa antiguo.",
+  "paraQue": "Astronomía, viajes, marcas soñadoras.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "azul",
+   "violeta"
+  ],
+  "rubros": [
+   "eventos",
+   "cursos"
+  ],
+  "textura": "Nebulosa pintada con grabado dorado de mapa celeste antiguo",
+  "movimiento": [
+   "El planeta gira inclinado mientras se marca el ángulo del eje",
+   "La Tierra recorre su órbita de puntos y el haz del Sol la sigue",
+   "Los rayos llegan parejos y se encienden las dos mitades"
+  ],
+  "dibujo": "Lámina de astronomía antigua sobre una nebulosa pintada en índigo, violeta y verde azulado. Planeta esférico con mapa dibujado a pluma, nubes finas y borde de atmósfera. Todo lo técnico va en líneas doradas finas: círculos graduados, órbita punteada, constelaciones y marco con marcas de grados. Sol grabado con rayos rectos y ondulados. Letras versalitas con degradé de oro."
+ },
+ {
+  "id": "fanzine-punk",
+  "ref": 35,
+  "nombre": "Fanzine punk",
+  "familia": "Papel y manualidades",
+  "pro": false,
+  "fuente": "Special Elite",
+  "fuentes": [
+   "Special Elite",
+   "Rubik Mono One",
+   "Abril Fatface",
+   "Ultra"
+  ],
+  "paleta": [
+   "#efece4",
+   "#0c0c0c",
+   "#ff2f7d",
+   "#8b8b86"
+  ],
+  "titulo": "¿Cómo se hace un afiche que grite?",
+  "pasos": [
+   {
+    "texto": "Decí una sola cosa",
+    "accion": "letras recortadas de revistas caen torcidas con cinta"
+   },
+   {
+    "texto": "Grande, torcida y con ganas",
+    "accion": "una boca en medio tono grita; tinta rosa corrida"
+   },
+   {
+    "texto": "Sacá todo lo que sobra",
+    "accion": "manos arrancan papeles y queda la frase"
+   }
+  ],
+  "resumen": "Fotocopia, letras recortadas y una tinta rosa.",
+  "paraQue": "Bandas, ferias, causas.",
+  "climas": [
+   "divertido",
+   "artesanal"
+  ],
+  "colores": [
+   "rosa",
+   "negro"
+  ],
+  "rubros": [
+   "bar",
+   "tienda"
+  ],
+  "textura": "Fotocopia con medio tono, papel arrancado, cinta y una sola tinta",
+  "movimiento": [
+   "Las letras recortadas caen de a una y quedan torcidas",
+   "La boca grita y la tinta se imprime corrida",
+   "Dos manos arrancan los papeles que sobran"
+  ],
+  "dibujo": "Afiche de fanzine hecho con tijera y fotocopiadora. Fotos en blanco y negro con punto grueso, papeles arrancados, cinta y letras recortadas de revistas, cada una distinta y torcida. Blanco sucio, negro y una sola tinta rosa fuerte fuera de registro. Motas, rayas de copia y movimiento a saltos."
+ },
+ {
+  "id": "termica",
+  "ref": 36,
+  "nombre": "Cámara térmica",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Roboto Mono",
+  "fuentes": [
+   "Roboto Mono:wght@500;700"
+  ],
+  "paleta": [
+   "#160532",
+   "#ffffff",
+   "#ff8a1f",
+   "#ffe66b"
+  ],
+  "titulo": "¿Por dónde se va el calor?",
+  "pasos": [
+   {
+    "texto": "Los vidrios finos lo dejan escapar",
+    "accion": "casa vista en calor: ventanas que arden, muro frío"
+   },
+   {
+    "texto": "Las rendijas dejan entrar el frío",
+    "accion": "bajo la puerta entra una lengua violeta; medidor marca grados"
+   },
+   {
+    "texto": "Con burlete y cortina, queda adentro",
+    "accion": "la fuga se apaga y el interior sube"
+   }
+  ],
+  "resumen": "Calor en violetas y naranjas, con los datos de la cámara encima.",
+  "paraQue": "Construcción, ahorro, ciencia.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "violeta",
+   "naranja"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "app"
+  ],
+  "textura": "Imagen de cámara térmica: del violeta frío al amarillo caliente",
+  "movimiento": [
+   "El calor sale por los vidrios y sube en penachos amarillos",
+   "Una lengua de aire frío entra por abajo de la puerta",
+   "Al poner el burlete y la cortina, toda la sala vira al naranja"
+  ],
+  "dibujo": "Imagen de cámara térmica: no hay líneas ni luz común, sólo temperatura convertida en color, de negro violáceo a magenta, naranja, amarillo y blanco. Bordes blandos, leve ruido de sensor y trama fina, calor que se difunde y sube en penachos. Miras con lecturas en grados, escala de color vertical y esquinas de visor. Letra monoespaciada blanca."
+ },
+ {
+  "id": "plano",
+  "ref": 37,
+  "nombre": "Plano técnico",
+  "familia": "A mano",
+  "pro": true,
+  "fuente": "IBM Plex Mono",
+  "fuentes": [
+   "IBM Plex Mono:wght@500;600"
+  ],
+  "paleta": [
+   "#17468a",
+   "#ecf4ff",
+   "#8fc4ff",
+   "#123a78"
+  ],
+  "titulo": "¿Cómo funciona una cerradura?",
+  "pasos": [
+   {
+    "texto": "Adentro hay pernos de distinto largo",
+    "accion": "corte rayado del cilindro con pernos y resortes; cotas"
+   },
+   {
+    "texto": "La llave los sube a la misma altura",
+    "accion": "entra la llave y los pernos se alinean con la línea de corte"
+   },
+   {
+    "texto": "El cilindro queda libre y gira",
+    "accion": "gira y corre el pestillo; vista frontal al lado"
+   }
+  ],
+  "resumen": "Lámina azul con cotas, cortes rayados y rótulo.",
+  "paraQue": "Producto, ciencia, cómo funciona algo.",
+  "climas": [
+   "serio",
+   "claro"
+  ],
+  "colores": [
+   "azul"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "app"
+  ],
+  "textura": "Línea blanca sobre papel azul de copia, con dobleces gastados",
+  "movimiento": [
+   "La lapicera y la escuadra trazan el corte de la cerradura",
+   "La llave entra y los pernos quedan a la misma altura",
+   "El cilindro gira y corre el pestillo"
+  ],
+  "dibujo": "Plano técnico en papel azul de copia, con cuadrícula fina, dobleces blanquecinos y recuadro doble. Líneas blancas apenas comidas, ejes de trazo y punto, rayado a 45 grados en las piezas cortadas, cotas con flechas y rótulo en la esquina. Vista en corte y vista de frente juntas. Letra de máquina, ancho fijo. Sólo azul, blanco y celeste."
+ },
+ {
+  "id": "oleo",
+  "ref": 38,
+  "nombre": "Óleo de noche",
+  "familia": "Pintura",
+  "pro": true,
+  "fuente": "Playfair Display",
+  "fuentes": [
+   "Playfair Display:ital,wght@1,800"
+  ],
+  "paleta": [
+   "#13235a",
+   "#fff3c4",
+   "#f4c23c",
+   "#2f5fb0"
+  ],
+  "titulo": "¿Por qué titilan las estrellas?",
+  "pasos": [
+   {
+    "texto": "Su luz cruza el aire en movimiento",
+    "accion": "cielo de pinceladas en remolino; una estrella baja un rayo"
+   },
+   {
+    "texto": "El aire la desvía todo el tiempo",
+    "accion": "el rayo zigzaguea entre remolinos y la estrella tiembla"
+   },
+   {
+    "texto": "Los planetas casi no titilan: están cerca",
+    "accion": "un planeta firme al lado de la estrella inquieta, pueblito abajo"
+   }
+  ],
+  "resumen": "Pinceladas gruesas que siguen el viento, con relieve.",
+  "paraQue": "Arte, noches, relatos.",
+  "climas": [
+   "nocturno",
+   "artesanal"
+  ],
+  "colores": [
+   "azul",
+   "amarillo"
+  ],
+  "rubros": [
+   "bar",
+   "eventos"
+  ],
+  "textura": "Pinceladas gruesas con relieve que siguen la forma",
+  "movimiento": [
+   "Las pinceladas giran con el cielo",
+   "La luz de la estrella tiembla al cruzar el aire",
+   "El planeta queda quieto y muestra su anillo"
+  ],
+  "dibujo": "Óleo empastado sobre tela: pinceladas cortas y gruesas con relieve que siguen el movimiento del cielo, luz rasante que marca cada cerda, azules profundos contra amarillos cálidos, casas y figuras pequeñas resueltas con pocos toques."
+ },
+ {
+  "id": "escritorio95",
+  "ref": 39,
+  "nombre": "Escritorio noventoso",
+  "familia": "Pantallas y neón",
+  "pro": false,
+  "fuente": "Arimo",
+  "fuentes": [
+   "Arimo:wght@700"
+  ],
+  "paleta": [
+   "#008080",
+   "#000000",
+   "#000080",
+   "#c0c0c0"
+  ],
+  "titulo": "¿Cómo era conectarse en los 90?",
+  "pasos": [
+   {
+    "texto": "Ocupabas el teléfono de la casa",
+    "accion": "ventana de conexión con teléfono y casa en pixeles; botón Conectar"
+   },
+   {
+    "texto": "El módem chillaba para ponerse de acuerdo",
+    "accion": "onda en una ventana, barra de progreso azul"
+   },
+   {
+    "texto": "Una foto podía tardar un minuto",
+    "accion": "la foto baja renglón por renglón y salta un cartel de error"
+   }
+  ],
+  "resumen": "Ventanas grises, botones con relieve y carteles que se acumulan.",
+  "paraQue": "Humor, nostalgia, tecnología.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "verde",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "tienda"
+  ],
+  "textura": "Ventanas grises con relieve, verde agua y barras azules",
+  "movimiento": [
+   "Al conectar, la señal corre por el cable y el teléfono da ocupado",
+   "Dos ondas de ruido se ordenan hasta coincidir",
+   "La foto baja renglón por renglón y salta el error"
+  ],
+  "dibujo": "Escritorio de computadora de los noventa: fondo verde agua liso, ventanas gris claro con bordes en relieve de un pixel, barras de título azul marino, botones biselados, íconos pixelados y puntero blanco. Barras de progreso en bloques azules, carteles de aviso y de error que se amontonan en cascada. Letra de sistema negra, gruesa y sin suavizar. Sin logos."
+ },
+ {
+  "id": "polygon",
+  "ref": 40,
+  "nombre": "Polygon facetado",
+  "familia": "Volumen",
+  "pro": true,
+  "fuente": "Chakra Petch",
+  "fuentes": [
+   "Chakra Petch:wght@700"
+  ],
+  "paleta": [
+   "#3b2a63",
+   "#fff4e6",
+   "#ff9a5c",
+   "#3f7d6b"
+  ],
+  "titulo": "¿Cómo se forma una montaña?",
+  "pasos": [
+   {
+    "texto": "Dos placas se empujan",
+    "accion": "3D: dos bloques de tierra facetados avanzan y chocan, árboles tiemblan"
+   },
+   {
+    "texto": "El suelo se pliega y sube",
+    "accion": "los triángulos del medio se levantan en cadena"
+   },
+   {
+    "texto": "El agua y el hielo la tallan",
+    "accion": "nieve en la cima, río que baja, amanecer"
+   }
+  ],
+  "resumen": "Todo en triángulos planos, con niebla y luz de amanecer.",
+  "paraQue": "Viajes, propiedades, aventura.",
+  "climas": [
+   "calido",
+   "nocturno"
+  ],
+  "colores": [
+   "violeta",
+   "verde"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "gimnasio"
+  ],
+  "textura": "Caras planas de triángulos con luz de atardecer y sombras duras, sin contornos ni degradés dentro de cada cara",
+  "movimiento": [
+   "La cámara orbita despacio alrededor de una maqueta que flota",
+   "El terreno se deforma triángulo por triángulo, con los de al lado siguiéndolo",
+   "Árboles y rocas rebotan apenas cuando el suelo se mueve"
+  ],
+  "dibujo": "Maqueta 3D de pocos triángulos: dos placas de tierra con sus capas a la vista, bosque de conos, nubes facetadas y un sol bajo. Las placas chocan, el centro se pliega en una montaña, cae nieve en la punta y baja un río. Los textos van en placas de papel con una esquina cortada."
+ },
+ {
+  "id": "manga",
+  "ref": 41,
+  "nombre": "Página de manga",
+  "familia": "Ilustración",
+  "pro": false,
+  "fuente": "Dela Gothic One",
+  "fuentes": [
+   "Dela Gothic One",
+   "Reggae One"
+  ],
+  "paleta": [
+   "#fbfaf6",
+   "#0d0d0d",
+   "#0d0d0d",
+   "#9a9a9a"
+  ],
+  "titulo": "¿Cómo se ataja un penal?",
+  "pasos": [
+   {
+    "texto": "La pelota tarda menos de medio segundo",
+    "accion": "cuadros inclinados: botín, pelota, líneas de velocidad"
+   },
+   {
+    "texto": "El arquero elige antes del remate",
+    "accion": "primer plano de ojos con trama y gota de sudor"
+   },
+   {
+    "texto": "Mira la cadera y el pie de apoyo",
+    "accion": "estirada enorme que rompe el cuadro y la pelota contra el guante"
+   }
+  ],
+  "resumen": "Cuadros inclinados, tramas y líneas de velocidad.",
+  "paraQue": "Deporte, acción, suspenso.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ],
+  "rubros": [
+   "gimnasio",
+   "app"
+  ],
+  "textura": "Tinta negra, trama de puntos y líneas de velocidad sobre papel",
+  "movimiento": [
+   "El botín le pega y la pelota sale disparada",
+   "Los ojos del arquero eligen un lado",
+   "El arquero vuela, rompe la viñeta y la toca"
+  ],
+  "dibujo": "Página de historieta japonesa en blanco y negro. Viñetas inclinadas con borde grueso, contorno a pluma que engorda y afina, negros plenos, sombras con trama de puntos, líneas de velocidad y estallidos. Primeros planos exagerados, ojos expresivos con brillo y una gota de sudor. Onomatopeyas gordas con doble contorno. Papel apenas gris, sin color."
+ },
+ {
+  "id": "tipos-madera",
+  "ref": 42,
+  "nombre": "Tipos de madera",
+  "familia": "Impresión",
+  "pro": false,
+  "fuente": "Alfa Slab One",
+  "fuentes": [
+   "Alfa Slab One",
+   "Rye",
+   "Bevan"
+  ],
+  "paleta": [
+   "#ecdfc3",
+   "#1c1714",
+   "#b5301f",
+   "#6d5a43"
+  ],
+  "titulo": "¿Cómo se imprimía un cartel?",
+  "pasos": [
+   {
+    "texto": "Cada letra era un taco de madera",
+    "accion": "tacos con veta caen en la rama"
+   },
+   {
+    "texto": "Se armaban al revés, como en un espejo",
+    "accion": "las letras espejadas quedan trabadas y pasa el rodillo"
+   },
+   {
+    "texto": "Tinta, papel y una buena prensada",
+    "accion": "baja la prensa y sale el cartel derecho"
+   }
+  ],
+  "resumen": "Letras gordas entintadas a mano, con vetas y huecos.",
+  "paraQue": "Cervecerías, ferias, oficios.",
+  "climas": [
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "rojo",
+   "blanco"
+  ],
+  "rubros": [
+   "bar",
+   "barberia"
+  ],
+  "textura": "Tacos con veta, tinta fresca y papel con marca de prensa",
+  "movimiento": [
+   "Los tacos caen y traban en la rama",
+   "El rodillo entinta las letras espejadas",
+   "La prensa baja y el cartel se da vuelta"
+  ],
+  "dibujo": "Mesa de imprenta vista desde arriba: tipos móviles de madera con veta y letra en relieve espejada, marco de hierro, rodillo con tinta roja fresca, luz rasante con sombras largas, cartel de papel crema con letras gruesas en negro y rojo gastadas."
+ },
+ {
+  "id": "pintar-luz",
+  "ref": 43,
+  "nombre": "Pintar con luz",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Neonderthaw",
+  "fuentes": [
+   "Neonderthaw",
+   "Exo 2:wght@600"
+  ],
+  "paleta": [
+   "#04060f",
+   "#f4fbff",
+   "#49e6ff",
+   "#ff6ad5"
+  ],
+  "titulo": "¿Cómo se pinta con luz?",
+  "pasos": [
+   {
+    "texto": "La cámara queda abierta treinta segundos",
+    "accion": "campo de noche, trípode y reloj; estrellas dejan estela"
+   },
+   {
+    "texto": "Dibujás en el aire con una linterna",
+    "accion": "un trazo celeste dibuja una bicicleta, silueta fantasma detrás"
+   },
+   {
+    "texto": "Lo que no tiene luz, no sale",
+    "accion": "la persona desaparece y queda solo el dibujo reflejado en el pasto"
+   }
+  ],
+  "resumen": "Trazos de luz en una foto nocturna de larga exposición.",
+  "paraQue": "Noche, creatividad, eventos.",
+  "climas": [
+   "nocturno"
+  ],
+  "colores": [
+   "negro",
+   "azul"
+  ],
+  "rubros": [
+   "eventos",
+   "bar"
+  ],
+  "textura": "Foto nocturna de larga exposición con hilos de luz en el aire",
+  "movimiento": [
+   "Las estrellas giran y dejan arcos mientras corre la exposición",
+   "Una linterna dibuja la bicicleta trazo por trazo en el aire",
+   "Quien dibuja se borra y sólo queda la luz sobre el pasto"
+  ],
+  "dibujo": "Fotografía de larga exposición en un campo de noche. Los dibujos están hechos con hilos de luz superpuestos, un poco temblorosos, con partes sobreexpuestas y puntas que se afinan. Estrellas convertidas en arcos, silueta de cerros y pasto que recibe la luz de color. Turquesa y rosa sobre azul casi negro. La persona que dibuja queda apenas como un fantasma. Letra manuscrita trazada con linterna."
+ },
+ {
+  "id": "fieltro",
+  "ref": 44,
+  "nombre": "Fieltro y retazos",
+  "familia": "Papel y manualidades",
+  "pro": true,
+  "fuente": "Chewy",
+  "fuentes": [
+   "Chewy",
+   "Fredoka:wght@600"
+  ],
+  "paleta": [
+   "#d9b38c",
+   "#fff6e6",
+   "#d9534a",
+   "#5b8fa8"
+  ],
+  "titulo": "¿Cómo se cose un botón?",
+  "pasos": [
+   {
+    "texto": "Enhebrá y hacé un nudo",
+    "accion": "manta de retazos, aguja y botón de cuatro agujeros"
+   },
+   {
+    "texto": "Cruzá el hilo cuatro veces",
+    "accion": "el hilo entra y sale formando la cruz"
+   },
+   {
+    "texto": "Dale una vuelta abajo y rematá",
+    "accion": "gira por debajo; el botón queda y es el ojo de un oso de fieltro"
+   }
+  ],
+  "resumen": "Telas, fieltro con pelusa y puntadas a la vista.",
+  "paraQue": "Infancia, regalos, hecho a mano.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "naranja",
+   "azul"
+  ],
+  "rubros": [
+   "eventos",
+   "tienda"
+  ],
+  "textura": "Paño con pelusa, puntadas a la vista y manta de retazos",
+  "movimiento": [
+   "El hilo pasa por el ojo de la aguja y se anuda",
+   "La aguja entra y sale hasta formar la cruz",
+   "La cámara se aleja y el botón es el ojo de un oso"
+  ],
+  "dibujo": "Escena cosida en fieltro: piezas con pelusa, canto grueso y puntada de festón en el borde. Manta de retazos con lunares, rayas y flores. Tostado, crema, rojo teja, azul grisáceo, mostaza y verde. Hilo de algodón retorcido, aguja de metal y botones con brillo. Luz suave de tarde y sombras cortas. Letras de paño cosidas."
+ },
+ {
+  "id": "terminal",
+  "ref": 45,
+  "nombre": "Terminal de fósforo",
+  "familia": "Digital retro",
+  "pro": false,
+  "fuente": "VT323",
+  "fuentes": [
+   "VT323"
+  ],
+  "paleta": [
+   "#031006",
+   "#6dff8b",
+   "#6dff8b",
+   "#1c5a2c"
+  ],
+  "titulo": "¿Qué hace segura a una clave?",
+  "pasos": [
+   {
+    "texto": "Una de seis letras cae al instante",
+    "accion": "se escribe la clave y un contador la revienta"
+   },
+   {
+    "texto": "Cada letra más la hace mucho más difícil",
+    "accion": "barras de caracteres que se multiplican"
+   },
+   {
+    "texto": "Cuatro palabras al azar: larga y fácil",
+    "accion": "aparece una frase y ACCESO SEGURO"
+   }
+  ],
+  "resumen": "Letras verdes en un monitor curvo que zumba.",
+  "paraQue": "Tecnología, seguridad, misterio.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "verde",
+   "negro"
+  ],
+  "rubros": [
+   "app"
+  ],
+  "textura": "Fósforo verde sobre negro, renglones de barrido y vidrio curvo",
+  "movimiento": [
+   "El texto se tipea letra por letra con el cursor titilando",
+   "El muro de bloques crece con cada letra de más",
+   "Las palabras se encastran y aparece el acceso"
+  ],
+  "dibujo": "Terminal de computadora vieja: monitor de tubo dentro de una carcasa gris gastada, texto monoespaciado verde fósforo sobre negro, halo alrededor de cada letra, renglones de barrido y vidrio curvo. Diagramas armados sólo con caracteres, bloques y marcos de línea doble. Un único color en tres intensidades, sin fotos ni íconos modernos."
+ },
+ {
+  "id": "vidrio",
+  "ref": 46,
+  "nombre": "Vidrio esmerilado",
+  "familia": "Volumen",
+  "pro": false,
+  "fuente": "Inter",
+  "fuentes": [
+   "Inter:wght@500;700"
+  ],
+  "paleta": [
+   "#6a4bff",
+   "#ffffff",
+   "#ff8ac6",
+   "#59d0ff"
+  ],
+  "titulo": "¿Cómo repartir el sueldo?",
+  "pasos": [
+   {
+    "texto": "La mitad, para lo que no se negocia",
+    "accion": "tarjeta de vidrio con anillo que llega a 50"
+   },
+   {
+    "texto": "Un 30%, para darte gustos",
+    "accion": "segunda tarjeta se superpone y difumina lo de atrás"
+   },
+   {
+    "texto": "Y un 20%, para guardar",
+    "accion": "tercera tarjeta, las tres se acomodan y el total cierra en 100"
+   }
+  ],
+  "resumen": "Paneles translúcidos que difuminan los colores de atrás.",
+  "paraQue": "Apps, finanzas, servicios.",
+  "climas": [
+   "claro"
+  ],
+  "colores": [
+   "violeta",
+   "rosa",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "inmobiliaria"
+  ],
+  "textura": "Placas de vidrio esmerilado con grano y filo de luz",
+  "movimiento": [
+   "Las monedas saltan desde abajo y entran en cada tarjeta",
+   "Una placa se superpone y desenfoca lo que tapa",
+   "Las tres se acomodan y la barra llega a cien"
+  ],
+  "dibujo": "Tarjetas de vidrio esmerilado sobre un fondo de manchas violetas, rosas y celestes con esferas brillantes. Lo de atrás se ve borroso a través del vidrio. Borde fino con brillo, refracción en el canto, grano leve y sombra violeta. Letra blanca, sin serifa y firme. Anillos y monedas satinadas en ámbar, rosa y celeste."
+ },
+ {
+  "id": "tarot",
+  "ref": 47,
+  "nombre": "Carta de tarot",
+  "familia": "Ilustración",
+  "pro": true,
+  "fuente": "Almendra SC",
+  "fuentes": [
+   "Almendra SC",
+   "Cinzel Decorative:wght@700"
+  ],
+  "paleta": [
+   "#2b1d3f",
+   "#f1dfb4",
+   "#d9a441",
+   "#5f7fa8"
+  ],
+  "titulo": "¿Quién mueve la marea?",
+  "pasos": [
+   {
+    "texto": "La Luna tira del agua",
+    "accion": "carta LA LUNA con marco dorado; el mar se levanta hacia ella"
+   },
+   {
+    "texto": "Del otro lado queda otro bulto",
+    "accion": "la Tierra en el centro con el agua ovalada"
+   },
+   {
+    "texto": "Por eso sube dos veces por día",
+    "accion": "la Tierra gira y un faro queda alto y bajo dos veces"
+   }
+  ],
+  "resumen": "Una carta gastada con marco de oro y símbolos.",
+  "paraQue": "Misterio, eventos, marcas con encanto.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "violeta",
+   "naranja"
+  ],
+  "rubros": [
+   "eventos",
+   "bar"
+  ],
+  "textura": "Cartas con filo dorado sobre terciopelo violeta",
+  "movimiento": [
+   "Las cartas se dan vuelta de a una",
+   "El oro destella al inclinarse",
+   "La lámina cobra vida dentro del marco"
+  ],
+  "dibujo": "Tres cartas ilustradas como grabado antiguo sobre terciopelo violeta oscuro: marcos de oro bruñido, tinta ciruela con rayado fino, estrellas y rayos. Una luna plateada con cara, un mar que se levanta, un faro a rayas. Luz cálida puntual que recorre el metal. Letras caligráficas doradas. Paleta violeta, azul noche, oro, crema y rojo ladrillo."
+ },
+ {
+  "id": "subte",
+  "ref": 48,
+  "nombre": "Mapa de subte",
+  "familia": "Datos",
+  "pro": false,
+  "fuente": "Hind",
+  "fuentes": [
+   "Hind:wght@600;700"
+  ],
+  "paleta": [
+   "#ffffff",
+   "#1b1b1b",
+   "#e2231a",
+   "#0072bc"
+  ],
+  "titulo": "¿Por dónde pasa lo que comés?",
+  "pasos": [
+   {
+    "texto": "Estómago: de dos a cuatro horas",
+    "accion": "la línea arranca en Boca, corre por Esófago y para en Estómago"
+   },
+   {
+    "texto": "Intestino delgado: ahí se absorbe casi todo",
+    "accion": "muchas curvas a 45°, combinaciones con Sangre e Hígado"
+   },
+   {
+    "texto": "Intestino grueso: el viaje más lento",
+    "accion": "línea larga alrededor, terminal con reloj"
+   }
+  ],
+  "resumen": "Líneas de colores, estaciones y combinaciones.",
+  "paraQue": "Procesos con etapas, recorridos.",
+  "climas": [
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "rojo",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "cursos"
+  ],
+  "textura": "Señalética de subte: líneas gruesas planas y estaciones blancas",
+  "movimiento": [
+   "El tren recorre la línea y la va encendiendo a su paso",
+   "La cámara sigue el viaje y al final se abre al mapa entero",
+   "Un reloj gira cuando el tramo es lento"
+  ],
+  "dibujo": "Mapa de subte que explica un recorrido: líneas gruesas de color pleno con curvas a 45 grados, estaciones blancas con borde negro, combinaciones, pictogramas en placas negras y un trencito cargado que avanza. Fondo blanco con zonas gris claro, cartel negro con filete rojo, sans humanista de señalética. Sin sombras decorativas."
+ },
+ {
+  "id": "gouache",
+  "ref": 49,
+  "nombre": "Afiche de viaje",
+  "familia": "Pintura",
+  "pro": false,
+  "fuente": "Lilita One",
+  "fuentes": [
+   "Lilita One",
+   "Josefin Sans:wght@700"
+  ],
+  "paleta": [
+   "#f3dcae",
+   "#173a4a",
+   "#e2603a",
+   "#2f7f86"
+  ],
+  "titulo": "¿Cuándo ir a la Patagonia?",
+  "pasos": [
+   {
+    "texto": "En verano hay luz hasta las diez de la noche",
+    "accion": "montañas y lago por planos, el sol tarda en bajar"
+   },
+   {
+    "texto": "En otoño el bosque se pone rojo",
+    "accion": "los árboles cambian de color en ola"
+   },
+   {
+    "texto": "Desde junio llegan las ballenas",
+    "accion": "mar frío y una cola que se hunde"
+   }
+  ],
+  "resumen": "Planos de color opaco, como un afiche pintado a mano.",
+  "paraQue": "Turismo, propiedades, gastronomía.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "naranja",
+   "azul"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "cafeteria"
+  ],
+  "textura": "Témpera opaca de pincel seco con capas planas",
+  "movimiento": [
+   "El sol baja y cambia el color del cerro",
+   "El bosque se tiñe de rojo árbol por árbol",
+   "La cola de la ballena sale y se hunde"
+  ],
+  "dibujo": "Gouache opaco de afiche de viaje: planos de color mate superpuestos, borde de pincel seco, vetas horizontales en cielo y agua, montañas facetadas en luz y sombra, paleta de naranja, turquesa y azul petróleo, margen crema."
+ },
+ {
+  "id": "servilleta",
+  "ref": 50,
+  "nombre": "Servilleta y marcador",
+  "familia": "A mano",
+  "pro": false,
+  "fuente": "Rock Salt",
+  "fuentes": [
+   "Rock Salt",
+   "Gochi Hand"
+  ],
+  "paleta": [
+   "#a8733f",
+   "#141414",
+   "#141414",
+   "#f7f3ea"
+  ],
+  "titulo": "¿Cómo contar tu idea en un minuto?",
+  "pasos": [
+   {
+    "texto": "Quién tiene el problema",
+    "accion": "marcador que se corre dibuja una persona con una nube"
+   },
+   {
+    "texto": "Qué le das vos",
+    "accion": "una flecha y una caja con brillo"
+   },
+   {
+    "texto": "Cuánto paga por eso",
+    "accion": "billete y círculo; mancha de café al costado"
+   }
+  ],
+  "resumen": "La idea dibujada en la mesa de un bar.",
+  "paraQue": "Emprendimientos, charlas, ideas.",
+  "climas": [
+   "artesanal",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "naranja"
+  ],
+  "rubros": [
+   "cafeteria",
+   "cursos"
+  ],
+  "textura": "Fibra negra que se corre en el papel gofrado de una servilleta",
+  "movimiento": [
+   "La servilleta se despliega y suma un cuarto por idea",
+   "La tinta se expande por la fibra después de cada trazo",
+   "Queda una marca redonda de café en la esquina"
+  ],
+  "dibujo": "Servilleta de papel blanca, gofrada con puntitos y marcada por los dobleces, sobre una mesa de madera oscura con una taza de café. Dibujos rápidos de fibra negra gruesa, con bordes peludos donde la tinta se corrió. Letra manuscrita suelta, una idea por cuarto. Luz cálida y rasante que marca el relieve."
+ },
+ {
+  "id": "deco",
+  "ref": 51,
+  "nombre": "Art déco dorado",
+  "familia": "Movimientos de arte",
+  "pro": true,
+  "fuente": "Limelight",
+  "fuentes": [
+   "Limelight",
+   "Poiret One"
+  ],
+  "paleta": [
+   "#0d0c0f",
+   "#f6e7c1",
+   "#d8a93f",
+   "#7a5a1c"
+  ],
+  "titulo": "¿Cómo sube un ascensor?",
+  "pasos": [
+   {
+    "texto": "Un cable une la cabina con un contrapeso",
+    "accion": "rascacielos escalonado en corte con cabina dorada"
+   },
+   {
+    "texto": "Cuando uno baja, el otro sube",
+    "accion": "cabina y contrapeso se cruzan, flechas indicadoras"
+   },
+   {
+    "texto": "El motor solo pone la diferencia",
+    "accion": "polea con abanico de rayos y puertas que se abren"
+   }
+  ],
+  "resumen": "Negro laqueado, líneas de oro y simetría.",
+  "paraQue": "Hoteles, bares, eventos elegantes.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "negro",
+   "naranja"
+  ],
+  "rubros": [
+   "bar",
+   "eventos"
+  ],
+  "textura": "Laca negra, oro cepillado y rayos en abanico",
+  "movimiento": [
+   "Las puertas del palier se abren en dos",
+   "Cabina y contrapeso se cruzan en el hueco",
+   "Un brillo recorre todo el oro"
+  ],
+  "dibujo": "Afiche art déco en oro sobre laca negra: rascacielos escalonado y simétrico, abanicos, rayos, chevrones y marcos de línea doble con esquinas en cuarto de círculo. Ascensor con pasajeros elegantes en silueta. Una sola luz resbala por el metal y deja halo suave. Tipografía ornamental de los años veinte. Paleta negro, oro, bronce y marfil."
+ },
+ {
+  "id": "radiografia",
+  "ref": 52,
+  "nombre": "Radiografía",
+  "familia": "Luz y cámara",
+  "pro": true,
+  "fuente": "Share Tech Mono",
+  "fuentes": [
+   "Share Tech Mono",
+   "Reenie Beanie"
+  ],
+  "paleta": [
+   "#071826",
+   "#e8f6ff",
+   "#9fd8ff",
+   "#ffb45c"
+  ],
+  "titulo": "¿Cómo se cura un hueso?",
+  "pasos": [
+   {
+    "texto": "Primero se forma un coágulo",
+    "accion": "placa sobre negatoscopio: antebrazo con fractura y mancha suave"
+   },
+   {
+    "texto": "Después lo une un callo blando",
+    "accion": "nube más clara que envuelve la quebradura"
+   },
+   {
+    "texto": "En unas semanas ya es hueso",
+    "accion": "se vuelve denso y la línea desaparece; nota a lápiz graso"
+   }
+  ],
+  "resumen": "Una placa azul contra la luz, con marcas a mano.",
+  "paraQue": "Salud, ciencia, ver por dentro.",
+  "climas": [
+   "serio",
+   "nocturno"
+  ],
+  "colores": [
+   "azul",
+   "negro"
+  ],
+  "rubros": [
+   "gimnasio",
+   "cursos"
+  ],
+  "textura": "Placa radiográfica azulada sobre negatoscopio, con anotaciones",
+  "movimiento": [
+   "El coágulo crece alrededor de la quebradura",
+   "El callo blando se vuelve denso y une las dos puntas",
+   "Un marcador encierra la zona y anota qué cambió"
+  ],
+  "dibujo": "Radiografía colgada de un negatoscopio encendido. Fondo negro azulado, tejidos en celeste transparente que se suman donde se superponen, huesos claros con borde más denso y grano interno. Marco metálico con ganchos y luz blanca pareja alrededor. Anotaciones a mano con marcador naranja y blanco: círculos, flechas y palabras sueltas. Letra técnica monoespaciada."
+ },
+ {
+  "id": "vaporwave",
+  "ref": 53,
+  "nombre": "Vaporwave",
+  "familia": "Pantallas y neón",
+  "pro": true,
+  "fuente": "Righteous",
+  "fuentes": [
+   "Righteous"
+  ],
+  "paleta": [
+   "#2b1055",
+   "#fff6ff",
+   "#ff71ce",
+   "#01cdfe"
+  ],
+  "titulo": "¿Por qué extrañás otra época?",
+  "pasos": [
+   {
+    "texto": "Una canción vieja la trae de golpe",
+    "accion": "casete girando, busto de mármol sobre damero y palmeras"
+   },
+   {
+    "texto": "La memoria borra lo feo",
+    "accion": "cinta VHS que tapa y limpia partes de la imagen"
+   },
+   {
+    "texto": "Te quedás con la mejor versión",
+    "accion": "sol cortado, todo rosa y en calma"
+   }
+  ],
+  "resumen": "Mármol, palmeras y cinta de video gastada.",
+  "paraQue": "Música, moda, nostalgia.",
+  "climas": [
+   "nocturno",
+   "divertido"
+  ],
+  "colores": [
+   "rosa",
+   "violeta",
+   "azul"
+  ],
+  "rubros": [
+   "bar",
+   "tienda"
+  ],
+  "textura": "Mármol, damero rosa, mar turquesa y plástico de casete",
+  "movimiento": [
+   "El casete gira y las notas despiertan el paisaje",
+   "Una cinta cruza la pantalla y borra lo gris",
+   "Cae el sol a rayas y el busto estrena lentes"
+  ],
+  "dibujo": "Paisaje soñado de estética vaporwave en pastel: busto clásico de mármol con vetas sobre un pedestal, piso de damero rosa y blanco hasta un mar turquesa, palmeras de tronco lila, nubes algodonosas y un sol grande con cortes. Casete translúcido con franjas de color, brillos blancos y leve trama de video. Letra redondeada blanca con borde violeta y eco rosa y celeste."
+ },
+ {
+  "id": "marmolado",
+  "ref": 54,
+  "nombre": "Papel marmolado",
+  "familia": "Letras y patrones",
+  "pro": true,
+  "fuente": "Philosopher",
+  "fuentes": [
+   "Philosopher:wght@700"
+  ],
+  "paleta": [
+   "#1f4b6e",
+   "#f7ecd9",
+   "#d9482f",
+   "#e8b23a"
+  ],
+  "titulo": "¿Cómo se marmola un papel?",
+  "pasos": [
+   {
+    "texto": "El agua espesa hace flotar la tinta",
+    "accion": "gotas que se empujan unas a otras en anillos"
+   },
+   {
+    "texto": "Con un peine se dibuja",
+    "accion": "las púas arrastran y arman el plumeado"
+   },
+   {
+    "texto": "Apoyás el papel y se lo lleva",
+    "accion": "una hoja baja, se levanta y muestra el dibujo"
+   }
+  ],
+  "resumen": "Tinta que flota y se peina en ondas.",
+  "paraQue": "Papelería, moda, arte.",
+  "climas": [
+   "artesanal"
+  ],
+  "colores": [
+   "azul",
+   "rojo"
+  ],
+  "rubros": [
+   "tienda",
+   "eventos"
+  ],
+  "textura": "Tinta que flota en agua espesa y papel con fibras",
+  "movimiento": [
+   "Las gotas caen y empujan a las que ya estaban",
+   "Un peine cruza la bandeja y estira la tinta en ondas",
+   "La hoja se despega enrollándose con el dibujo impreso"
+  ],
+  "dibujo": "Papel marmolado visto desde arriba: bandeja de madera con agua espesa, gotas de rojo, azul, amarillo y crema que se empujan sin mezclarse, y un peine que las estira en plumas y arcos. Brillo húmedo suave, sombra de las herramientas y hoja que se levanta. Mesa de tela azul y etiqueta crema con filete."
+ },
+ {
+  "id": "pictogramas",
+  "ref": 55,
+  "nombre": "Pictogramas",
+  "familia": "Datos",
+  "pro": false,
+  "fuente": "Jost",
+  "fuentes": [
+   "Jost:wght@600;700"
+  ],
+  "paleta": [
+   "#efe6d2",
+   "#22211f",
+   "#c8452f",
+   "#3a6d8c"
+  ],
+  "titulo": "¿Cuánta agua usa una ducha?",
+  "pasos": [
+   {
+    "texto": "Unos diez litros por minuto",
+    "accion": "una figura bajo la ducha; un balde equivale a diez litros"
+   },
+   {
+    "texto": "En diez minutos son cien",
+    "accion": "diez baldes en fila que se llenan"
+   },
+   {
+    "texto": "Con cinco, usás la mitad",
+    "accion": "cinco baldes se apagan y queda la comparación"
+   }
+  ],
+  "resumen": "Figuras iguales en fila: cada una vale lo mismo.",
+  "paraQue": "Estadísticas que se entienden de un vistazo.",
+  "climas": [
+   "claro",
+   "serio"
+  ],
+  "colores": [
+   "blanco",
+   "rojo",
+   "azul"
+  ],
+  "rubros": [
+   "cursos",
+   "app"
+  ],
+  "textura": "Figuras negras planas con tinta gastada sobre papel crema",
+  "movimiento": [
+   "El agua corre por el caño y va llenando los baldes",
+   "El cronómetro avanza y las cifras suben con él",
+   "Los baldes se ordenan en dos filas para comparar"
+  ],
+  "dibujo": "Estadística con pictogramas impresa a pocas tintas: figura humana negra de formas geométricas, sin cara, y objetos iguales repetidos en fila donde cada uno vale lo mismo. Negro, rojo ladrillo y azul sobre papel crema con tinta apenas gastada. Banda roja para la frase, sans geométrica pesada, filetes finos y alineación exacta."
+ },
+ {
+  "id": "suave3d",
+  "ref": 56,
+  "nombre": "3D suave",
+  "familia": "Volumen",
+  "pro": true,
+  "fuente": "Baloo 2",
+  "fuentes": [
+   "Baloo 2:wght@800"
+  ],
+  "paleta": [
+   "#d9ccff",
+   "#3a2f63",
+   "#ff8f6b",
+   "#6fd3b5"
+  ],
+  "titulo": "¿Cómo funciona una tarjeta de sellos?",
+  "pasos": [
+   {
+    "texto": "Comprás y sumás un sello",
+    "accion": "tarjeta gordita 3D y un sello que la aprieta"
+   },
+   {
+    "texto": "Al quinto te llevás un premio",
+    "accion": "se completan cinco y salta un regalo inflado"
+   },
+   {
+    "texto": "Y volvés por el siguiente",
+    "accion": "los sellos se vacían, la moneda gira"
+   }
+  ],
+  "resumen": "Objetos inflados y mates, con sombra blandita.",
+  "paraQue": "Apps, comercios, marcas amables.",
+  "climas": [
+   "divertido",
+   "claro"
+  ],
+  "colores": [
+   "violeta",
+   "rosa"
+  ],
+  "rubros": [
+   "tienda",
+   "barberia",
+   "cafeteria"
+  ],
+  "textura": "Volúmenes inflados y satinados, luz blanda y sombra de contacto",
+  "movimiento": [
+   "El sello baja, aprieta la tarjeta y deja una estrella",
+   "El regalo salta, se abre y tira papelitos",
+   "La moneda gira y la tarjeta vuelve a empezar"
+  ],
+  "dibujo": "Objetos 3D redondeados, como inflados, sin una sola arista filosa. Superficie satinada en violeta, coral, menta y amarillo sobre fondo lavanda. Luz de estudio grande y blanda, rebote de color entre las piezas y sombra difusa en el piso. Letras gorditas con volumen. Pocos objetos, grandes y con aire alrededor."
+ },
+ {
+  "id": "punto-cruz",
+  "ref": 57,
+  "nombre": "Punto cruz",
+  "familia": "Papel y manualidades",
+  "pro": true,
+  "fuente": "Handjet",
+  "fuentes": [
+   "Handjet:wght@700"
+  ],
+  "paleta": [
+   "#efe5d0",
+   "#3a2a24",
+   "#c8333f",
+   "#3f7a56"
+  ],
+  "titulo": "¿Cómo se hace un punto cruz?",
+  "pasos": [
+   {
+    "texto": "Una diagonal para acá",
+    "accion": "tela con agujeritos muy de cerca, la aguja cruza"
+   },
+   {
+    "texto": "Otra encima, para allá",
+    "accion": "se forma la cruz con hilo de dos hebras"
+   },
+   {
+    "texto": "Siempre en el mismo orden, queda parejo",
+    "accion": "se aleja y el corazón con flores se completa en el bastidor"
+   }
+  ],
+  "resumen": "Cada punto es una cruz de hilo sobre la tela.",
+  "paraQue": "Regalos, hogar, hecho a mano.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "rojo"
+  ],
+  "rubros": [
+   "eventos",
+   "tienda"
+  ],
+  "textura": "Tela con agujeros a la vista y cruces de hilo de dos hebras",
+  "movimiento": [
+   "La aguja sale, cruza y deja la primera diagonal",
+   "La segunda diagonal pasa por arriba y cierra la cruz",
+   "La cámara se aleja y el corazón se borda fila por fila"
+  ],
+  "dibujo": "Bordado en punto cruz sobre tela beige de trama cuadrada, con los agujeros visibles. Hilo de dos hebras retorcidas en rojo, verde, azul y mostaza, con brillo fino. Bastidor de madera clara con tornillo de bronce. Luz suave de costado y sombra bajo cada puntada. Letras y guardas también bordadas en cuadritos."
+ },
+ {
+  "id": "constructivista",
+  "ref": 58,
+  "nombre": "Afiche constructivista",
+  "familia": "Movimientos de arte",
+  "pro": true,
+  "fuente": "Oswald",
+  "fuentes": [
+   "Oswald:wght@700"
+  ],
+  "paleta": [
+   "#ece0c8",
+   "#141210",
+   "#d1281f",
+   "#8a7f6c"
+  ],
+  "titulo": "¿Por qué se oye más con megáfono?",
+  "pasos": [
+   {
+    "texto": "La voz sale para todos lados",
+    "accion": "boca en medio tono y arcos que se dispersan"
+   },
+   {
+    "texto": "El cono la junta en una dirección",
+    "accion": "megáfono en diagonal, los arcos se vuelven franja roja"
+   },
+   {
+    "texto": "Llega más lejos con el mismo grito",
+    "accion": "la franja cruza la hoja hasta una multitud"
+   }
+  ],
+  "resumen": "Diagonales, rojo y negro, y letras inclinadas.",
+  "paraQue": "Anuncios fuertes, convocatorias.",
+  "climas": [
+   "serio"
+  ],
+  "colores": [
+   "rojo",
+   "negro"
+  ],
+  "rubros": [
+   "gimnasio",
+   "eventos"
+  ],
+  "textura": "Litografía gastada, medio tono grueso y papel crema",
+  "movimiento": [
+   "El grito sale en arcos cortados",
+   "El cono junta la voz en un haz rojo",
+   "La cámara retrocede y aparece la multitud"
+  ],
+  "dibujo": "Afiche constructivista en rojo y negro sobre papel crema: fotomontaje en medio tono de un orador con gorra y un megáfono, diagonales tensas, cuñas y círculo rojo. Tinta de litografía gastada, con puntos sin cubrir. Títulos condensados en mayúscula sobre franjas inclinadas. Multitud con brazos en alto. Sin degradés, contraste duro, composición en ángulo."
+ },
+ {
+  "id": "portatil",
+  "ref": 59,
+  "nombre": "Consola de bolsillo",
+  "familia": "Digital retro",
+  "pro": false,
+  "fuente": "Press Start 2P",
+  "fuentes": [
+   "Press Start 2P"
+  ],
+  "paleta": [
+   "#8b8a94",
+   "#0f380f",
+   "#9bbc0f",
+   "#306230"
+  ],
+  "titulo": "¿Cómo entraba un juego en un cartucho?",
+  "pasos": [
+   {
+    "texto": "El mundo se arma con cuadraditos",
+    "accion": "pantalla de cuatro verdes: se ven los bloques de 8 x 8"
+   },
+   {
+    "texto": "El mismo bloque se usa mil veces",
+    "accion": "piso, nube y arbusto salen de la misma ficha"
+   },
+   {
+    "texto": "Por eso alcanzaba con 32 KB",
+    "accion": "un personaje corre por el nivel; medidor de memoria"
+   }
+  ],
+  "resumen": "Cuatro verdes, pixeles gordos y carcasa gris.",
+  "paraQue": "Juegos, nostalgia, retos.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "verde"
+  ],
+  "rubros": [
+   "app"
+  ],
+  "textura": "Pantalla verde de cuatro tonos con la trama del cristal a la vista",
+  "movimiento": [
+   "Los cuadraditos caen y arman el mundo",
+   "La misma ficha se copia por todo el paisaje",
+   "El personaje corre y salta por el nivel terminado"
+  ],
+  "dibujo": "Consola portátil de los noventa: pantalla de 160 por 144 con exactamente cuatro verdes, del oliva claro al verde casi negro, grilla de pixeles visible y sombra leve de cristal líquido. Mundo de plataformas armado con bloques de 8 por 8: nubes, ladrillos, monedas, colinas. Carcasa de plástico gris con cruceta, botones naranjas y reflejo diagonal. Letra pixelada de juego."
+ },
+ {
+  "id": "botanica",
+  "ref": 60,
+  "nombre": "Lámina botánica",
+  "familia": "Ilustración",
+  "pro": false,
+  "fuente": "IM Fell English",
+  "fuentes": [
+   "IM Fell English:ital@0;1"
+  ],
+  "paleta": [
+   "#efe5cd",
+   "#2f2a22",
+   "#5c7f3f",
+   "#b8543f"
+  ],
+  "titulo": "¿Cómo toma agua una planta?",
+  "pasos": [
+   {
+    "texto": "La raíz la absorbe de la tierra",
+    "accion": "planta grabada con raíz; gotas celestes entran por los pelitos"
+   },
+   {
+    "texto": "Sube por tubos muy finos",
+    "accion": "lupa sobre el tallo en corte"
+   },
+   {
+    "texto": "La hoja transpira y tira de la columna",
+    "accion": "detalle de la hoja con salida de vapor, figuras numeradas"
+   }
+  ],
+  "resumen": "Grabado antiguo coloreado a mano, con figuras numeradas.",
+  "paraQue": "Naturaleza, cosmética, viveros.",
+  "climas": [
+   "calido",
+   "serio",
+   "artesanal"
+  ],
+  "colores": [
+   "blanco",
+   "verde"
+  ],
+  "rubros": [
+   "cafeteria",
+   "tienda"
+  ],
+  "textura": "Grabado fino coloreado con aguadas sobre papel envejecido",
+  "movimiento": [
+   "Las gotas entran por la raíz y suben por el tallo",
+   "La lupa viaja de la raíz al tallo y a la hoja",
+   "Los poros de la hoja se abren y sueltan vapor"
+  ],
+  "dibujo": "Lámina botánica antigua: planta entera con flor, tallo, hojas dentadas y raíces a la vista en un corte de tierra. Contorno de grabado con rayitas que siguen la forma y aguadas transparentes en verde, ocre, terracota y celeste. Lupa de bronce con mango de madera que amplía el detalle. Papel crema manchado, recuadro doble, letra romana antigua e itálica."
+ },
+ {
+  "id": "cinetica",
+  "ref": 61,
+  "nombre": "Tipografía en movimiento",
+  "familia": "Letras y patrones",
+  "pro": false,
+  "fuente": "Anton",
+  "fuentes": [
+   "Anton"
+  ],
+  "paleta": [
+   "#e8ff3a",
+   "#0b0b0b",
+   "#0b0b0b",
+   "#e8ff3a"
+  ],
+  "titulo": "¿Cuánto dura un gancho?",
+  "pasos": [
+   {
+    "texto": "Tenés tres segundos",
+    "accion": "TRES llena la pantalla y se corta en rebanadas"
+   },
+   {
+    "texto": "Una idea por pantalla",
+    "accion": "palabras que se estiran, repiten y tapan"
+   },
+   {
+    "texto": "Y que la última pida algo",
+    "accion": "la frase se comprime en un botón"
+   }
+  ],
+  "resumen": "Palabras enormes que se estiran, se cortan y se repiten.",
+  "paraQue": "Ganchos, música, anuncios.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "amarillo",
+   "negro"
+  ],
+  "rubros": [
+   "gimnasio",
+   "bar"
+  ],
+  "textura": "Letra gigante de borde filoso, dos colores plenos",
+  "movimiento": [
+   "Las letras se estiran hasta ocupar toda la pantalla",
+   "Un corte de color invierte el fondo y la letra",
+   "La última frase se vuelve botón y un cursor lo aprieta"
+  ],
+  "dibujo": "Tipografía cinética: una sans condensada muy pesada que llena el cuadro de borde a borde, cada renglón estirado a su propio alto, y actúa lo que dice. Negro y amarillo lima que se invierten en cada idea. Letras que se cortan, se repiten en eco y frenan en seco. Sin imágenes, sombras ni degradés."
+ },
+ {
+  "id": "mosaico",
+  "ref": 62,
+  "nombre": "Mosaico",
+  "familia": "Ilustración",
+  "pro": true,
+  "fuente": "Cinzel",
+  "fuentes": [
+   "Cinzel:wght@800"
+  ],
+  "paleta": [
+   "#c79a3a",
+   "#1d2a3a",
+   "#24508a",
+   "#b2392b"
+  ],
+  "titulo": "¿Por qué migran las golondrinas?",
+  "pasos": [
+   {
+    "texto": "Cuando enfría, faltan insectos",
+    "accion": "golondrina de piedritas sobre fondo dorado; hojas que caen"
+   },
+   {
+    "texto": "Vuelan miles de kilómetros al verano",
+    "accion": "la bandada cruza un mapa de mosaico"
+   },
+   {
+    "texto": "Y vuelven al mismo lugar a anidar",
+    "accion": "nido bajo un arco; las piedritas brillan en ola"
+   }
+  ],
+  "resumen": "Miles de piedritas que siguen la forma, con oro que destella.",
+  "paraQue": "Arte, bodegas, viajes.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "azul",
+   "naranja"
+  ],
+  "rubros": [
+   "bar",
+   "cursos"
+  ],
+  "textura": "Piedritas de mármol, vidrio y oro sobre junta oscura",
+  "movimiento": [
+   "Las piedritas se ordenan y arman la figura",
+   "El destello recorre el fondo de oro",
+   "La golondrina bate las alas ficha por ficha"
+  ],
+  "dibujo": "Mosaico antiguo hecho con miles de piedritas irregulares que siguen el contorno de cada figura, con junta oscura entre ellas. Fondo de teselas doradas que destellan al pasar la luz, golondrina azul y crema, mar en bandas, pared de ladrillo con nido de barro. Guardas rojas, azules y blancas. Letras romanas azules sobre panel de mármol. Luz rasante cálida."
+ },
+ {
+  "id": "cromo",
+  "ref": 63,
+  "nombre": "Cromo líquido",
+  "familia": "Pantallas y neón",
+  "pro": true,
+  "fuente": "Michroma",
+  "fuentes": [
+   "Michroma"
+  ],
+  "paleta": [
+   "#c9d4ea",
+   "#1d2340",
+   "#8fb7ff",
+   "#d6b8ff"
+  ],
+  "titulo": "¿Por qué el mercurio es líquido?",
+  "pasos": [
+   {
+    "texto": "Sus átomos casi no se agarran",
+    "accion": "esferas de cromo que se acercan y resbalan"
+   },
+   {
+    "texto": "Por eso fluye a temperatura ambiente",
+    "accion": "un charco de cromo que ondula, termómetro translúcido"
+   },
+   {
+    "texto": "Las gotas se buscan y se juntan",
+    "accion": "metabolas que se funden en una sola"
+   }
+  ],
+  "resumen": "Metal líquido con reflejos celestes y lilas.",
+  "paraQue": "Moda, música, tecnología.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "azul",
+   "violeta"
+  ],
+  "rubros": [
+   "tienda",
+   "app"
+  ],
+  "textura": "Metal líquido que refleja un cielo celeste y lila",
+  "movimiento": [
+   "Dos átomos se rozan, el hilo se corta y resbalan",
+   "Una gota cae y el charco ondula",
+   "Las gotas se estiran, se tocan y quedan en una sola"
+  ],
+  "dibujo": "Gotas y charcos de metal líquido en 3D sobre un fondo de nácar celeste y lila. Superficie de cromo muy pulida que refleja cielo claro arriba, una línea de horizonte oscura y piso lila abajo, con brillos blancos nítidos y un leve tornasol. Formas que se funden entre sí, vidrio translúcido, sombras suaves. Título inflado con el mismo reflejo y texto ancho y fino en azul noche."
+ },
+ {
+  "id": "notas",
+  "ref": 64,
+  "nombre": "Pared de notas",
+  "familia": "Ilustración",
+  "pro": false,
+  "fuente": "Kalam",
+  "fuentes": [
+   "Kalam:wght@700",
+   "Gochi Hand"
+  ],
+  "paleta": [
+   "#b98a55",
+   "#26231f",
+   "#ffe26b",
+   "#ff8fa3"
+  ],
+  "titulo": "¿Cómo ordenar una semana cargada?",
+  "pasos": [
+   {
+    "texto": "Anotá todo, una cosa por papel",
+    "accion": "notas de colores se pegan en el corcho"
+   },
+   {
+    "texto": "Juntá lo que se parece",
+    "accion": "se agrupan y un hilo rojo las une"
+   },
+   {
+    "texto": "Elegí tres y el resto espera",
+    "accion": "tres quedan con chinche, las demás se corren"
+   }
+  ],
+  "resumen": "Papelitos, chinches e hilo rojo sobre corcho.",
+  "paraQue": "Organización, equipos, talleres.",
+  "climas": [
+   "claro",
+   "artesanal"
+  ],
+  "colores": [
+   "amarillo",
+   "naranja"
+  ],
+  "rubros": [
+   "cursos",
+   "app"
+  ],
+  "textura": "Papelitos de colores sobre corcho, con chinches, cinta e hilo rojo",
+  "movimiento": [
+   "Los papelitos caen y se pegan de a uno",
+   "Se agrupan por tema y los une un hilo rojo",
+   "Tres pasan adelante y el resto espera al costado"
+  ],
+  "dibujo": "Tablero de corcho con marco de madera, granos visibles y agujeritos viejos. Papelitos amarillos, rosas y celestes con la punta de abajo despegada y sombra propia, escritos con fibra negra y un dibujito simple cada uno. Chinches rojas brillantes, hilo rojo trenzado, tira de papel rasgado con cinta y fichas rayadas. Luz cálida desde arriba a la izquierda."
+ },
+ {
+  "id": "diario",
+  "ref": 65,
+  "nombre": "Diario de época",
+  "familia": "Impresión",
+  "pro": false,
+  "fuente": "UnifrakturMaguntia",
+  "fuentes": [
+   "UnifrakturMaguntia",
+   "Old Standard TT:wght@700",
+   "Oswald:wght@700"
+  ],
+  "paleta": [
+   "#e6dcc3",
+   "#1b1815",
+   "#1b1815",
+   "#8a7f6a"
+  ],
+  "titulo": "¿Cómo llegamos a la Luna?",
+  "pasos": [
+   {
+    "texto": "El 16 de julio de 1969 despega el cohete",
+    "accion": "tapa de diario; la foto en medio tono cobra vida"
+   },
+   {
+    "texto": "Cuatro días después, tocan el suelo",
+    "accion": "pasa la página: módulo y huella"
+   },
+   {
+    "texto": "Cientos de millones lo ven por la tele",
+    "accion": "familia frente al televisor; titular a todo el ancho"
+   }
+  ],
+  "resumen": "Tapa amarillenta con titulares enormes y foto con trama.",
+  "paraQue": "Noticias, aniversarios, anuncios.",
+  "climas": [
+   "serio"
+  ],
+  "colores": [
+   "blanco"
+  ],
+  "rubros": [
+   "eventos",
+   "bar"
+  ],
+  "textura": "Medio tono a 45 grados sobre papel de diario amarillento",
+  "movimiento": [
+   "El diario entra girando y frena de frente",
+   "La foto impresa cobra vida y despega",
+   "La página se da vuelta y cambia la noticia"
+  ],
+  "dibujo": "Diario de época en papel amarillento con dobleces: fotos en trama de medio tono negro, columnas justificadas de texto con serif, filetes dobles, cabezal gótico y titulares condensados gigantes, una sola tinta negra."
+ },
+ {
+  "id": "alambre",
+  "ref": 66,
+  "nombre": "Malla de alambre",
+  "familia": "Volumen",
+  "pro": false,
+  "fuente": "Orbitron",
+  "fuentes": [
+   "Orbitron:wght@600"
+  ],
+  "paleta": [
+   "#040a1c",
+   "#d8fbff",
+   "#46e4ff",
+   "#1d5f86"
+  ],
+  "titulo": "¿Cómo aterriza un avión?",
+  "pasos": [
+   {
+    "texto": "Baja con un ángulo de tres grados",
+    "accion": "avión de alambre sobre terreno de malla, guía de descenso"
+   },
+   {
+    "texto": "Levanta la nariz sobre la pista",
+    "accion": "luces de pista en perspectiva y ángulo marcado"
+   },
+   {
+    "texto": "Frena con ruedas, alas y motores",
+    "accion": "flaps abiertos, la malla se detiene"
+   }
+  ],
+  "resumen": "Mundo de líneas celestes, sin rellenos.",
+  "paraQue": "Tecnología, simuladores, noche.",
+  "climas": [
+   "nocturno"
+  ],
+  "colores": [
+   "azul",
+   "negro"
+  ],
+  "rubros": [
+   "app",
+   "gimnasio"
+  ],
+  "textura": "Malla 3D de líneas cian con caras oscuras que tapan lo de atrás",
+  "movimiento": [
+   "El avión baja por la guía de tres grados sobre las montañas",
+   "La nariz sube mientras las luces de pista pasan por debajo",
+   "Se abren flaps, frenos y motores, y la malla se detiene"
+  ],
+  "dibujo": "Gráfico 3D de alambre: superficies divididas en celdas con relleno azul casi negro y borde cian encendido, de modo que cada cara oculta las líneas de atrás. Terreno de malla con montañas que se pierden en niebla azul, horizonte limpio y pocas estrellas. Lo importante va en ámbar: guías, ángulos y piezas activas. Resplandor leve y letra técnica ancha en marcos de esquinas cortadas."
+ },
+ {
+  "id": "memphis",
+  "ref": 67,
+  "nombre": "Memphis",
+  "familia": "Movimientos de arte",
+  "pro": false,
+  "fuente": "Rubik Mono One",
+  "fuentes": [
+   "Rubik Mono One",
+   "Rubik:wght@700"
+  ],
+  "paleta": [
+   "#ffc9dc",
+   "#14110f",
+   "#ffd32a",
+   "#2f5bff"
+  ],
+  "titulo": "¿Cómo combinar colores?",
+  "pasos": [
+   {
+    "texto": "Elegí uno que mande",
+    "accion": "formas con contorno grueso; un color ocupa casi todo"
+   },
+   {
+    "texto": "Sumá el opuesto, en poca cantidad",
+    "accion": "rueda de color y la ficha de enfrente salta"
+   },
+   {
+    "texto": "Y uno neutro para descansar",
+    "accion": "la composición se ordena y respira"
+   }
+  ],
+  "resumen": "Garabatos, zigzags y colores que chocan a propósito.",
+  "paraQue": "Marcas jóvenes, promos, talleres.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "rosa",
+   "amarillo",
+   "azul"
+  ],
+  "rubros": [
+   "tienda",
+   "gimnasio"
+  ],
+  "textura": "Laminado plástico, garabatos, puntos y sombra negra dura",
+  "movimiento": [
+   "El cuarto se pinta entero de un color",
+   "La rueda señala el color opuesto",
+   "Los muebles saltan al cambiar de tono"
+  ],
+  "dibujo": "Diseño Memphis de los ochenta: living con sillón redondo, biblioteca angulosa y lámpara en zigzag, contorno negro grueso y sombra negra corrida. Estampados de garabatos, puntos y rayas, confeti en el piso tipo terrazo. Colores planos: rosa, amarillo, turquesa, azul eléctrico y coral. Tipografía cuadrada y gorda sobre carteles torcidos. Humor y ritmo de juguete."
+ },
+ {
+  "id": "birome",
+  "ref": 68,
+  "nombre": "Cuaderno y birome",
+  "familia": "A mano",
+  "pro": false,
+  "fuente": "Reenie Beanie",
+  "fuentes": [
+   "Reenie Beanie",
+   "Rubik Bubbles"
+  ],
+  "paleta": [
+   "#f6f5ee",
+   "#1f3fa8",
+   "#1f3fa8",
+   "#c0392b"
+  ],
+  "titulo": "¿Cómo se hace un avión de papel?",
+  "pasos": [
+   {
+    "texto": "Doblá la hoja al medio",
+    "accion": "birome azul dibuja la hoja y la línea de pliegue"
+   },
+   {
+    "texto": "Llevá las puntas al centro",
+    "accion": "flechas y sombreado cruzado"
+   },
+   {
+    "texto": "Bajá las alas y largalo",
+    "accion": "el avión vuela por el margen dejando puntitos"
+   }
+  ],
+  "resumen": "Garabatos en birome azul sobre hoja rayada.",
+  "paraQue": "Escuela, humor, instrucciones.",
+  "climas": [
+   "divertido",
+   "artesanal",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "azul"
+  ],
+  "rubros": [
+   "cursos"
+  ],
+  "textura": "Birome azul sobre hoja rayada, con saltos de bolilla y transparencia",
+  "movimiento": [
+   "La hoja dibujada se dobla al medio con una flecha roja",
+   "Las puntas bajan al centro y se rayan las sombras",
+   "El avión sale volando por el margen y deja puntitos"
+  ],
+  "dibujo": "Hoja de cuaderno rayada con margen rojo, agujeros gastados y lo escrito atrás apenas visible. Dibujos de birome azul: línea fina repasada, sombreado cruzado, pequeños saltos y grumos de tinta, flechas en birome roja. Título en letra globo rayada por dentro y textos en manuscrita apurada. Luz de día, sombra suave en el lomo."
+ },
+ {
+  "id": "op-art",
+  "ref": 69,
+  "nombre": "Arte óptico",
+  "familia": "Letras y patrones",
+  "pro": true,
+  "fuente": "Archivo Black",
+  "fuentes": [
+   "Archivo Black"
+  ],
+  "paleta": [
+   "#f3efe4",
+   "#0c0c0c",
+   "#e2261c",
+   "#0c0c0c"
+  ],
+  "titulo": "¿Por qué se mueve si está quieto?",
+  "pasos": [
+   {
+    "texto": "El contraste fuerte cansa al ojo",
+    "accion": "damero plano que se infla en esfera"
+   },
+   {
+    "texto": "Tus ojos tiemblan sin que lo notes",
+    "accion": "dos pupilas chiquitas y líneas que ondulan"
+   },
+   {
+    "texto": "El cerebro lo lee como movimiento",
+    "accion": "anillos que laten y se frenan de golpe"
+   }
+  ],
+  "resumen": "Blanco y negro que se infla y vibra.",
+  "paraQue": "Llamar la atención, eventos, música.",
+  "climas": [
+   "divertido",
+   "serio"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ],
+  "rubros": [
+   "bar",
+   "eventos"
+  ],
+  "textura": "Blanco y negro de borde duro que vibra, con rojo puntual",
+  "movimiento": [
+   "El damero se infla en una esfera",
+   "Las líneas onduladas forman ojos que tiemblan",
+   "Los anillos quietos parecen girar"
+  ],
+  "dibujo": "Arte óptico: dameros, bandas onduladas y anillos en blanco cálido y negro puro, deformados con matemática exacta para dar volumen y movimiento. Un solo rojo para el foco. Bordes duros, sin grises ni texturas. El texto va en bandas lisas con una sans ancha y pesada para que se lea."
+ },
+ {
+  "id": "topografico",
+  "ref": 70,
+  "nombre": "Mapa topográfico",
+  "familia": "Datos",
+  "pro": false,
+  "fuente": "Libre Caslon Text",
+  "fuentes": [
+   "Libre Caslon Text:ital,wght@0,700;1,400"
+  ],
+  "paleta": [
+   "#efe6cf",
+   "#3a2f22",
+   "#b0703a",
+   "#6fa3b8"
+  ],
+  "titulo": "¿Cómo se lee un mapa de montaña?",
+  "pasos": [
+   {
+    "texto": "Cada línea une puntos de igual altura",
+    "accion": "un cerro visto de costado se aplana en curvas"
+   },
+   {
+    "texto": "Líneas juntas: subida empinada",
+    "accion": "zoom a curvas apretadas y perfil al lado"
+   },
+   {
+    "texto": "Líneas separadas: caminata tranquila",
+    "accion": "sendero rojo a rayas rodea hasta el lago"
+   }
+  ],
+  "resumen": "Curvas de nivel, sombreado y un sendero rojo.",
+  "paraQue": "Viajes, terrenos, aventura.",
+  "climas": [
+   "serio",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "verde"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "gimnasio"
+  ],
+  "textura": "Papel plegado con relieve sombreado y curvas de nivel finas",
+  "movimiento": [
+   "El cerro visto de costado se vuelve mapa visto desde arriba",
+   "Un corte de A a B dibuja el perfil del terreno",
+   "Un caminante baja por el sendero punteado hasta la laguna"
+  ],
+  "dibujo": "Mapa topográfico de montaña sobre papel crema con marcas de plegado: relieve sombreado con luz desde arriba a la izquierda, curvas de nivel marrones con cotas en itálica, verde en el valle y celeste en el agua. Marco graduado, escala, norte y cartela de doble filete. Un rojo sólo para lo que se explica. Tipografía serif de atlas."
+ },
+ {
+  "id": "puntillismo",
+  "ref": 71,
+  "nombre": "Puntillismo",
+  "familia": "Pintura",
+  "pro": true,
+  "fuente": "Playfair Display",
+  "fuentes": [
+   "Playfair Display:ital,wght@1,700"
+  ],
+  "paleta": [
+   "#d9c79c",
+   "#2a2f6b",
+   "#f08a24",
+   "#4f86c6"
+  ],
+  "titulo": "¿Cómo sale un color de dos?",
+  "pasos": [
+   {
+    "texto": "De cerca son puntos sueltos",
+    "accion": "puntos rojos y amarillos enormes sobre tela"
+   },
+   {
+    "texto": "De lejos, el ojo los mezcla",
+    "accion": "la cámara se aleja y aparece una naranja"
+   },
+   {
+    "texto": "Rojo y amarillo se ven naranja",
+    "accion": "bodegón junto a un río, marco de puntos"
+   }
+  ],
+  "resumen": "Miles de puntos de color puro que el ojo mezcla.",
+  "paraQue": "Arte, paseos, marcas tranquilas.",
+  "climas": [
+   "calido",
+   "artesanal"
+  ],
+  "colores": [
+   "naranja",
+   "azul"
+  ],
+  "rubros": [
+   "cafeteria",
+   "cursos"
+  ],
+  "textura": "Miles de puntos de color puro que se mezclan de lejos",
+  "movimiento": [
+   "La cámara se acerca hasta ver los puntos",
+   "Los puntos rojos y amarillos forman naranja",
+   "Al alejarse, los puntos arman la escena"
+  ],
+  "dibujo": "Pintura puntillista: la imagen entera hecha con puntos de color puro sin mezclar, complementarios lado a lado, sombras en azules y violetas, luces en amarillo y crema, tela clara entre los puntos, contornos sin línea."
+ },
+ {
+  "id": "arcade",
+  "ref": 72,
+  "nombre": "Arcade vectorial",
+  "familia": "Digital retro",
+  "pro": false,
+  "fuente": "Orbitron",
+  "fuentes": [
+   "Orbitron:wght@700"
+  ],
+  "paleta": [
+   "#000000",
+   "#e9fff0",
+   "#52ff8f",
+   "#ff4b4b"
+  ],
+  "titulo": "¿Cómo frena una nave sin aire?",
+  "pasos": [
+   {
+    "texto": "En el espacio nada la frena",
+    "accion": "módulo de líneas avanza; velocidad en pantalla"
+   },
+   {
+    "texto": "Gira y enciende el motor al revés",
+    "accion": "da media vuelta, llama y la velocidad baja"
+   },
+   {
+    "texto": "Baja despacio hasta tocar el suelo",
+    "accion": "aluniza en la plataforma entre picos; PUNTAJE"
+   }
+  ],
+  "resumen": "Líneas finas que brillan sobre negro, como un fichín.",
+  "paraQue": "Juegos, retos, ciencia.",
+  "climas": [
+   "divertido",
+   "nocturno"
+  ],
+  "colores": [
+   "negro",
+   "verde"
+  ],
+  "rubros": [
+   "app",
+   "gimnasio"
+  ],
+  "textura": "Líneas de luz sobre negro profundo, sin ningún relleno",
+  "movimiento": [
+   "La nave se dibuja con un haz que recorre sus bordes",
+   "Las partes se separan en líneas que giran",
+   "El recorrido se traza punto por punto en el espacio"
+  ],
+  "dibujo": "Máquina de videojuegos vectorial de fines de los setenta: fondo negro absoluto y figuras hechas sólo con líneas rectas brillantes, con vértices más intensos y un halo de color. Naves, planetas y explosiones en alambre, estrellas como puntos, perspectiva simple. Letras angulosas de trazos. Pocos colores de luz, sin rellenos ni texturas, con vidrio curvo y reflejo del mueble."
+ },
+ {
+  "id": "patente",
+  "ref": 73,
+  "nombre": "Dibujo de patente",
+  "familia": "Ilustración",
+  "pro": false,
+  "fuente": "Old Standard TT",
+  "fuentes": [
+   "Old Standard TT:ital,wght@0,700;1,400"
+  ],
+  "paleta": [
+   "#eee5cf",
+   "#1c1a17",
+   "#1c1a17",
+   "#8c7f66"
+  ],
+  "titulo": "¿Cómo funciona un cierre?",
+  "pasos": [
+   {
+    "texto": "Dos filas de dientes enfrentados",
+    "accion": "lámina Fig. 1 con sombreado de líneas y números"
+   },
+   {
+    "texto": "El carro los junta en ángulo",
+    "accion": "Fig. 2: corte del carro, los dientes giran y encajan"
+   },
+   {
+    "texto": "Se traban uno con otro",
+    "accion": "Fig. 3 ampliada; firma al pie"
+   }
+  ],
+  "resumen": "Tinta fina, figuras numeradas y papel amarillento.",
+  "paraQue": "Producto, inventos, cómo funciona.",
+  "climas": [
+   "serio",
+   "claro"
+  ],
+  "colores": [
+   "blanco"
+  ],
+  "rubros": [
+   "tienda",
+   "app"
+  ],
+  "textura": "Grabado a pluma negra sobre papel amarillento de archivo",
+  "movimiento": [
+   "Los dientes aparecen de a uno sobre las dos cintas",
+   "El carro avanza y los junta en ángulo",
+   "Las láminas se retiran y muestran la siguiente figura"
+  ],
+  "dibujo": "Lámina antigua de registro de inventos: papel amarillento con manchas y recuadro doble. Dibujo mecánico a pluma negra, contorno más grueso del lado de la sombra, volumen hecho sólo con rayitas paralelas que terminan en punta, piezas cortadas con rayado diagonal. Rótulos en itálica con líneas guía onduladas, figura numerada y firma al pie. Sin color."
+ },
+ {
+  "id": "bauhaus",
+  "ref": 74,
+  "nombre": "Bauhaus",
+  "familia": "Movimientos de arte",
+  "pro": false,
+  "fuente": "Jost",
+  "fuentes": [
+   "Jost:wght@600;800"
+  ],
+  "paleta": [
+   "#ece1c9",
+   "#17150f",
+   "#d3352b",
+   "#2b57a5"
+  ],
+  "titulo": "¿Qué dice cada forma?",
+  "pasos": [
+   {
+    "texto": "El cuadrado sostiene",
+    "accion": "un cuadrado cae y todo se apoya encima"
+   },
+   {
+    "texto": "El triángulo señala",
+    "accion": "triángulos apuntan y arman flechas"
+   },
+   {
+    "texto": "El círculo junta",
+    "accion": "las piezas giran y forman una cara"
+   }
+  ],
+  "resumen": "Círculo, cuadrado y triángulo en rojo, azul y amarillo.",
+  "paraQue": "Diseño, clases, marcas claras.",
+  "climas": [
+   "claro",
+   "serio"
+  ],
+  "colores": [
+   "rojo",
+   "azul",
+   "blanco"
+  ],
+  "rubros": [
+   "cursos",
+   "inmobiliaria"
+  ],
+  "textura": "Tinta plana sobre papel viejo doblado, con grano",
+  "movimiento": [
+   "El cuadrado aguanta todo lo que cae",
+   "Los triángulos persiguen al círculo",
+   "Las formas se juntan y arman una cara"
+  ],
+  "dibujo": "Afiche Bauhaus de geometría pura: círculo, cuadrado y triángulo en rojo, azul y ocre con barras negras, sobre papel crema envejecido con pliegues. Tinta impresa con grano y zonas gastadas. Composición asimétrica en equilibrio, línea negra en L que ordena el texto. Tipografía geométrica sin serif. Las piezas terminan formando una cara."
+ },
+ {
+  "id": "paint",
+  "ref": 75,
+  "nombre": "Dibujo de compu",
+  "familia": "Pantallas y neón",
+  "pro": false,
+  "fuente": "Comic Neue",
+  "fuentes": [
+   "Comic Neue:wght@700",
+   "Arimo:wght@700"
+  ],
+  "paleta": [
+   "#c0c0c0",
+   "#000000",
+   "#e81c1c",
+   "#1c3fe8"
+  ],
+  "titulo": "¿Cómo explicar algo sin saber dibujar?",
+  "pasos": [
+   {
+    "texto": "Un círculo es una persona",
+    "accion": "programa de dibujo gris; el lápiz hace un monigote sin suavizado"
+   },
+   {
+    "texto": "Una flecha es lo que hace",
+    "accion": "flecha torcida y relleno que se escapa"
+   },
+   {
+    "texto": "Listo, se entendió",
+    "accion": "aerosol, estrellita y texto con recuadro de puntos"
+   }
+  ],
+  "resumen": "Dibujo torpe a propósito en un programa viejo.",
+  "paraQue": "Humor, memes, explicar rápido.",
+  "climas": [
+   "divertido",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "rojo"
+  ],
+  "rubros": [
+   "cursos",
+   "app"
+  ],
+  "textura": "Lápiz torcido sin suavizar dentro de un programa gris",
+  "movimiento": [
+   "El lápiz arma a la persona trazo por trazo",
+   "El color del balde se escapa por un huequito",
+   "La pelota sigue la flecha y termina en gol"
+  ],
+  "dibujo": "Dibujo torpe y simpático hecho en un programa de dibujo de los noventa: ventana gris con herramientas y paleta de colores, lienzo blanco y trazos de mouse temblorosos, gruesos y sin suavizar. Monigotes, flechas rojas torcidas, relleno plano que se desborda, aerosol de puntos sueltos y texto de letra infantil dentro de un recuadro punteado. Colores puros, cero prolijidad."
+ },
+ {
+  "id": "hilos",
+  "ref": 76,
+  "nombre": "Hilos y clavos",
+  "familia": "Letras y patrones",
+  "pro": true,
+  "fuente": "Rancho",
+  "fuentes": [
+   "Rancho"
+  ],
+  "paleta": [
+   "#5a3620",
+   "#f5ead6",
+   "#e8c04a",
+   "#e8663d"
+  ],
+  "titulo": "¿Cómo sale una curva de rectas?",
+  "pasos": [
+   {
+    "texto": "Clavá puntos a la misma distancia",
+    "accion": "clavos de bronce entran en una madera oscura"
+   },
+   {
+    "texto": "Uní el primero con el último",
+    "accion": "un hilo tenso va de uno a otro"
+   },
+   {
+    "texto": "Corré un lugar y repetí",
+    "accion": "se arma la curva y termina en un corazón de hilos"
+   }
+  ],
+  "resumen": "Hilo tenso entre clavos sobre madera.",
+  "paraQue": "Manualidades, matemática, regalos.",
+  "climas": [
+   "artesanal",
+   "calido"
+  ],
+  "colores": [
+   "naranja"
+  ],
+  "rubros": [
+   "eventos",
+   "cursos"
+  ],
+  "textura": "Madera oscura, clavos de bronce e hilo torzal con sombra",
+  "movimiento": [
+   "Un martillo clava los puntos de a uno",
+   "El ovillo lleva un hilo tenso de un clavo al otro",
+   "Las rectas se cruzan hasta formar la curva y un corazón"
+  ],
+  "dibujo": "Arte con hilos sobre tablas de madera oscura con veta y nudos: clavos de bronce con brillo a la misma distancia, hilo mostaza y naranja tenso, con torsión visible y sombra corta sobre la tabla. Luz cálida desde arriba a la izquierda. Títulos pintados a pincel en crema, con la veta asomando en la pintura."
+ },
+ {
+  "id": "crestas",
+  "ref": 77,
+  "nombre": "Crestas",
+  "familia": "Datos",
+  "pro": false,
+  "fuente": "Space Mono",
+  "fuentes": [
+   "Space Mono:wght@400;700"
+  ],
+  "paleta": [
+   "#0d0c0b",
+   "#f4f1ea",
+   "#f4f1ea",
+   "#6f6a62"
+  ],
+  "titulo": "¿Qué hace el cerebro de noche?",
+  "pasos": [
+   {
+    "texto": "Despierto: ondas cortas y rápidas",
+    "accion": "una sola línea temblorosa"
+   },
+   {
+    "texto": "Sueño profundo: ondas grandes y lentas",
+    "accion": "se apilan líneas con lomas que tapan a la de atrás"
+   },
+   {
+    "texto": "Soñando, casi como despierto",
+    "accion": "la pila completa es la noche; una franja se marca"
+   }
+  ],
+  "resumen": "Líneas blancas apiladas como montañas de señal.",
+  "paraQue": "Datos, música, ciencia.",
+  "climas": [
+   "serio",
+   "nocturno"
+  ],
+  "colores": [
+   "negro"
+  ],
+  "rubros": [
+   "bar",
+   "app"
+  ],
+  "textura": "Líneas blancas finas sobre negro, apiladas como registro",
+  "movimiento": [
+   "La onda tiembla rápido y después se vuelve grande y lenta",
+   "Los renglones se apilan y cada uno tapa al de atrás",
+   "La cabeza se acuesta y cierra los ojos"
+  ],
+  "dibujo": "Registro de señales sobre negro cálido: decenas de líneas blancas horizontales que se levantan en crestas en el centro y se ocultan unas a otras. Una sola figura en línea fina conectada por cables. Lo importante en blanco pleno, el resto atenuado. Letra monoespaciada con cursor, sin color ni relleno."
+ },
+ {
+  "id": "grafito",
+  "ref": 78,
+  "nombre": "Lápiz y boceto",
+  "familia": "A mano",
+  "pro": false,
+  "fuente": "Homemade Apple",
+  "fuentes": [
+   "Homemade Apple",
+   "Nothing You Could Do",
+   "Patrick Hand"
+  ],
+  "paleta": [
+   "#f3f0e8",
+   "#2e2d2b",
+   "#2e2d2b",
+   "#a8412f"
+  ],
+  "titulo": "¿Cómo se dibuja una cara?",
+  "pasos": [
+   {
+    "texto": "Un óvalo y dos líneas guía",
+    "accion": "cuaderno con espiral, trazos flojos de construcción"
+   },
+   {
+    "texto": "Los ojos van a la mitad",
+    "accion": "medida marcada, ojos, nariz y boca en su lugar"
+   },
+   {
+    "texto": "La sombra le da volumen",
+    "accion": "tramado, esfumado y goma que levanta luz"
+   }
+  ],
+  "resumen": "Trazos de lápiz, líneas de guía y esfumado.",
+  "paraQue": "Clases, arte, procesos.",
+  "climas": [
+   "artesanal",
+   "claro"
+  ],
+  "colores": [
+   "blanco"
+  ],
+  "rubros": [
+   "cursos",
+   "barberia"
+  ],
+  "textura": "Grafito sobre papel con grano, tramado, esfumino y goma",
+  "movimiento": [
+   "El óvalo y las guías se trazan sueltos",
+   "Los ojos se ubican justo en la mitad de la altura",
+   "El tramado y el esfumino le dan volumen a la cara"
+  ],
+  "dibujo": "Boceto de estudio a lápiz en un cuaderno espiralado de papel crema con grano. Líneas de construcción livianas que quedan a la vista, contorno firme, tramado diagonal que se carga en la sombra, valores fundidos con esfumino y luces levantadas con goma. Medidas en lápiz rojo. Luz lateral suave desde la izquierda, grises cálidos."
+ },
+ {
+  "id": "teletexto",
+  "ref": 79,
+  "nombre": "Teletexto",
+  "familia": "Pantallas y neón",
+  "pro": false,
+  "fuente": "VT323",
+  "fuentes": [
+   "VT323"
+  ],
+  "paleta": [
+   "#000000",
+   "#ffffff",
+   "#ffff00",
+   "#00ffff"
+  ],
+  "titulo": "¿Cómo se arma un pronóstico?",
+  "pasos": [
+   {
+    "texto": "Miles de estaciones miden cada hora",
+    "accion": "página 401, mapa de bloques con números"
+   },
+   {
+    "texto": "Una computadora simula el aire",
+    "accion": "frentes de bloques que avanzan"
+   },
+   {
+    "texto": "Después de una semana, falla seguido",
+    "accion": "siete días en columnas y signos de pregunta"
+   }
+  ],
+  "resumen": "Ocho colores y bloques gruesos, como en la tele vieja.",
+  "paraQue": "Noticias, humor, nostalgia.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "negro",
+   "amarillo",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "bar"
+  ],
+  "textura": "Bloques de colores puros en una grilla fija sobre negro",
+  "movimiento": [
+   "Las estaciones aparecen en el mapa con su temperatura",
+   "El frente avanza casillero por casillero",
+   "Las barras se achican a medida que pasan los días"
+  ],
+  "dibujo": "Página de teletexto de televisor de tubo: grilla fija de caracteres sobre negro, con sólo ocho colores puros (rojo, verde, amarillo, azul, magenta, celeste, blanco y negro). Mapas, nubes y gráficos armados con bloques gruesos, encabezado con número de página y hora, títulos de doble altura y opciones de color al pie. Vidrio curvo, renglones de barrido y color que se corre apenas."
+ },
+ {
+  "id": "serigrafia",
+  "ref": 80,
+  "nombre": "Serigrafía repetida",
+  "familia": "Impresión",
+  "pro": true,
+  "fuente": "Bowlby One",
+  "fuentes": [
+   "Bowlby One"
+  ],
+  "paleta": [
+   "#ff5fa2",
+   "#121212",
+   "#ffd400",
+   "#22b8b0"
+  ],
+  "titulo": "¿Por qué se repite una marca?",
+  "pasos": [
+   {
+    "texto": "Verla una vez no alcanza",
+    "accion": "un alfajor impreso, solo"
+   },
+   {
+    "texto": "Cada vez que aparece, suena más conocida",
+    "accion": "la grilla se completa pasada a pasada con otros colores"
+   },
+   {
+    "texto": "Y lo conocido da confianza",
+    "accion": "ocho alfajores y una mano que elige uno"
+   }
+  ],
+  "resumen": "El mismo objeto, muchas veces, en colores chillones.",
+  "paraQue": "Productos, moda, campañas.",
+  "climas": [
+   "divertido"
+  ],
+  "colores": [
+   "rosa",
+   "amarillo"
+  ],
+  "rubros": [
+   "tienda",
+   "cafeteria"
+  ],
+  "textura": "Tintas planas pasadas con manigueta y foto en alto contraste",
+  "movimiento": [
+   "La manigueta cruza y deja cada color",
+   "La grilla se completa en tres pasadas",
+   "La mano toca un alfajor y ese salta"
+  ],
+  "dibujo": "Serigrafía pop: foto en alto contraste con trama negra sobre dos colores planos, registro corrido, faltas de tinta en la seda, la misma imagen repetida en grilla con otros colores, paleta de rosa, amarillo, turquesa y negro sobre papel crudo."
+ },
+ {
+  "id": "billete",
+  "ref": 81,
+  "nombre": "Guarda de billete",
+  "familia": "Letras y patrones",
+  "pro": true,
+  "fuente": "Playfair Display SC",
+  "fuentes": [
+   "Playfair Display SC:wght@700",
+   "Courier Prime:wght@700"
+  ],
+  "paleta": [
+   "#e7ecd9",
+   "#1f4a3f",
+   "#8a3f6b",
+   "#2f6f8f"
+  ],
+  "titulo": "¿Cómo ver si un billete es falso?",
+  "pasos": [
+   {
+    "texto": "Tocalo: la tinta tiene relieve",
+    "accion": "billete de muestra con rosetas; un dedo pasa y se marca el relieve"
+   },
+   {
+    "texto": "A trasluz aparece la marca de agua",
+    "accion": "luz por detrás, asoma un retrato y un hilo"
+   },
+   {
+    "texto": "Al girarlo, algo cambia de color",
+    "accion": "el número pasa de verde a violeta"
+   }
+  ],
+  "resumen": "Rosetas de líneas finísimas y tintas que se funden.",
+  "paraQue": "Seguridad, finanzas, vales de regalo.",
+  "climas": [
+   "serio"
+  ],
+  "colores": [
+   "verde",
+   "violeta"
+  ],
+  "rubros": [
+   "tienda",
+   "eventos"
+  ],
+  "textura": "Líneas de grabado finísimas en papel de seguridad",
+  "movimiento": [
+   "Un dedo recorre la tinta y la lupa muestra el relieve",
+   "La luz de atrás revela el retrato y el hilo",
+   "El billete se inclina y el número pasa de verde a violeta"
+  ],
+  "dibujo": "Billete de muestra inventado: rosetas y guardas de líneas finísimas entrelazadas, fondo de ondas que se funde de verde a violeta y azul, microtexto y marco grabado. Papel crema con fibras, tinta con relieve bajo luz rasante, marca de agua a trasluz. Ilustración a líneas de grabado y títulos en versalitas serif con filetes ondulados."
+ },
+ {
+  "id": "ascii",
+  "ref": 82,
+  "nombre": "Dibujo con letras",
+  "familia": "Digital retro",
+  "pro": false,
+  "fuente": "IBM Plex Mono",
+  "fuentes": [
+   "IBM Plex Mono:wght@700"
+  ],
+  "paleta": [
+   "#05060a",
+   "#e8ffe8",
+   "#ff5fd2",
+   "#5ff0ff"
+  ],
+  "titulo": "¿Cómo dibuja una compu con letras?",
+  "pasos": [
+   {
+    "texto": "Mide la luz de cada punto",
+    "accion": "una rosca en 3D vista como números"
+   },
+   {
+    "texto": "Cambia luz por símbolos",
+    "accion": "la rampa . : = # @ recorre y reemplaza"
+   },
+   {
+    "texto": "Más luz, símbolo más lleno",
+    "accion": "la rosca gira en caracteres de color, con texto que ondula abajo"
+   }
+  ],
+  "resumen": "Una figura 3D armada solo con letras y signos.",
+  "paraQue": "Tecnología, música, retos.",
+  "climas": [
+   "nocturno",
+   "divertido"
+  ],
+  "colores": [
+   "negro",
+   "rosa"
+  ],
+  "rubros": [
+   "app",
+   "bar"
+  ],
+  "textura": "Todo hecho de letras y signos de ancho fijo sobre negro",
+  "movimiento": [
+   "La luz recorre la rosca y cada punto muestra su número",
+   "Un barrido cambia los números por símbolos",
+   "La rosca gira a color mientras el texto ondula"
+  ],
+  "dibujo": "Imagen armada por completo con caracteres de ancho fijo sobre un fondo azul casi negro. Los signos livianos (punto, dos puntos, guion) hacen la sombra y los llenos (numeral, porcentaje, arroba) hacen la luz. Un volumen 3D que gira leído como grilla de letras, con degradé de rosa, celeste y amarillo. Títulos rellenos con los mismos signos y lluvia tenue de caracteres detrás."
+ },
+ {
+  "id": "suizo",
+  "ref": 83,
+  "nombre": "Afiche suizo",
+  "familia": "Movimientos de arte",
+  "pro": false,
+  "fuente": "Inter Tight",
+  "fuentes": [
+   "Inter Tight:wght@500;800"
+  ],
+  "paleta": [
+   "#f4f2ee",
+   "#0f0f0f",
+   "#e30613",
+   "#0f0f0f"
+  ],
+  "titulo": "¿Para qué sirve una grilla?",
+  "pasos": [
+   {
+    "texto": "Dividí la hoja en columnas",
+    "accion": "doce columnas rojas aparecen y se afinan"
+   },
+   {
+    "texto": "Alineá todo al mismo borde",
+    "accion": "bloques de texto y arcos saltan a la grilla"
+   },
+   {
+    "texto": "El vacío también trabaja",
+    "accion": "todo se corre y queda un espacio enorme con el disco rojo"
+   }
+  ],
+  "resumen": "Grilla, letra grande a la izquierda y mucho aire.",
+  "paraQue": "Marcas serias, eventos, arquitectura.",
+  "climas": [
+   "serio",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "rojo"
+  ],
+  "rubros": [
+   "inmobiliaria",
+   "cursos"
+  ],
+  "textura": "Papel blanco con grano fino y rojo pleno impreso",
+  "movimiento": [
+   "Las columnas suben una detrás de otra",
+   "Los bloques torcidos se clavan en la grilla",
+   "Todo se retira y queda el vacío"
+  ],
+  "dibujo": "Afiche suizo internacional: papel blanco con grano leve, negro y rojo pleno, grilla de doce columnas visible, círculos concéntricos y mucho espacio en blanco. Texto en sans neutra, apretada y enorme, alineada a la izquierda. Movimientos secos y exactos sobre la grilla. Sin sombras, sin degradés, sin adornos: sólo escala, alineación y contraste."
+ },
+ {
+  "id": "flujo",
+  "ref": 84,
+  "nombre": "Campo de flujo",
+  "familia": "Datos",
+  "pro": true,
+  "fuente": "Manrope",
+  "fuentes": [
+   "Manrope:wght@500;700"
+  ],
+  "paleta": [
+   "#0a0d18",
+   "#f3efe6",
+   "#ff9a4d",
+   "#4fc3ff"
+  ],
+  "titulo": "¿Por qué hay viento?",
+  "pasos": [
+   {
+    "texto": "El sol calienta más unos lugares",
+    "accion": "puntos tibios se encienden bajo líneas quietas"
+   },
+   {
+    "texto": "El aire caliente sube",
+    "accion": "miles de líneas naranjas trepan y se trenzan"
+   },
+   {
+    "texto": "El frío corre a llenar el hueco",
+    "accion": "líneas celestes entran desde los costados y cierran la vuelta"
+   }
+  ],
+  "resumen": "Miles de líneas finas que siguen una corriente.",
+  "paraQue": "Datos, energía, bienestar.",
+  "climas": [
+   "nocturno",
+   "serio"
+  ],
+  "colores": [
+   "negro",
+   "naranja",
+   "azul"
+  ],
+  "rubros": [
+   "app",
+   "gimnasio"
+  ],
+  "textura": "Líneas de corriente luminosas sobre azul noche",
+  "movimiento": [
+   "El sol calienta el suelo y las líneas de aire se curvan",
+   "Una columna de líneas cálidas sube y se abre arriba",
+   "A los costados se arman dos remolinos fríos que giran"
+  ],
+  "dibujo": "Campo de flujo sobre azul noche: cientos de líneas de corriente finas y luminosas que nunca se cruzan y muestran hacia dónde va el aire. Naranja para lo caliente, celeste para lo frío, azul apagado para lo quieto. Las líneas se juntan donde corre más rápido. Horizonte con árboles diminutos, sin contornos ni rellenos, y texto blanco en una franja calma."
+ },
+ {
+  "id": "unbit",
+  "ref": 85,
+  "nombre": "Un solo bit",
+  "familia": "Digital retro",
+  "pro": false,
+  "fuente": "Jersey 10",
+  "fuentes": [
+   "Jersey 10",
+   "Jersey 15",
+   "Jersey 20"
+  ],
+  "paleta": [
+   "#ffffff",
+   "#000000",
+   "#000000",
+   "#ffffff"
+  ],
+  "titulo": "¿Qué pasa cuando borrás un archivo?",
+  "pasos": [
+   {
+    "texto": "Borrar no lo destruye",
+    "accion": "escritorio en blanco y negro con trama; un archivo va a la papelera"
+   },
+   {
+    "texto": "Solo marca su lugar como libre",
+    "accion": "fila de bloques: el nombre se va, el contenido sigue"
+   },
+   {
+    "texto": "Hasta que otro lo pisa, se puede recuperar",
+    "accion": "bloques nuevos lo tapan de a poco"
+   }
+  ],
+  "resumen": "Blanco y negro puro, con grises hechos de puntitos.",
+  "paraQue": "Tecnología, humor, nostalgia.",
+  "climas": [
+   "serio",
+   "divertido"
+  ],
+  "colores": [
+   "blanco",
+   "negro"
+  ],
+  "rubros": [
+   "app"
+  ],
+  "textura": "Blanco y negro puro: los grises son tramas de puntos",
+  "movimiento": [
+   "El archivo viaja al tacho y el tacho se infla",
+   "El nombre se borra del índice y su lugar queda libre",
+   "Bloques nuevos tapan la foto uno por uno"
+  ],
+  "dibujo": "Computadora de escritorio de los ochenta en un solo bit: sólo pixeles blancos o negros, con los grises resueltos en tramado de puntos. Ventanas con barra rayada, sombra dura corrida, íconos de disquete, carpeta y tacho con cara, menú arriba y letra pixelada gruesa. Imágenes convertidas a trama, sin ningún gris real, sin color y sin bordes suavizados."
+ },
+ {
+  "id": "truchet",
+  "ref": 86,
+  "nombre": "Baldosas infinitas",
+  "familia": "Letras y patrones",
+  "pro": true,
+  "fuente": "Unbounded",
+  "fuentes": [
+   "Unbounded:wght@800"
+  ],
+  "paleta": [
+   "#f2e9d8",
+   "#1b2a4a",
+   "#e8562f",
+   "#1b2a4a"
+  ],
+  "titulo": "¿Cómo sale un laberinto de una sola pieza?",
+  "pasos": [
+   {
+    "texto": "Una baldosa con dos curvas",
+    "accion": "una baldosa enorme se dibuja"
+   },
+   {
+    "texto": "Girala al azar",
+    "accion": "se multiplica en grilla y cada una rota"
+   },
+   {
+    "texto": "Las curvas siempre se encuentran",
+    "accion": "los caminos se cierran y uno se pinta de color"
+   }
+  ],
+  "resumen": "Una baldosa que, girada, arma caminos sin fin.",
+  "paraQue": "Textiles, packaging, fondos.",
+  "climas": [
+   "divertido",
+   "claro"
+  ],
+  "colores": [
+   "blanco",
+   "azul"
+  ],
+  "rubros": [
+   "tienda",
+   "cafeteria"
+  ],
+  "textura": "Baldosas esmaltadas en azul y crema, con junta de cemento",
+  "movimiento": [
+   "Un compás pinta las dos curvas de la primera baldosa",
+   "Las baldosas se levantan, giran y vuelven a su lugar",
+   "Una gota de esmalte recorre el camino hasta cerrarlo"
+  ],
+  "dibujo": "Mosaico de baldosas cuadradas esmaltadas con dos arcos en esquinas opuestas que, al girar, arman caminos continuos. Azul marino sobre crema, brillo suave, cantos biselados, junta de cemento y mezcla peinada a la vista. Un solo camino destacado en naranja. Vista cenital, luz desde arriba a la izquierda, letras crema sobre un zócalo azul."
+ }
+]
